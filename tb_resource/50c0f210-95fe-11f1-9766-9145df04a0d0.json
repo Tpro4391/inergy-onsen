@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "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",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 0,
+      "height" : 0,
+      "size" : 2039,
+      "etag" : "effdba844e7a6187939ad13944b448a39b7e806a06fbc9d11002fa336a26a506",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 0,
+        "height" : 0,
+        "size" : 3717,
+        "etag" : "c5174243b4f27204100c3d468c93fed2c5ae7521741a7ea29d43ab5421c34584"
+      }
+    },
+    "etag" : "effdba844e7a6187939ad13944b448a39b7e806a06fbc9d11002fa336a26a506",
+    "externalId" : null,
+    "fileName" : "heat-pump.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "50c0f210-95fe-11f1-9766-9145df04a0d0"
+    },
+    "link" : "/api/images/tenant/heat-pump.svg",
+    "name" : "heat-pump.svg",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/0HfNJ6ayxZCfbTkPRoymCmuh5WXcn3ux",
+    "publicResourceKey" : "0HfNJ6ayxZCfbTkPRoymCmuh5WXcn3ux",
+    "resourceKey" : "heat-pump.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "heat-pump.svg"
+  }
+}

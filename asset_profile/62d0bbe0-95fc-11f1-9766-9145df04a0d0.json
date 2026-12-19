@@ -1,0 +1,136 @@
+{
+  "entityType" : "ASSET_PROFILE",
+  "entity" : {
+    "default" : false,
+    "defaultDashboardId" : null,
+    "defaultEdgeRuleChainId" : null,
+    "defaultQueueName" : null,
+    "defaultRuleChainId" : null,
+    "description" : "Default asset profile",
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62d0bbe0-95fc-11f1-9766-9145df04a0d0"
+    },
+    "image" : null,
+    "name" : "Sauna_Room"
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ {
+    "additionalInfo" : null,
+    "configuration" : {
+      "type" : "ALARM",
+      "arguments" : {
+        "h" : {
+          "defaultValue" : "1000",
+          "refEntityKey" : {
+            "key" : "alarm_H",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "hh" : {
+          "defaultValue" : "1000",
+          "refEntityKey" : {
+            "key" : "alarm_HH",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "l" : {
+          "defaultValue" : "-1000",
+          "refEntityKey" : {
+            "key" : "alarm_L",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "ll" : {
+          "defaultValue" : "-1000",
+          "refEntityKey" : {
+            "key" : "alarm_LL",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "sf" : {
+          "defaultValue" : "0",
+          "refEntityKey" : {
+            "key" : "sensor_fault",
+            "type" : "TS_LATEST"
+          }
+        },
+        "t" : {
+          "refEntityKey" : {
+            "key" : "temperature",
+            "type" : "TS_LATEST"
+          }
+        }
+      },
+      "clearRule" : {
+        "alarmDetails" : null,
+        "condition" : {
+          "type" : "SIMPLE",
+          "expression" : {
+            "type" : "TBEL",
+            "expression" : "return sf != 0 || (t > l && t < h);"
+          },
+          "schedule" : null
+        },
+        "dashboardId" : null
+      },
+      "createRules" : {
+        "CRITICAL" : {
+          "alarmDetails" : "Nhiệt độ chạm ngưỡng LL/HH",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return sf == 0 && t != null && (t <= ll || t >= hh);"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 60
+            }
+          },
+          "dashboardId" : null
+        },
+        "MAJOR" : {
+          "alarmDetails" : "Nhiệt độ chạm ngưỡng L/H",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return sf == 0 && t != null && (t <= l || t >= h);"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 60
+            }
+          },
+          "dashboardId" : null
+        }
+      },
+      "output" : null,
+      "propagate" : false,
+      "propagateRelationTypes" : [ ],
+      "propagateToOwner" : false,
+      "propagateToTenant" : false
+    },
+    "configurationVersion" : 0,
+    "debugSettings" : null,
+    "name" : "Nhiệt độ vượt ngưỡng",
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "a9597c60-95fb-11f1-9766-9145df04a0d0"
+    },
+    "type" : "ALARM"
+  } ]
+}

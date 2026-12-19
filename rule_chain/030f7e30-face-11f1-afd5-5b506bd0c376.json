@@ -1,0 +1,200 @@
+{
+  "entityType" : "RULE_CHAIN",
+  "entity" : {
+    "additionalInfo" : null,
+    "configuration" : {
+      "description" : "Ami-Onsen Modular Sub-Rule Chain: 02 • RC-Energy-TOU"
+    },
+    "debugMode" : false,
+    "externalId" : null,
+    "firstRuleNodeId" : {
+      "entityType" : "RULE_NODE",
+      "id" : "031dfd20-face-11f1-afd5-5b506bd0c376"
+    },
+    "id" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "030f7e30-face-11f1-afd5-5b506bd0c376"
+    },
+    "name" : "02 • RC-Energy-TOU",
+    "root" : false,
+    "type" : "CORE"
+  },
+  "metaData" : {
+    "connections" : [ {
+      "fromIndex" : 0,
+      "toIndex" : 1,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 2,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 3,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 4,
+      "type" : "Success"
+    } ],
+    "firstNodeIndex" : 0,
+    "nodes" : [ {
+      "additionalInfo" : {
+        "layoutX" : 240,
+        "layoutY" : 200
+      },
+      "configuration" : {
+        "tellFailureIfAbsent" : false,
+        "fetchTo" : "METADATA",
+        "clientAttributeNames" : [ ],
+        "sharedAttributeNames" : [ ],
+        "serverAttributeNames" : [ "baseline_kwh_day", "baseline_kwh_week", "baseline_kwh_month", "baseline_kwh_year", "period_day_id", "period_week_id", "period_month_id", "period_year_id", "kwh_yesterday", "last_raw_kwh" ],
+        "latestTsKeyNames" : [ ],
+        "getLatestValueWithTs" : false
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "031dfd20-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_03A Đọc Mốc Đầu Kỳ kWh",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 500,
+        "layoutY" : 200
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "// Pure SCADA Energy & EVN TOU Processor — ZERO Simulated Data\nvar tsMs = metadata.ts != null ? Long.parseLong(metadata.ts.toString()) : System.currentTimeMillis();\nvar rawIn = msg.kwh != null ? Double.parseDouble(msg.kwh.toString()) : (msg.kWh != null ? Double.parseDouble(msg.kWh.toString()) : null);\nvar lastRaw = metadata.ss_last_raw_kwh != null ? Double.parseDouble(metadata.ss_last_raw_kwh.toString()) : null;\n\nvar hasLiveReading = (rawIn != null && rawIn > 0.0);\nvar raw = hasLiveReading ? rawIn : lastRaw;\nif (raw == null || raw <= 0.0) {\n    return null;\n}\n\n// Pure TBEL civil calendar in Vietnam timezone (UTC+7)\nvar vnMs = tsMs + 25200000L;\nvar daysEpoch = toInt(vnMs / 86400000L);\nvar minOfDay = toInt(vnMs / 60000L) % 1440;\nvar dow = ((daysEpoch + 3) % 7) + 1; // 1 = Monday .. 7 = Sunday\n\nvar z = daysEpoch + 719468;\nvar era = toInt(z / 146097);\nvar doe = z - era * 146097;\nvar yoe = toInt((doe - toInt(doe / 1460) + toInt(doe / 36524) - toInt(doe / 146096)) / 365);\nvar y = yoe + era * 400;\nvar doy = doe - (365 * yoe + toInt(yoe / 4) - toInt(yoe / 100));\nvar mp = toInt((5 * doy + 2) / 153);\nvar dy = doy - toInt((153 * mp + 2) / 5) + 1;\nvar mo = mp < 10 ? mp + 3 : mp - 9;\nvar yr = y + (mo <= 2 ? 1 : 0);\n\n// Monday of current week\nvar monDays = daysEpoch - (dow - 1);\nvar zm = monDays + 719468;\nvar eram = toInt(zm / 146097);\nvar doem = zm - eram * 146097;\nvar yoem = toInt((doem - toInt(doem / 1460) + toInt(doem / 36524) - toInt(doem / 146096)) / 365);\nvar ym = yoem + eram * 400;\nvar doym = doem - (365 * yoem + toInt(yoem / 4) - toInt(yoem / 100));\nvar mpm = toInt((5 * doym + 2) / 153);\nvar dym = doym - toInt((153 * mpm + 2) / 5) + 1;\nvar mom = mpm < 10 ? mpm + 3 : mpm - 9;\nvar yrm = ym + (mom <= 2 ? 1 : 0);\n\nvar curDayId = yr + \"-\" + (mo < 10 ? \"0\" + mo : \"\" + mo) + \"-\" + (dy < 10 ? \"0\" + dy : \"\" + dy);\nvar curWeekId = yrm + \"-\" + (mom < 10 ? \"0\" + mom : \"\" + mom) + \"-\" + (dym < 10 ? \"0\" + dym : \"\" + dym);\nvar curMonthId = yr + \"-\" + (mo < 10 ? \"0\" + mo : \"\" + mo);\nvar curQuarterId = yr + \"-Q\" + (toInt((mo - 1) / 3) + 1);\nvar curYearId = \"\" + yr;\n\nvar bDay = metadata.ss_baseline_kwh_day != null ? Double.parseDouble(metadata.ss_baseline_kwh_day.toString()) : raw;\nvar bWeek = metadata.ss_baseline_kwh_week != null ? Double.parseDouble(metadata.ss_baseline_kwh_week.toString()) : bDay;\nvar bMonth = metadata.ss_baseline_kwh_month != null ? Double.parseDouble(metadata.ss_baseline_kwh_month.toString()) : bWeek;\nvar bQuarter = metadata.ss_baseline_kwh_quarter != null ? Double.parseDouble(metadata.ss_baseline_kwh_quarter.toString()) : bMonth;\nvar bYear = metadata.ss_baseline_kwh_year != null ? Double.parseDouble(metadata.ss_baseline_kwh_year.toString()) : bQuarter;\n\nvar kwhYest = metadata.ss_kwh_yesterday != null ? Double.parseDouble(metadata.ss_kwh_yesterday.toString()) : 0.0;\n\nvar btDay = metadata.ss_tou_bt_today != null ? Double.parseDouble(metadata.ss_tou_bt_today.toString()) : 0.0;\nvar cdDay = metadata.ss_tou_cd_today != null ? Double.parseDouble(metadata.ss_tou_cd_today.toString()) : 0.0;\nvar tdDay = metadata.ss_tou_td_today != null ? Double.parseDouble(metadata.ss_tou_td_today.toString()) : 0.0;\n\nvar btWeek = metadata.ss_tou_bt_week != null ? Double.parseDouble(metadata.ss_tou_bt_week.toString()) : 0.0;\nvar cdWeek = metadata.ss_tou_cd_week != null ? Double.parseDouble(metadata.ss_tou_cd_week.toString()) : 0.0;\nvar tdWeek = metadata.ss_tou_td_week != null ? Double.parseDouble(metadata.ss_tou_td_week.toString()) : 0.0;\n\nvar btMonth = metadata.ss_tou_bt_month != null ? Double.parseDouble(metadata.ss_tou_bt_month.toString()) : 0.0;\nvar cdMonth = metadata.ss_tou_cd_month != null ? Double.parseDouble(metadata.ss_tou_cd_month.toString()) : 0.0;\nvar tdMonth = metadata.ss_tou_td_month != null ? Double.parseDouble(metadata.ss_tou_td_month.toString()) : 0.0;\n\nvar btQuarter = metadata.ss_tou_bt_quarter != null ? Double.parseDouble(metadata.ss_tou_bt_quarter.toString()) : 0.0;\nvar cdQuarter = metadata.ss_tou_cd_quarter != null ? Double.parseDouble(metadata.ss_tou_cd_quarter.toString()) : 0.0;\nvar tdQuarter = metadata.ss_tou_td_quarter != null ? Double.parseDouble(metadata.ss_tou_td_quarter.toString()) : 0.0;\n\nvar btYear = metadata.ss_tou_bt_year != null ? Double.parseDouble(metadata.ss_tou_bt_year.toString()) : 0.0;\nvar cdYear = metadata.ss_tou_cd_year != null ? Double.parseDouble(metadata.ss_tou_cd_year.toString()) : 0.0;\nvar tdYear = metadata.ss_tou_td_year != null ? Double.parseDouble(metadata.ss_tou_td_year.toString()) : 0.0;\n\nvar rolledOver = false;\n// Automatic Calendar Rollover checks (executes even if meter is currently OFFLINE so stale periods reset to 0!)\nif (metadata.ss_period_day_id == null || !metadata.ss_period_day_id.toString().equals(curDayId)) {\n    var prevDayKwh = Math.max(0.0, Math.round((raw - bDay) * 10.0) / 10.0);\n    kwhYest = prevDayKwh;\n    bDay = raw;\n    btDay = 0.0; cdDay = 0.0; tdDay = 0.0;\n    rolledOver = true;\n}\nif (metadata.ss_period_week_id == null || !metadata.ss_period_week_id.toString().equals(curWeekId)) {\n    bWeek = raw;\n    btWeek = 0.0; cdWeek = 0.0; tdWeek = 0.0;\n    rolledOver = true;\n}\nif (metadata.ss_period_month_id == null || !metadata.ss_period_month_id.toString().equals(curMonthId)) {\n    bMonth = raw;\n    btMonth = 0.0; cdMonth = 0.0; tdMonth = 0.0;\n    rolledOver = true;\n}\nif (metadata.ss_period_quarter_id == null || !metadata.ss_period_quarter_id.toString().equals(curQuarterId)) {\n    bQuarter = raw;\n    btQuarter = 0.0; cdQuarter = 0.0; tdQuarter = 0.0;\n    rolledOver = true;\n}\nif (metadata.ss_period_year_id == null || !metadata.ss_period_year_id.toString().equals(curYearId)) {\n    bYear = raw;\n    btYear = 0.0; cdYear = 0.0; tdYear = 0.0;\n    rolledOver = true;\n}\n\n// If meter is offline and no rollover happened, do not emit redundant telemetry\nif (!hasLiveReading && !rolledOver) {\n    return null;\n}\n\nvar dKwh = (hasLiveReading && lastRaw != null) ? (raw - lastRaw) : 0.0;\nif (dKwh < 0.0 || dKwh > 500.0) {\n    dKwh = 0.0;\n}\ndKwh = Math.round(dKwh * 1000.0) / 1000.0;\n\nvar tier = \"normal\";\nif (minOfDay >= 1320 || minOfDay < 240) {\n    tier = \"offpeak\";\n} else if (dow != 7 && ((minOfDay >= 570 && minOfDay < 690) || (minOfDay >= 1020 && minOfDay < 1200))) {\n    tier = \"peak\";\n}\n\nvar dNorm = tier == \"normal\" ? dKwh : 0.0;\nvar dPeak = tier == \"peak\" ? dKwh : 0.0;\nvar dOff = tier == \"offpeak\" ? dKwh : 0.0;\n\nbtDay = Math.round((btDay + dNorm) * 10.0) / 10.0;\ncdDay = Math.round((cdDay + dPeak) * 10.0) / 10.0;\ntdDay = Math.round((tdDay + dOff) * 10.0) / 10.0;\n\nbtWeek = Math.round((btWeek + dNorm) * 10.0) / 10.0;\ncdWeek = Math.round((cdWeek + dPeak) * 10.0) / 10.0;\ntdWeek = Math.round((tdWeek + dOff) * 10.0) / 10.0;\n\nbtMonth = Math.round((btMonth + dNorm) * 10.0) / 10.0;\ncdMonth = Math.round((cdMonth + dPeak) * 10.0) / 10.0;\ntdMonth = Math.round((tdMonth + dOff) * 10.0) / 10.0;\n\nbtQuarter = Math.round((btQuarter + dNorm) * 10.0) / 10.0;\ncdQuarter = Math.round((cdQuarter + dPeak) * 10.0) / 10.0;\ntdQuarter = Math.round((tdQuarter + dOff) * 10.0) / 10.0;\n\nbtYear = Math.round((btYear + dNorm) * 10.0) / 10.0;\ncdYear = Math.round((cdYear + dPeak) * 10.0) / 10.0;\ntdYear = Math.round((tdYear + dOff) * 10.0) / 10.0;\n\nvar kwhToday = Math.max(0.0, Math.round((raw - bDay) * 10.0) / 10.0);\nvar kwhWeek = Math.max(0.0, Math.round((raw - bWeek) * 10.0) / 10.0);\nvar kwhMonth = Math.max(0.0, Math.round((raw - bMonth) * 10.0) / 10.0);\nvar kwhQuarter = Math.max(0.0, Math.round((raw - bQuarter) * 10.0) / 10.0);\nvar kwhYear = Math.max(0.0, Math.round((raw - bYear) * 10.0) / 10.0);\n\nvar outMsg = {\n    \"last_raw_kwh\": raw,\n    \"evn_tou_tier\": tier,\n    \"period_day_id\": curDayId,\n    \"period_week_id\": curWeekId,\n    \"period_month_id\": curMonthId,\n    \"period_quarter_id\": curQuarterId,\n    \"period_year_id\": curYearId,\n    \"baseline_kwh_day\": bDay,\n    \"baseline_kwh_week\": bWeek,\n    \"baseline_kwh_month\": bMonth,\n    \"baseline_kwh_quarter\": bQuarter,\n    \"baseline_kwh_year\": bYear,\n    \"kwh_yesterday\": kwhYest,\n    \"kwh_today\": kwhToday,\n    \"kwh_week\": kwhWeek,\n    \"kwh_month\": kwhMonth,\n    \"kwh_quarter\": kwhQuarter,\n    \"kwh_year\": kwhYear,\n    \"tou_bt_today\": btDay,\n    \"tou_cd_today\": cdDay,\n    \"tou_td_today\": tdDay,\n    \"tou_bt_week\": btWeek,\n    \"tou_cd_week\": cdWeek,\n    \"tou_td_week\": tdWeek,\n    \"tou_bt_month\": btMonth,\n    \"tou_cd_month\": cdMonth,\n    \"tou_td_month\": tdMonth,\n    \"tou_bt_quarter\": btQuarter,\n    \"tou_cd_quarter\": cdQuarter,\n    \"tou_td_quarter\": tdQuarter,\n    \"tou_bt_year\": btYear,\n    \"tou_cd_year\": cdYear,\n    \"tou_td_year\": tdYear\n};\n\nif (hasLiveReading) {\n    outMsg.last_meter_ts = tsMs;\n}\nif (dKwh > 0.0) {\n    outMsg.delta_kwh = dKwh;\n    outMsg.delta_kwh_normal = dNorm;\n    outMsg.delta_kwh_peak = dPeak;\n    outMsg.delta_kwh_offpeak = dOff;\n}\n\nvar pTot = msg.p_total != null ? Double.parseDouble(msg.p_total.toString()) : 0.0;\nvar ratedKw = metadata.ss_rated_kw != null ? Double.parseDouble(metadata.ss_rated_kw.toString()) : 100.0;\noutMsg.peak_overload_warning = (hasLiveReading && tier == \"peak\" && pTot > ratedKw * 0.95);\n\nreturn {msg: outMsg, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "tbelScript" : "// AI_03B v2 (2026-12-16): Sản lượng kWh theo kỳ (ngày / hôm qua / tuần / tháng / năm) theo giờ VN (UTC+7). Không TOU.\n// Dùng Math.floor (toInt() của TBEL làm tròn -> trước đây ngày mới bắt đầu lúc 12:00 trưa).\nvar tsMs = 0.0;\nif (metadata.ts != null) { tsMs = Double.parseDouble(metadata.ts.toString()); } else { tsMs = new Date().getTime() * 1.0; }\nvar rawIn = null;\nif (msg.kwh != null) { rawIn = Double.parseDouble(msg.kwh.toString()); }\nvar lastRaw = null;\nif (metadata.ss_last_raw_kwh != null) { lastRaw = Double.parseDouble(metadata.ss_last_raw_kwh.toString()); }\nvar live = (rawIn != null && rawIn > 0.0);\nvar raw = live ? rawIn : lastRaw;\nif (raw == null || raw <= 0.0) { return null; }\n\nvar dayN = Math.floor((tsMs + 25200000.0) / 86400000.0);\nvar dow = ((dayN + 3) % 7) + 1;\nvar z = dayN + 719468;\nvar era = Math.floor(z / 146097);\nvar doe = z - era * 146097;\nvar yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\nvar doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\nvar mp = Math.floor((5 * doy + 2) / 153);\nvar dy = doy - Math.floor((153 * mp + 2) / 5) + 1;\nvar mo = mp < 10 ? mp + 3 : mp - 9;\nvar yr = yoe + era * 400;\nif (mo <= 2) { yr = yr + 1; }\nvar iy = (int) yr; var im = (int) mo; var id = (int) dy;\nvar dayId = iy + \"-\" + (im < 10 ? \"0\" : \"\") + im + \"-\" + (id < 10 ? \"0\" : \"\") + id;\nvar weekId = \"W\" + ((int) (dayN - (dow - 1)));\nvar monthId = iy + \"-\" + (im < 10 ? \"0\" : \"\") + im;\nvar yearId = \"\" + iy;\n\nvar bDay = raw; var bWeek = raw; var bMonth = raw; var bYear = raw;\nif (metadata.ss_baseline_kwh_day != null) { bDay = Double.parseDouble(metadata.ss_baseline_kwh_day.toString()); }\nif (metadata.ss_baseline_kwh_week != null) { bWeek = Double.parseDouble(metadata.ss_baseline_kwh_week.toString()); }\nif (metadata.ss_baseline_kwh_month != null) { bMonth = Double.parseDouble(metadata.ss_baseline_kwh_month.toString()); }\nif (metadata.ss_baseline_kwh_year != null) { bYear = Double.parseDouble(metadata.ss_baseline_kwh_year.toString()); }\nvar kwhYest = 0.0;\nif (metadata.ss_kwh_yesterday != null) { kwhYest = Double.parseDouble(metadata.ss_kwh_yesterday.toString()); }\n\nvar rolled = false;\nif (metadata.ss_period_day_id == null || !metadata.ss_period_day_id.toString().equals(dayId)) {\n    kwhYest = Math.max(0.0, Math.round((raw - bDay) * 100.0) / 100.0); bDay = raw; rolled = true;\n}\nif (metadata.ss_period_week_id == null || !metadata.ss_period_week_id.toString().equals(weekId)) { bWeek = raw; rolled = true; }\nif (metadata.ss_period_month_id == null || !metadata.ss_period_month_id.toString().equals(monthId)) { bMonth = raw; rolled = true; }\nif (metadata.ss_period_year_id == null || !metadata.ss_period_year_id.toString().equals(yearId)) { bYear = raw; rolled = true; }\nif (!live && !rolled) { return null; }\n\nvar out = {};\nout.last_raw_kwh = raw;\nout.period_day_id = dayId; out.period_week_id = weekId; out.period_month_id = monthId; out.period_year_id = yearId;\nout.baseline_kwh_day = bDay; out.baseline_kwh_week = bWeek; out.baseline_kwh_month = bMonth; out.baseline_kwh_year = bYear;\nout.kwh_yesterday = kwhYest;\nout.kwh_today = Math.max(0.0, Math.round((raw - bDay) * 100.0) / 100.0);\nout.kwh_week = Math.max(0.0, Math.round((raw - bWeek) * 100.0) / 100.0);\nout.kwh_month = Math.max(0.0, Math.round((raw - bMonth) * 100.0) / 100.0);\nout.kwh_year = Math.max(0.0, Math.round((raw - bYear) * 100.0) / 100.0);\nreturn {msg: out, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};\n"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "031e2430-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_03B Tính kWh Ngày/Tuần/Tháng/Năm (giờ VN)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 780,
+        "layoutY" : 120
+      },
+      "configuration" : {
+        "defaultTTL" : 31536000,
+        "useServerTs" : false,
+        "processingSettings" : {
+          "type" : "ADVANCED",
+          "timeseries" : {
+            "type" : "DEDUPLICATE",
+            "deduplicationIntervalSecs" : 300
+          },
+          "latest" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "webSockets" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "calculatedFields" : {
+            "type" : "ON_EVERY_MESSAGE"
+          }
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "031e4b41-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_03C Lưu Lịch Sử kWh (DEDUPLICATE 300s)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "Convert POST_TELEMETRY_REQUEST to POST_ATTRIBUTES_REQUEST for TbMsgAttributesNode",
+        "layoutX" : 780,
+        "layoutY" : 280
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "return {msg: msg, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};",
+        "tbelScript" : "return {msg: msg, metadata: metadata, msgType: \"POST_ATTRIBUTES_REQUEST\"};"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "031e7250-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_03E Chuyển MsgType Sang POST_ATTRIBUTES_REQUEST",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 1040,
+        "layoutY" : 280
+      },
+      "configuration" : {
+        "scope" : "SERVER_SCOPE",
+        "notifyDevice" : false,
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        },
+        "sendAttributesUpdatedNotification" : false,
+        "updateAttributesOnlyOnValueChange" : true
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "031e7251-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_03D Lưu Trạng Thái Đồng Hồ Vào SERVER_SCOPE (0-Bloat)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode"
+    } ],
+    "ruleChainConnections" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "0fcd5850-9628-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "030f7e30-face-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Uses",
+    "typeGroup" : "COMMON",
+    "version" : 5877
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

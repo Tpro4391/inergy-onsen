@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "H4sIAAAAAAAA/22STW+DMAyG7/0VVnrZDpiQQAgT9NBq0i6VdtphN9TypdGCgJVuv34JgZV+SEixY/t5bZywPWVwPpTHNiJ519Uvtt33PfYcqyazGaXUVhkE+mLf5RERHoE8KbK8M3ZalGVEjtUxIXAqkn5dnSNCgYLw1EdWC4Awg11Z1FYda8B3Uz4t4+chomJNsusmtscubG0rkkCl8TOeRmvpbjZr8UqgUXEXXeoT+xFM4qxV46kCjswQjdF2TfWVzKDmwqrqeFd0Kg3Z/930BzRJa/sovIu2nu6CS9OUwD4iWxag40rgHCl1c4eiZDc141RDhbZn2vMGJ+LBkegIDh7DgDNQxEB6lqNkmBw9MF5uMQcD//NALR6g9MR1+Lp0St66FJkPLkPu5BIlFR+MowiCtyHwa3oP7Ww49knajrPoFb/reQrVZDyu92Ynjx+PGe1+m/aENIpGK9SvcbX4AyIJoOW2AgAA",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 0,
+      "height" : 0,
+      "size" : 363,
+      "etag" : "91bb119d4bf9a444a28fc49ebd21134569833a9863fb5e9187d91ccd82ad742b",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 0,
+        "height" : 0,
+        "size" : 652,
+        "etag" : "b6a46bebe82e2270ab749ab7a8be0a8ab599024dd2264da731bcffb9ad2c65ac"
+      }
+    },
+    "etag" : "91bb119d4bf9a444a28fc49ebd21134569833a9863fb5e9187d91ccd82ad742b",
+    "externalId" : null,
+    "fileName" : "valve.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "50dda1d0-95fe-11f1-9766-9145df04a0d0"
+    },
+    "link" : "/api/images/tenant/valve.svg",
+    "name" : "valve.svg",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/UfkQv2ufnxfTWB5bwD0ULOx5ArPLiyAG",
+    "publicResourceKey" : "UfkQv2ufnxfTWB5bwD0ULOx5ArPLiyAG",
+    "resourceKey" : "valve.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "valve.svg"
+  }
+}

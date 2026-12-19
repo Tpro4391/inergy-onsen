@@ -1,0 +1,22 @@
+{
+  "entityType" : "WIDGETS_BUNDLE",
+  "entity" : {
+    "alias" : "codex_test_widgets3",
+    "description" : "Temporary widgets for DB-01 testing",
+    "externalId" : null,
+    "id" : {
+      "entityType" : "WIDGETS_BUNDLE",
+      "id" : "66484480-95fe-11f1-9766-9145df04a0d0"
+    },
+    "image" : null,
+    "name" : "Codex Test Widgets",
+    "order" : null,
+    "scada" : false,
+    "title" : "Codex Test Widgets"
+  },
+  "fqns" : [ ],
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

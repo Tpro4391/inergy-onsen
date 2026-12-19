@@ -1,0 +1,776 @@
+{
+  "entityType" : "DEVICE",
+  "entity" : {
+    "additionalInfo" : {
+      "lastConnectedGateway" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "deviceData" : {
+      "configuration" : {
+        "type" : "DEFAULT",
+        "type" : "DEFAULT"
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "deviceProfileId" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "628fe250-95fc-11f1-9766-9145df04a0d0"
+    },
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e8c480-d673-11f1-a6d9-970576ca9a33"
+    },
+    "label" : "Tủ ĐL Bể Lạnh 1 - 16°C (MCC-02)",
+    "name" : "ONSEN_ADL400_02",
+    "softwareId" : null,
+    "type" : "Power_Meter"
+  },
+  "credentials" : {
+    "credentialsId" : "ayobguoweVhOvaX179WP",
+    "credentialsType" : "ACCESS_TOKEN",
+    "credentialsValue" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e8c480-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3286
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e8c480-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3374
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : true,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "active",
+      "lastUpdateTs" : 1797583748241,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarmCode",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : "COMM_FAULT"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarmLevel",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : "Mất kết nối PLC / Modbus - MAJOR - COMM_FAULT"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarmNote",
+      "lastUpdateTs" : 1797156051673,
+      "longValue" : null,
+      "strValue" : "Thiết bị ONSEN_ADL400_02 (Power_Meter) mất kết nối phần cứng: PLC_CPU_STOP_OR_FROZEN"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 19.21,
+      "jsonValue" : null,
+      "key" : "base_p_kw",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 70.5,
+      "jsonValue" : null,
+      "key" : "baseline_kwh_day",
+      "lastUpdateTs" : 1797613200445,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 1631.63,
+      "jsonValue" : null,
+      "key" : "baseline_kwh_month",
+      "lastUpdateTs" : 1796630364914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 1596.54,
+      "jsonValue" : null,
+      "key" : "baseline_kwh_quarter",
+      "lastUpdateTs" : 1793592758609,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 33.6,
+      "jsonValue" : null,
+      "key" : "baseline_kwh_week",
+      "lastUpdateTs" : 1797407499353,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 1596.54,
+      "jsonValue" : null,
+      "key" : "baseline_kwh_year",
+      "lastUpdateTs" : 1793592758609,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "cabinet_name",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Tủ ĐL Bể Lạnh 1 - 16°C (MCC-02)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "comm_status",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : "OFFLINE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "ct_ratio",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "100/5A (20x)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.04,
+      "jsonValue" : null,
+      "key" : "delta_kwh",
+      "lastUpdateTs" : 1797156050045,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "delta_kwh_normal",
+      "lastUpdateTs" : 1797155978654,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "delta_kwh_offpeak",
+      "lastUpdateTs" : 1797109182475,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.04,
+      "jsonValue" : null,
+      "key" : "delta_kwh_peak",
+      "lastUpdateTs" : 1797156050045,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "displayName",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Tủ ĐL Bể Lạnh 1 - 16°C (MCC-02)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "errorReason",
+      "lastUpdateTs" : 1797156051673,
+      "longValue" : null,
+      "strValue" : "PLC_CPU_STOP_OR_FROZEN"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "evn_tou_tier",
+      "lastUpdateTs" : 1797155978654,
+      "longValue" : null,
+      "strValue" : "peak"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "i_a",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "i_b",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "i_c",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "i_total",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "inactivityAlarmTime",
+      "lastUpdateTs" : 1797583748241,
+      "longValue" : 0,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "kwh_month",
+      "lastUpdateTs" : 1797156048961,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "kwh_quarter",
+      "lastUpdateTs" : 1797156048961,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "kwh_today",
+      "lastUpdateTs" : 1797644400568,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "kwh_week",
+      "lastUpdateTs" : 1797644400568,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "kwh_year",
+      "lastUpdateTs" : 1797156048961,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 36.9,
+      "jsonValue" : null,
+      "key" : "kwh_yesterday",
+      "lastUpdateTs" : 1797613200445,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastActivityTime",
+      "lastUpdateTs" : 1797646802234,
+      "longValue" : 1797646800650,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastConnectTime",
+      "lastUpdateTs" : 1797588747235,
+      "longValue" : 1797588747235,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastDisconnectTime",
+      "lastUpdateTs" : 1797588746908,
+      "longValue" : 1797588746908,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "last_error_ts",
+      "lastUpdateTs" : 1797156051673,
+      "longValue" : 1797156050000,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "last_meter_ts",
+      "lastUpdateTs" : 1797156050045,
+      "longValue" : 1797156050000,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 32.81,
+      "jsonValue" : null,
+      "key" : "last_raw_kwh",
+      "lastUpdateTs" : 1797646800790,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "meter_model",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Acrel ADL400 (3-Phase RS485 via Samkoon PLC Concentrator)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.88,
+      "jsonValue" : null,
+      "key" : "nominal_pf",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "nominal_voltage",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 380,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "online",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : 0,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "p_a",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "p_b",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "p_c",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "p_total",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "parentAssetId",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    }, {
+      "booleanValue" : true,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "peak_overload_warning",
+      "lastUpdateTs" : 1797155978654,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "period_day_id",
+      "lastUpdateTs" : 1797613200445,
+      "longValue" : null,
+      "strValue" : "2026-12-19"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "period_month_id",
+      "lastUpdateTs" : 1796630364914,
+      "longValue" : null,
+      "strValue" : "2026-12"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "period_quarter_id",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "2026-Q4"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "period_week_id",
+      "lastUpdateTs" : 1797586538144,
+      "longValue" : null,
+      "strValue" : "W20801"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "period_year_id",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 2026,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "q_total",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "quality",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : "BAD"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 22.5,
+      "jsonValue" : null,
+      "key" : "rated_kw",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.38,
+      "jsonValue" : null,
+      "key" : "ratio_a",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.38,
+      "jsonValue" : null,
+      "key" : "ratio_b",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "s_total",
+      "lastUpdateTs" : 1793965921372,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "shortLabel",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Bể Lạnh 1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sub_loads_config",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "[{\"id\": \"SL01\", \"code\": \"CHILLER_Z02\", \"name\": \"Chiller Bể Lạnh 1 (3 Pha)\", \"type\": \"3P_COMBO\", \"ratedKw\": 14.0, \"minPct\": 35, \"lifeHrs\": 3180.0, \"cycleHrs\": 312.5, \"limitHrs\": 1000, \"lastReset\": \"05/09/2026\"}, {\"id\": \"SL02\", \"code\": \"PUMP_Z02_A\", \"name\": \"Bơm Tuần Hoàn Lạnh 1A (Pha A)\", \"type\": \"PHASE_A\", \"ratedKw\": 2.8, \"minPct\": 35, \"lifeHrs\": 3180.0, \"cycleHrs\": 312.5, \"limitHrs\": 1000, \"lastReset\": \"05/09/2026\"}, {\"id\": \"SL03\", \"code\": \"PUMP_Z02_B\", \"name\": \"Bơm Lọc Bể Lạnh 1B (Pha B)\", \"type\": \"PHASE_B\", \"ratedKw\": 2.8, \"minPct\": 35, \"lifeHrs\": 2950.0, \"cycleHrs\": 280.0, \"limitHrs\": 1000, \"lastReset\": \"05/09/2026\"}]"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_flat",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 2650,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_mode",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "TOU"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_normal",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 2666,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_offpeak",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 1622,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_peak",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 4587,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_vnd_per_kwh",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 2650,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 557.9,
+      "jsonValue" : null,
+      "key" : "tou_bt_month",
+      "lastUpdateTs" : 1797155944451,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 3238.8,
+      "jsonValue" : null,
+      "key" : "tou_bt_quarter",
+      "lastUpdateTs" : 1797155944451,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 42.9,
+      "jsonValue" : null,
+      "key" : "tou_bt_today",
+      "lastUpdateTs" : 1797155944451,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 42.9,
+      "jsonValue" : null,
+      "key" : "tou_bt_week",
+      "lastUpdateTs" : 1797155944451,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 3238.8,
+      "jsonValue" : null,
+      "key" : "tou_bt_year",
+      "lastUpdateTs" : 1797155944451,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 147.0,
+      "jsonValue" : null,
+      "key" : "tou_cd_month",
+      "lastUpdateTs" : 1797156026096,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 984.3,
+      "jsonValue" : null,
+      "key" : "tou_cd_quarter",
+      "lastUpdateTs" : 1797156026096,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.1,
+      "jsonValue" : null,
+      "key" : "tou_cd_today",
+      "lastUpdateTs" : 1797156026096,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.1,
+      "jsonValue" : null,
+      "key" : "tou_cd_week",
+      "lastUpdateTs" : 1797156026096,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 984.3,
+      "jsonValue" : null,
+      "key" : "tou_cd_year",
+      "lastUpdateTs" : 1797156026096,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tou_schedule_desc",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "EVN Kinh doanh (<6kV): BT 2.666đ | CĐ 4.587đ | TĐ 1.622đ"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 207.7,
+      "jsonValue" : null,
+      "key" : "tou_td_month",
+      "lastUpdateTs" : 1797109152343,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 1391.0,
+      "jsonValue" : null,
+      "key" : "tou_td_quarter",
+      "lastUpdateTs" : 1797109152343,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "tou_td_today",
+      "lastUpdateTs" : 1797138043406,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0,
+      "jsonValue" : null,
+      "key" : "tou_td_week",
+      "lastUpdateTs" : 1797138043406,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 1391.0,
+      "jsonValue" : null,
+      "key" : "tou_td_year",
+      "lastUpdateTs" : 1797109152343,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "vat_pct",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : 8,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.0702,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1797318492693,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.3567,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1797318492693,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneCode",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Z02"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneTitle",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Bể lạnh 1 (16°C)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zone_code",
+      "lastUpdateTs" : 1793594562972,
+      "longValue" : null,
+      "strValue" : "Z02"
+    } ],
+    "SHARED_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ ]
+}

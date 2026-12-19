@@ -1,0 +1,209 @@
+{
+  "entityType" : "ASSET",
+  "entity" : {
+    "additionalInfo" : null,
+    "assetProfileId" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62c60d80-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Grand Hotel Onsen & Sauna Tầng 4",
+    "name" : "AST_GRAND_HOTEL_ONSEN",
+    "type" : "Onsen_Facility"
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3401
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "861ada40-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1607
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "861d7250-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1608
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "86203170-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1609
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "8d1155f0-d674-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3402
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3400
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : 4800.0,
+      "jsonValue" : null,
+      "key" : "daily_kwh_budget",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "dedup_energy_sec",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : 300,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "dedup_runtime_sec",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : 900,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "dedup_telemetry_sec",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : 60,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "dedup_threshold_sec",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : 1800,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "gateway_ip",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : null,
+      "strValue" : "10.212.156.20"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "gateway_model",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : null,
+      "strValue" : "Advantech ECU-1251 (EdgeLink Studio)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 144000.0,
+      "jsonValue" : null,
+      "key" : "monthly_kwh_budget",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_normal",
+      "lastUpdateTs" : 1793329850549,
+      "longValue" : 2666,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_offpeak",
+      "lastUpdateTs" : 1793329850549,
+      "longValue" : 1622,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tariff_peak",
+      "lastUpdateTs" : 1793329850549,
+      "longValue" : 4587,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "ttl_days",
+      "lastUpdateTs" : 1793328432972,
+      "longValue" : 365,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 8.0,
+      "jsonValue" : null,
+      "key" : "vat_pct",
+      "lastUpdateTs" : 1793329850549,
+      "longValue" : null,
+      "strValue" : null
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

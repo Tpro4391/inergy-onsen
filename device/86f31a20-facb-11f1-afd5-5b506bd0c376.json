@@ -1,0 +1,83 @@
+{
+  "entityType" : "DEVICE",
+  "entity" : {
+    "additionalInfo" : {
+      "lastConnectedGateway" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "7a3d6e40-d404-11f1-a6d9-970576ca9a33"
+    },
+    "deviceData" : {
+      "configuration" : {
+        "type" : "DEFAULT",
+        "type" : "DEFAULT"
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "deviceProfileId" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "86ec6360-facb-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE",
+      "id" : "86f31a20-facb-11f1-afd5-5b506bd0c376"
+    },
+    "label" : null,
+    "name" : "ONSEN_VX4_16",
+    "softwareId" : null,
+    "type" : "AMI_Device"
+  },
+  "credentials" : {
+    "credentialsId" : "u8NRRrij5qrO8tpxsm7V",
+    "credentialsType" : "ACCESS_TOKEN",
+    "credentialsValue" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "86f31a20-facb-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 5641
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : true,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "active",
+      "lastUpdateTs" : 1797588747501,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastActivityTime",
+      "lastUpdateTs" : 1797646658242,
+      "longValue" : 1797646657026,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastConnectTime",
+      "lastUpdateTs" : 1797588747501,
+      "longValue" : 1797588747501,
+      "strValue" : null
+    } ],
+    "SHARED_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ ]
+}

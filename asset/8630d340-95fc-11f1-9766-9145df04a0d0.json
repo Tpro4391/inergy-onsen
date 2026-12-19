@@ -1,0 +1,429 @@
+{
+  "entityType" : "ASSET",
+  "entity" : {
+    "additionalInfo" : null,
+    "assetProfileId" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62d0bbe0-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET",
+      "id" : "8630d340-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Phòng Xông Ướt To",
+    "name" : "AST_STEAM_BIG",
+    "type" : "Sauna_Room"
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86203170-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "8630d340-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1616
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "8630d340-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3393
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : 48.0,
+      "jsonValue" : null,
+      "key" : "H",
+      "lastUpdateTs" : 1793588719055,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 52.0,
+      "jsonValue" : null,
+      "key" : "HH",
+      "lastUpdateTs" : 1793588719055,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 40.0,
+      "jsonValue" : null,
+      "key" : "L",
+      "lastUpdateTs" : 1793588719055,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 36.0,
+      "jsonValue" : null,
+      "key" : "LL",
+      "lastUpdateTs" : 1793588719055,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_H",
+      "lastUpdateTs" : 1797405158236,
+      "longValue" : 48,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_HH",
+      "lastUpdateTs" : 1797405158236,
+      "longValue" : 52,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_L",
+      "lastUpdateTs" : 1797405158236,
+      "longValue" : 40,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_LL",
+      "lastUpdateTs" : 1797405158236,
+      "longValue" : 36,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "comm_status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "ONLINE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "diKeysJson",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "[\"DI_09_X10\", \"DI_10_X11\"]"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_label",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "2 Máy tạo hơi xông ướt lớn"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "STANDBY"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_running_count",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : 0,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_total_count",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : 2,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "displayName",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "Phòng xông ướt lớn (2 Máy)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "errorReason",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.4495601239110363,
+      "jsonValue" : null,
+      "key" : "latitude",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.3569318369164822,
+      "jsonValue" : null,
+      "key" : "longitude",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "meterLabel",
+      "lastUpdateTs" : 1793599528921,
+      "longValue" : null,
+      "strValue" : "ONSEN_ADL400_10, ONSEN_ADL400_11"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "navOrder",
+      "lastUpdateTs" : 1793324550953,
+      "longValue" : 7,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "online",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.025404981088988792,0.7970214511691883],[0.12755395185879256,0.7971114167812929],[0.12783940108451153,0.8483493810178817],[0.024828644927557476,0.8490371389270976]]",
+      "key" : "perimeter",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.045,0.872],[0.204,0.872],[0.204,0.962],[0.045,0.962]]",
+      "key" : "perimeter_3d",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "primaryMachineLabel",
+      "lastUpdateTs" : 1793240384988,
+      "longValue" : null,
+      "strValue" : "2 Máy tạo hơi xông ướt lớn"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "PT100_CH08_SaunaUot_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key2",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Name",
+      "lastUpdateTs" : 1793599528921,
+      "longValue" : null,
+      "strValue" : "PT100_CH08_SaunaUot_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "quality",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "GOOD"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "scada_diagram_url",
+      "lastUpdateTs" : 1797584505052,
+      "longValue" : null,
+      "strValue" : "tb-image;/api/images/tenant/scada_z07_(1).webp"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "shortLabel",
+      "lastUpdateTs" : 1793324550953,
+      "longValue" : null,
+      "strValue" : "Xông Ướt Lớn"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_control_mode",
+      "lastUpdateTs" : 1793345608235,
+      "longValue" : null,
+      "strValue" : "2 Máy phát hơi ướt lớn (Steam Gen 1 & 2 - mỗi máy 65kW) đo qua METER_10 và METER_11. Chạy chính/phụ hoặc song song khi khởi động đầu ca, tự động ngắt khi đạt 45°C."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_thermal_criteria",
+      "lastUpdateTs" : 1793345608235,
+      "longValue" : null,
+      "strValue" : "Duy trì nhiệt độ phòng xông ướt lớn 44.0°C – 46.0°C (Mục tiêu 45°C, độ ẩm bão hòa 95%–100%). Cảnh báo cao (H) ở 46°C, cắt bảo vệ quá nhiệt hơi nước (HH) ở 48°C–50°C."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "STANDBY"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "summaryQuote",
+      "lastUpdateTs" : 1793345608235,
+      "longValue" : null,
+      "strValue" : "Phòng Xông Ướt Lớn (2 Máy tạo hơi công suất lớn) — Kiểm soát mực nước bầu đun, chu kỳ xả cặn và bảo vệ chống bỏng hơi."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetTemp",
+      "lastUpdateTs" : 1797405158236,
+      "longValue" : 42,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tempSourceMode",
+      "lastUpdateTs" : 1793599528921,
+      "longValue" : null,
+      "strValue" : "AUTO_PT100_FIRST"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 43.9,
+      "jsonValue" : null,
+      "key" : "temperature",
+      "lastUpdateTs" : 1793596696905,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tk4sName",
+      "lastUpdateTs" : 1793599528921,
+      "longValue" : null,
+      "strValue" : "NONE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "watchItemsHtml",
+      "lastUpdateTs" : 1793345608235,
+      "longValue" : null,
+      "strValue" : "<li>Kiểm tra van cấp nước mềm, cảm biến mức nước trong bầu đun và van xả cặn tự động (Auto-drain) của 2 máy tạo hơi.</li><li>Đảm bảo đầu phun hơi trong phòng xông có chụp bảo vệ chống bỏng hơi trực tiếp cho khách.</li><li>Theo dõi chu kỳ đóng/cắt của DI_STEAM_GEN_1 & DI_STEAM_GEN_2 trên tab Nhật ký Bật/Tắt.</li><li>Kiểm tra bình hương liệu/tinh dầu thảo dược và bơm định lượng đi kèm.</li>"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.51,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.68,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetId",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "8630d340-95fc-11f1-9766-9145df04a0d0"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetName",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "AST_STEAM_BIG"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneCode",
+      "lastUpdateTs" : 1793594565914,
+      "longValue" : null,
+      "strValue" : "Z07"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneLabel",
+      "lastUpdateTs" : 1793240384988,
+      "longValue" : null,
+      "strValue" : "Phòng xông ướt lớn (Z07)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneTitle",
+      "lastUpdateTs" : 1793324550953,
+      "longValue" : null,
+      "strValue" : "Phòng xông ướt lớn (2 Máy)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zone_io_mapping_json",
+      "lastUpdateTs" : 1793599528921,
+      "longValue" : null,
+      "strValue" : "{\"zoneCode\":\"Z07\",\"assetName\":\"AST_STEAM_BIG\",\"zoneTitle\":\"Phòng xông ướt lớn (2 Máy)\",\"tempConfig\":{\"mode\":\"AUTO_PT100_FIRST\",\"pt100Primary\":\"PT100_CH08_SaunaUot_1\",\"pt100Secondary\":\"NONE\",\"tk4sDevice\":\"NONE\",\"offsetC\":0,\"maxDiffWarnC\":3},\"meterDevice\":\"ONSEN_ADL400_10\",\"extraMeters\":[\"ONSEN_ADL400_11\"],\"machines\":[{\"id\":\"Z07_M01\",\"code\":\"STEAM_GEN_1\",\"name\":\"Máy Phát Hơi Xông Ướt Lớn #1 (MCC-10)\",\"statusMode\":\"HYBRID_DI_AND_POWER\",\"diKey\":\"DI_09_X10\",\"doKey\":\"DO_10_Y11\",\"doChannel\":9,\"meterDevice\":\"ONSEN_ADL400_10\",\"phase\":\"3P_SOLO\",\"ratedKw\":65.5,\"runThresholdKw\":1.5},{\"id\":\"Z07_M02\",\"code\":\"STEAM_GEN_2\",\"name\":\"Máy Phát Hơi Xông Ướt Lớn #2 (MCC-11)\",\"statusMode\":\"HYBRID_DI_AND_POWER\",\"diKey\":\"DI_10_X11\",\"doKey\":\"DO_11_Y12\",\"doChannel\":10,\"meterDevice\":\"ONSEN_ADL400_11\",\"phase\":\"3P_SOLO\",\"ratedKw\":84,\"runThresholdKw\":1.5},{\"id\":\"Z07_M03\",\"code\":\"STEAM_PUMP_1\",\"name\":\"Bơm Cấp Nước & Tinh Dầu #1 (Pha A)\",\"statusMode\":\"POWER_ONLY\",\"diKey\":\"NONE\",\"doKey\":\"NONE\",\"doChannel\":-1,\"meterDevice\":\"ONSEN_ADL400_10\",\"phase\":\"PHASE_A\",\"ratedKw\":2,\"runThresholdKw\":0.15},{\"id\":\"Z07_M04\",\"code\":\"STEAM_PUMP_2\",\"name\":\"Bơm Cấp Nước & Xả Cặn Tự Động #2 (Pha B)\",\"statusMode\":\"POWER_ONLY\",\"diKey\":\"NONE\",\"doKey\":\"NONE\",\"doChannel\":-1,\"meterDevice\":\"ONSEN_ADL400_11\",\"phase\":\"PHASE_B\",\"ratedKw\":2.1,\"runThresholdKw\":0.15}]}"
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

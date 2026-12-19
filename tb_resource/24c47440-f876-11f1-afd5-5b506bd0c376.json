@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyOCIgZmlsbD0iIzA2NGUzYiIgc3Ryb2tlPSIjMTBiOTgxIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMzIgMTcgTDM3IDI4IEwzMiAzMiBMMjcgMjggWiBNNDcgMzIgTDM2IDM3IEwzMiAzMiBMMzYgMjcgWiBNMzIgNDcgTDI3IDM2IEwzMiAzMiBMMzcgMzYgWiBNMTcgMzIgTDI4IDI3IEwzMiAzMiBMMjggMzcgWiIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQiIGZpbGw9IiNlY2ZkZjUiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjEyIiByPSI3IiBmaWxsPSIjMTBiOTgxIiBzdHJva2U9IiMwMjJjMjIiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 64,
+      "height" : 64,
+      "size" : 536,
+      "etag" : "f7567163b889432f820ada4f58098b81ee400ee763a8a5511c433ee8806ced1f",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 64,
+        "height" : 64,
+        "size" : 536,
+        "etag" : "f7567163b889432f820ada4f58098b81ee400ee763a8a5511c433ee8806ced1f"
+      }
+    },
+    "etag" : "f7567163b889432f820ada4f58098b81ee400ee763a8a5511c433ee8806ced1f",
+    "externalId" : null,
+    "fileName" : "ami_pump_run.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "24c47440-f876-11f1-afd5-5b506bd0c376"
+    },
+    "link" : "/api/images/tenant/ami_pump_run.svg",
+    "name" : "ami_pump_run",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/jWwRvLwwkhmgYTc1ricTZT7YX8DPgZyW",
+    "publicResourceKey" : "jWwRvLwwkhmgYTc1ricTZT7YX8DPgZyW",
+    "resourceKey" : "ami_pump_run.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "ami_pump_run"
+  }
+}

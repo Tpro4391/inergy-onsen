@@ -1,0 +1,173 @@
+{
+  "entityType" : "DEVICE_PROFILE",
+  "entity" : {
+    "default" : false,
+    "defaultDashboardId" : null,
+    "defaultEdgeRuleChainId" : null,
+    "defaultQueueName" : null,
+    "defaultRuleChainId" : null,
+    "description" : "Hanyoung VX4 Pool Temperature Controller (Modbus RTU ID 11..15 via PLC v3.20)",
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "bad55590-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "image" : null,
+    "name" : "VX4_Controller",
+    "profileData" : {
+      "alarms" : null,
+      "configuration" : {
+        "type" : "DEFAULT"
+      },
+      "provisionConfiguration" : {
+        "type" : "DISABLED",
+        "provisionDeviceSecret" : null
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "provisionDeviceKey" : null,
+    "provisionType" : "DISABLED",
+    "softwareId" : null,
+    "transportType" : "DEFAULT",
+    "type" : "DEFAULT"
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ {
+    "additionalInfo" : null,
+    "configuration" : {
+      "type" : "ALARM",
+      "arguments" : {
+        "comm" : {
+          "defaultValue" : "ONLINE",
+          "refEntityKey" : {
+            "key" : "comm_status",
+            "type" : "TS_LATEST"
+          }
+        },
+        "err" : {
+          "defaultValue" : "0",
+          "refEntityKey" : {
+            "key" : "Err_Status",
+            "type" : "TS_LATEST"
+          }
+        }
+      },
+      "clearRule" : {
+        "alarmDetails" : null,
+        "condition" : {
+          "type" : "SIMPLE",
+          "expression" : {
+            "type" : "TBEL",
+            "expression" : "return err == 0;"
+          },
+          "schedule" : null
+        },
+        "dashboardId" : null
+      },
+      "createRules" : {
+        "MAJOR" : {
+          "alarmDetails" : "BĐK nhiệt báo lỗi cảm biến (Err_Status != 0, vd. B.OUT hở cảm biến)",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"ONLINE\") && err != 0;"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 30
+            }
+          },
+          "dashboardId" : null
+        }
+      },
+      "output" : null,
+      "propagate" : false,
+      "propagateRelationTypes" : [ ],
+      "propagateToOwner" : false,
+      "propagateToTenant" : false
+    },
+    "configurationVersion" : 0,
+    "debugSettings" : null,
+    "name" : "Lỗi cảm biến BĐK nhiệt",
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "a9597c60-95fb-11f1-9766-9145df04a0d0"
+    },
+    "type" : "ALARM"
+  }, {
+    "additionalInfo" : null,
+    "configuration" : {
+      "type" : "ALARM",
+      "arguments" : {
+        "active" : {
+          "defaultValue" : "true",
+          "refEntityKey" : {
+            "key" : "active",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "comm" : {
+          "defaultValue" : "ONLINE",
+          "refEntityKey" : {
+            "key" : "comm_status",
+            "type" : "TS_LATEST"
+          }
+        }
+      },
+      "clearRule" : {
+        "alarmDetails" : null,
+        "condition" : {
+          "type" : "SIMPLE",
+          "expression" : {
+            "type" : "TBEL",
+            "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"ONLINE\") && !String.valueOf(active).equals(\"false\");"
+          },
+          "schedule" : null
+        },
+        "dashboardId" : null
+      },
+      "createRules" : {
+        "MAJOR" : {
+          "alarmDetails" : "Thiết bị mất kết nối (RS485/Modbus hoặc gateway) liên tục quá 30 giây",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"OFFLINE\") || String.valueOf(active).equals(\"false\");"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 30
+            }
+          },
+          "dashboardId" : null
+        }
+      },
+      "output" : null,
+      "propagate" : false,
+      "propagateRelationTypes" : [ ],
+      "propagateToOwner" : false,
+      "propagateToTenant" : false
+    },
+    "configurationVersion" : 0,
+    "debugSettings" : null,
+    "name" : "Mất kết nối thiết bị",
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "a9597c60-95fb-11f1-9766-9145df04a0d0"
+    },
+    "type" : "ALARM"
+  } ]
+}

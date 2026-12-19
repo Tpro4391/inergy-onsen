@@ -1,0 +1,34 @@
+{
+  "entityType" : "WIDGET_TYPE",
+  "entity" : {
+    "id" : {
+      "entityType" : "WIDGET_TYPE",
+      "id" : "c9838670-f89d-11f1-afd5-5b506bd0c376"
+    },
+    "fqn" : "amitech.scada_energy_summary",
+    "name" : "AMITECH SCADA Energy & TOU KPI Bar",
+    "deprecated" : false,
+    "scada" : false,
+    "descriptor" : {
+      "type" : "latest",
+      "sizeX" : 23,
+      "sizeY" : 3,
+      "resources" : [ ],
+      "templateHtml" : "<div class=\"ami-scada-root\" style=\"width:100%;height:100%;\"></div>",
+      "templateCss" : ".ami-scada-root { width: 100%; height: 100%; box-sizing: border-box; }",
+      "controllerScript" : "self.onInit = function() {\n  self.el = self.ctx.$container[0].querySelector('.ami-scada-root');\n  self.onDataUpdated();\n};\nself.onDataUpdated = function() {\n  if (!self.el) return;\n  var rows = [];\n  var dsData = self.ctx.data || [];\n  var byEnt = {};\n  dsData.forEach(function(item) {\n    if (!item || !item.datasource) return;\n    var en = item.datasource.entityName || item.datasource.name || 'default';\n    if (!byEnt[en]) byEnt[en] = { entityName: en };\n    var val = (item.data && item.data.length) ? item.data[item.data.length - 1][1] : undefined;\n    if (item.dataKey && item.dataKey.name) byEnt[en][item.dataKey.name] = val;\n  });\n  Object.keys(byEnt).forEach(function(k) { rows.push(byEnt[k]); });\n  var data = rows;\n  var ctx = self.ctx;\n  var html = (function(data, ctx) {\nvar rows = Array.isArray(data) ? data : [];\nvar totP = 0, totToday = 0, totMonth = 0, touCd = 0, touBt = 0, touTd = 0, onlineCnt = 0;\nrows.forEach(function(r) {\n  if (!r) return;\n  var p = parseFloat(r.Power_Active_Total); if (isFinite(p)) totP += p;\n  var td = parseFloat(r.kwh_today); if (isFinite(td)) totToday += td;\n  var mo = parseFloat(r.kwh_month); if (isFinite(mo)) totMonth += mo;\n  var cd = parseFloat(r.tou_cd_today); if (isFinite(cd)) touCd += cd;\n  var bt = parseFloat(r.tou_bt_today); if (isFinite(bt)) touBt += bt;\n  var low = parseFloat(r.tou_td_today); if (isFinite(low)) touTd += low;\n  if (String(r.comm_status || '').toUpperCase() === 'ONLINE' || r.online === 1 || r.online === '1') onlineCnt++;\n});\nvar card = function(title, val, sub, color) {\n  return '<div style=\"flex:1;min-width:180px;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;\">'\n    + '<div style=\"font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;\">' + title + '</div>'\n    + '<div style=\"font-size:24px;font-weight:900;color:' + color + ';margin:4px 0;\">' + val + '</div>'\n    + '<div style=\"font-size:11px;color:#64748b;\">' + sub + '</div>'\n    + '</div>';\n};\nreturn '<div style=\"height:100%;display:flex;gap:10px;font-family:Inter,Segoe UI,sans-serif;box-sizing:border-box;\">'\n  + card('⚡ Tổng công suất Live', totP.toFixed(2) + ' kW', '5 tủ đồng hồ điện 3 pha', '#38bdf8')\n  + card('📅 Điện năng Hôm nay', totToday.toFixed(1) + ' kWh', 'CĐ: ' + touCd.toFixed(1) + ' • BT: ' + touBt.toFixed(1) + ' • TĐ: ' + touTd.toFixed(1), '#34d399')\n  + card('📆 Điện năng Tháng này', totMonth.toFixed(1) + ' kWh', 'Tích lũy theo Rule Chain TOU', '#fbbf24')\n  + card('🔌 Kết nối Đồng hồ RS485', onlineCnt + ' / ' + (rows.length || 5) + ' ONLINE', onlineCnt === rows.length && rows.length > 0 ? 'Tất cả đồng hồ hoạt động ổn định' : 'Kiểm tra đồng hồ mất RS485', onlineCnt === rows.length && rows.length > 0 ? '#34d399' : '#f87171')\n+ '</div>';\n\n  })(data, ctx);\n  if (typeof html === 'string') self.el.innerHTML = html;\n};\n",
+      "settingsForm" : [ ],
+      "dataKeySettingsForm" : [ ],
+      "defaultConfig" : "{\"datasources\":[],\"showTitle\":false,\"dropShadow\":false,\"backgroundColor\":\"transparent\",\"color\":\"#f1f5f9\",\"padding\":\"0px\",\"margin\":\"0px\",\"settings\":{}}"
+    },
+    "image" : null,
+    "description" : "Dải 4 thẻ KPI Điện năng Live, Hôm nay (TOU CĐ/BT/TĐ), Tháng và trạng thái RS485.",
+    "tags" : [ "amitech", "scada", "onsen", "inergy" ],
+    "externalId" : null,
+    "resources" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

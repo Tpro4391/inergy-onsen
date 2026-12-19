@@ -1,0 +1,29 @@
+{
+  "entityType" : "RULE_CHAIN",
+  "entity" : {
+    "additionalInfo" : {
+      "description" : "Rule Chain tự động sinh cảnh báo CRITICAL/WARNING cho 4 ngưỡng nhiệt độ LL, L, H, HH với Hysteresis 0.5°C"
+    },
+    "configuration" : { },
+    "debugMode" : false,
+    "externalId" : null,
+    "firstRuleNodeId" : null,
+    "id" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "6254d520-95fc-11f1-9766-9145df04a0d0"
+    },
+    "name" : "Ami-Onsen 4-Threshold Temperature Alarms",
+    "root" : false,
+    "type" : "CORE"
+  },
+  "metaData" : {
+    "connections" : null,
+    "firstNodeIndex" : null,
+    "nodes" : [ ],
+    "ruleChainConnections" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

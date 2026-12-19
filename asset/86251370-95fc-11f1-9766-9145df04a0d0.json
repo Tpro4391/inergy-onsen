@@ -1,0 +1,465 @@
+{
+  "entityType" : "ASSET",
+  "entity" : {
+    "additionalInfo" : {
+      "description" : ""
+    },
+    "assetProfileId" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62ce71f0-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Bể Lạnh Bé",
+    "name" : "AST_COLD_POOL_1",
+    "type" : "Onsen_Pool"
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "861ada40-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1611
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3375
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e8c480-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3374
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "bba32ce0-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 5209
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : 19.0,
+      "jsonValue" : null,
+      "key" : "H",
+      "lastUpdateTs" : 1793588717778,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 22.0,
+      "jsonValue" : null,
+      "key" : "HH",
+      "lastUpdateTs" : 1793588717778,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 13.0,
+      "jsonValue" : null,
+      "key" : "L",
+      "lastUpdateTs" : 1793588717778,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 10.0,
+      "jsonValue" : null,
+      "key" : "LL",
+      "lastUpdateTs" : 1793588717778,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 19.0,
+      "jsonValue" : null,
+      "key" : "alarm_H",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 22.0,
+      "jsonValue" : null,
+      "key" : "alarm_HH",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 13.0,
+      "jsonValue" : null,
+      "key" : "alarm_L",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 10.0,
+      "jsonValue" : null,
+      "key" : "alarm_LL",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "comm_status",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : null,
+      "strValue" : "ONLINE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "diKeysJson",
+      "lastUpdateTs" : 1797404938412,
+      "longValue" : null,
+      "strValue" : "[\"DI_02_X1\"]"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_label",
+      "lastUpdateTs" : 1797404938412,
+      "longValue" : null,
+      "strValue" : "Bơm tuần hoàn Chiller 1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_status",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : null,
+      "strValue" : "RUNNING"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_running_count",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_total_count",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "displayName",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "Bể lạnh 1 (16°C)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "errorReason",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.240958886430948,
+      "jsonValue" : null,
+      "key" : "latitude",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "longitude",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "0.22070803384900822"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "meterLabel",
+      "lastUpdateTs" : 1793599528885,
+      "longValue" : null,
+      "strValue" : "ONSEN_ADL400_02"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "navOrder",
+      "lastUpdateTs" : 1793324547499,
+      "longValue" : 2,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "online",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "panelName",
+      "lastUpdateTs" : 1797404938412,
+      "longValue" : null,
+      "strValue" : "TỦ ĐIỆN BỂ LẠNH BÉ"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.021253602305475506,0.5396516903825973],[0.06352065321805955,0.5400862181235963],[0.06376080691642651,0.5884228482242129],[0.05631604226705091,0.5879845770819077],[0.056676272814601344,0.6224314972613092],[0.021403315316794874,0.6224209078404401]]",
+      "key" : "perimeter",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.040083,0.27971],[0.121785,0.280671],[0.12225,0.387591],[0.107859,0.386622],[0.108555,0.462818],[0.040373,0.462795]]",
+      "key" : "perimeter_3d",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "primaryMachineLabel",
+      "lastUpdateTs" : 1797404938412,
+      "longValue" : null,
+      "strValue" : "Bơm tuần hoàn Chiller 1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "PT100_CH04_BoiLanh18_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key2",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Name",
+      "lastUpdateTs" : 1793599528885,
+      "longValue" : null,
+      "strValue" : "PT100_CH04_BoiLanh18_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "quality",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : null,
+      "strValue" : "GOOD"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "scada_diagram_url",
+      "lastUpdateTs" : 1797584504613,
+      "longValue" : null,
+      "strValue" : "tb-image;/api/images/tenant/scada_z02_(1).webp"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "shortLabel",
+      "lastUpdateTs" : 1793324547499,
+      "longValue" : null,
+      "strValue" : "Bể Lạnh 1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_control_mode",
+      "lastUpdateTs" : 1793345607538,
+      "longValue" : null,
+      "strValue" : "Cụm Chiller bể lạnh 1 (3 pha) đóng/cắt tự động theo nhiệt độ PT100_COLD_POOL_1; Bơm tuần hoàn (Pha A) và Bơm lọc (Pha B) duy trì dòng chảy liên tục qua bình lọc cát."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_thermal_criteria",
+      "lastUpdateTs" : 1793345607538,
+      "longValue" : null,
+      "strValue" : "Duy trì nhiệt độ nước lạnh sâu 15.0°C – 16.5°C (Mục tiêu 16°C). Ngưỡng cảnh báo thấp (L) 12°C, cắt bảo vệ chống đóng băng giàn lạnh (LL) 10°C; cảnh báo cao (H) 20°C, rất cao (HH) 25°C."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "status",
+      "lastUpdateTs" : 1793595045053,
+      "longValue" : null,
+      "strValue" : "RUNNING"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "summaryQuote",
+      "lastUpdateTs" : 1793345607538,
+      "longValue" : null,
+      "strValue" : "Bể lạnh sâu 16°C (Bể bé) — Kiểm soát chặt chẽ ngưỡng thấp LL (10°C) tránh đóng băng đường ống trao đổi nhiệt."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetTemp",
+      "lastUpdateTs" : 1793588717778,
+      "longValue" : null,
+      "strValue" : "16°C"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tempSourceMode",
+      "lastUpdateTs" : 1793599528885,
+      "longValue" : null,
+      "strValue" : "AUTO_PT100_FIRST"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 18.1,
+      "jsonValue" : null,
+      "key" : "temperature",
+      "lastUpdateTs" : 1793596562251,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tk4sName",
+      "lastUpdateTs" : 1793599528885,
+      "longValue" : null,
+      "strValue" : "ONSEN_TK4S_04"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "watchItemsHtml",
+      "lastUpdateTs" : 1793345607538,
+      "longValue" : null,
+      "strValue" : "<li>Giám sát sát sao ngưỡng chống đóng băng 10°C (LL) để bảo vệ bình bay hơi Chiller.</li><li>Kiểm tra áp suất gas cao áp / thấp áp của Chiller bể lạnh 1 trên tủ điều khiển.</li><li>Theo dõi dòng làm việc 2 bơm 1 pha (Pha A & Pha B) trên METER_02 tránh quá tải lệch pha.</li><li>Xả đáy vệ sinh bình lọc định kỳ và kiểm tra độ trong của nước bể lạnh bé.</li>"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.48,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.35,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetId",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "86251370-95fc-11f1-9766-9145df04a0d0"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetName",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "AST_COLD_POOL_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneCode",
+      "lastUpdateTs" : 1793594565008,
+      "longValue" : null,
+      "strValue" : "Z02"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneLabel",
+      "lastUpdateTs" : 1793240384336,
+      "longValue" : null,
+      "strValue" : "Bể lạnh 1 (Z02)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneTitle",
+      "lastUpdateTs" : 1793324547499,
+      "longValue" : null,
+      "strValue" : "Bể lạnh 1 (16°C)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zone_io_mapping_json",
+      "lastUpdateTs" : 1797404938412,
+      "longValue" : null,
+      "strValue" : "{\"zoneCode\": \"Z02\", \"assetName\": \"AST_COLD_POOL_1\", \"zoneTitle\": \"Bể lạnh 1 (16°C)\", \"tempConfig\": {\"mode\": \"AUTO_PT100_FIRST\", \"pt100Primary\": \"PT100_CH04_BoiLanh18_1\", \"pt100Secondary\": \"NONE\", \"tk4sDevice\": \"NONE\", \"offsetC\": 0, \"maxDiffWarnC\": 2.5, \"vx4Device\": \"ONSEN_VX4_12\"}, \"meterDevice\": \"ONSEN_ADL400_02\", \"extraMeters\": [], \"machines\": [{\"id\": \"Z02_M01\", \"name\": \"Bơm lọc\", \"fullName\": \"Bơm lọc\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z02_M02\", \"name\": \"Chiller 1\", \"fullName\": \"Chiller 1\", \"group\": \"Làm lạnh\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z02_M03\", \"name\": \"Bơm TH Chiller 1\", \"fullName\": \"Bơm tuần hoàn Chiller 1\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"DI\", \"diKey\": \"DI_02_X1\", \"doKey\": \"DO_03_Y2\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z02_M04\", \"name\": \"Chiller 2\", \"fullName\": \"Chiller 2\", \"group\": \"Làm lạnh\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z02_M05\", \"name\": \"Bơm TH Chiller 2\", \"fullName\": \"Bơm tuần hoàn Chiller 2\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z02_M06\", \"name\": \"Đèn chiếu sáng\", \"fullName\": \"Đèn chiếu sáng\", \"group\": \"Chiếu sáng\", \"panel\": \"TỦ ĐIỆN BỂ LẠNH BÉ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_02\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}], \"panelName\": \"TỦ ĐIỆN BỂ LẠNH BÉ\"}"
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

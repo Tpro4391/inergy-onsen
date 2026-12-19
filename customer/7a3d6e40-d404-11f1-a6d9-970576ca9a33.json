@@ -1,0 +1,30 @@
+{
+  "entityType" : "CUSTOMER",
+  "entity" : {
+    "additionalInfo" : {
+      "description" : "Đơn vị vận hành trực ca hệ thống BMS & EMS Tổ hợp Khoáng nóng Ami-Onsen",
+      "homeDashboardId" : "d32efb60-f85b-11f1-afd5-5b506bd0c376",
+      "homeDashboardHideToolbar" : true
+    },
+    "address" : null,
+    "address2" : null,
+    "city" : "Hanoi",
+    "country" : "Vietnam",
+    "email" : "operator@ami.vn",
+    "externalId" : null,
+    "id" : {
+      "entityType" : "CUSTOMER",
+      "id" : "7a3d6e40-d404-11f1-a6d9-970576ca9a33"
+    },
+    "name" : "Ban Vận Hành SCADA Ami-Onsen",
+    "phone" : "0900000000",
+    "state" : null,
+    "title" : "Ban Vận Hành SCADA Ami-Onsen",
+    "zip" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ ]
+}

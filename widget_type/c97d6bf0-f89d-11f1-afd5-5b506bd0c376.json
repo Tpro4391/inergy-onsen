@@ -1,0 +1,34 @@
+{
+  "entityType" : "WIDGET_TYPE",
+  "entity" : {
+    "id" : {
+      "entityType" : "WIDGET_TYPE",
+      "id" : "c97d6bf0-f89d-11f1-afd5-5b506bd0c376"
+    },
+    "fqn" : "amitech.scada_energy_meters",
+    "name" : "AMITECH SCADA 3-Phase Power Meters Table",
+    "deprecated" : false,
+    "scada" : false,
+    "descriptor" : {
+      "type" : "latest",
+      "sizeX" : 23,
+      "sizeY" : 6,
+      "resources" : [ ],
+      "templateHtml" : "<div class=\"ami-scada-root\" style=\"width:100%;height:100%;\"></div>",
+      "templateCss" : ".ami-scada-root { width: 100%; height: 100%; box-sizing: border-box; }",
+      "controllerScript" : "self.onInit = function() {\n  self.el = self.ctx.$container[0].querySelector('.ami-scada-root');\n  self.onDataUpdated();\n};\nself.onDataUpdated = function() {\n  if (!self.el) return;\n  var rows = [];\n  var dsData = self.ctx.data || [];\n  var byEnt = {};\n  dsData.forEach(function(item) {\n    if (!item || !item.datasource) return;\n    var en = item.datasource.entityName || item.datasource.name || 'default';\n    if (!byEnt[en]) byEnt[en] = { entityName: en };\n    var val = (item.data && item.data.length) ? item.data[item.data.length - 1][1] : undefined;\n    if (item.dataKey && item.dataKey.name) byEnt[en][item.dataKey.name] = val;\n  });\n  Object.keys(byEnt).forEach(function(k) { rows.push(byEnt[k]); });\n  var data = rows;\n  var ctx = self.ctx;\n  var html = (function(data, ctx) {\nvar rows = Array.isArray(data) ? data.slice() : [];\nrows.sort(function(a, b) { return String(a.entityName || '').localeCompare(String(b.entityName || '')); });\nvar LABELS = {\n  ONSEN_ADL400_01: 'Z03 • Tủ Bể Lạnh Lớn',\n  ONSEN_ADL400_02: 'Z02 • Tủ Bể Lạnh Bé',\n  ONSEN_ADL400_03: 'Z01 • Tủ Bể Mát 28°C',\n  ONSEN_ADL400_04: 'Z05 • Tủ Bể Nóng 40°C',\n  ONSEN_ADL400_05: 'Z04 • Tủ Jacuzzi 35°C'\n};\nvar fmt = function(v, d) { var n = parseFloat(v); return isFinite(n) ? n.toFixed(d) : '--'; };\nvar vCell = function(v) {\n  var n = parseFloat(v);\n  if (!isFinite(n)) return '--';\n  var low = n < 190;\n  return '<span style=\"color:' + (low ? '#f87171;font-weight:800;' : '#e2e8f0;') + '\">' + n.toFixed(1) + 'V</span>';\n};\nvar trs = rows.map(function(r) {\n  var nm = String(r.entityName || '');\n  var off = String(r.comm_status || '').toUpperCase() === 'OFFLINE' || String(r.quality || '').toUpperCase() === 'BAD' || r.online === 0 || r.online === '0';\n  var stBadge = off\n    ? '<span style=\"padding:2px 6px;border-radius:999px;background:rgba(239,68,68,0.2);color:#f87171;font-size:10px;font-weight:800;white-space:nowrap;\">⚠ MẤT RS485</span>'\n    : '<span style=\"padding:2px 6px;border-radius:999px;background:rgba(16,185,129,0.18);color:#34d399;font-size:10px;font-weight:800;white-space:nowrap;\">● ONLINE</span>';\n  return '<tr style=\"border-bottom:1px solid rgba(148,163,184,0.12);\">'\n    + '<td style=\"padding:5px 8px;font-weight:800;color:#f1f5f9;white-space:nowrap;\">' + (LABELS[nm] || nm) + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:center;white-space:nowrap;\">' + stBadge + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:center;white-space:nowrap;\">' + (off ? 'N/A' : (vCell(r.Voltage_A) + ' / ' + vCell(r.Voltage_B) + ' / ' + vCell(r.Voltage_C))) + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:center;color:#cbd5e1;white-space:nowrap;\">' + (off ? 'N/A' : (fmt(r.Current_A,1) + ' / ' + fmt(r.Current_B,1) + ' / ' + fmt(r.Current_C,1) + ' A')) + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:right;font-weight:900;color:#38bdf8;white-space:nowrap;\">' + (off ? 'N/A' : (fmt(r.Power_Active_Total, 3) + ' kW')) + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:center;color:#94a3b8;white-space:nowrap;\">' + (off ? 'N/A' : fmt(r.PF_Total, 2)) + '</td>'\n    + '<td style=\"padding:5px 6px;text-align:right;font-weight:800;color:#34d399;white-space:nowrap;\">' + fmt(r.kwh_today, 2) + ' kWh</td>'\n    + '<td style=\"padding:5px 6px;text-align:right;color:#cbd5e1;white-space:nowrap;\">' + fmt(r.Energy, 2) + ' kWh</td>'\n    + '</tr>';\n}).join('');\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;overflow:auto;\">'\n  + '<div style=\"display:flex;align-items:center;justify-content:space-between;\">'\n  +   '<span style=\"font-size:12px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.5px;\">📊 Chi tiết 5 Đồng hồ Điện 3 Pha</span>'\n  +   '<span style=\"font-size:10.5px;color:#94a3b8;\">Cảnh báo mất pha khi V &lt; 190V (không báo lệch dòng pha tủ tổng)</span>'\n  + '</div>'\n  + '<table style=\"width:100%;border-collapse:collapse;font-size:12px;\">'\n  +   '<thead><tr style=\"color:#94a3b8;font-size:11px;border-bottom:1px solid rgba(56,189,248,0.2);\">'\n  +     '<th style=\"text-align:left;padding:6px 10px;\">Tủ điện / Khu vực</th>'\n  +     '<th style=\"padding:6px;\">Kết nối</th>'\n  +     '<th style=\"padding:6px;\">Điện áp Va / Vb / Vc</th>'\n  +     '<th style=\"padding:6px;\">Dòng Ia / Ib / Ic</th>'\n  +     '<th style=\"text-align:right;padding:6px;\">Công suất P</th>'\n  +     '<th style=\"padding:6px;\">Cos φ</th>'\n  +     '<th style=\"text-align:right;padding:6px;\">Hôm nay</th>'\n  +     '<th style=\"text-align:right;padding:6px;\">Tổng tích lũy</th>'\n  +   '</tr></thead>'\n  +   '<tbody>' + trs + '</tbody>'\n  + '</table>'\n+ '</div>';\n\n  })(data, ctx);\n  if (typeof html === 'string') self.el.innerHTML = html;\n};\n",
+      "settingsForm" : [ ],
+      "dataKeySettingsForm" : [ ],
+      "defaultConfig" : "{\"datasources\":[],\"showTitle\":false,\"dropShadow\":false,\"backgroundColor\":\"transparent\",\"color\":\"#f1f5f9\",\"padding\":\"0px\",\"margin\":\"0px\",\"settings\":{}}"
+    },
+    "image" : null,
+    "description" : "Bảng giám sát đồng hồ điện 3 pha ADL400 (Va/Vb/Vc, Ia/Ib/Ic, P, PF, kWh, cảnh báo mất pha <190V & mất RS485).",
+    "tags" : [ "amitech", "scada", "onsen", "inergy" ],
+    "externalId" : null,
+    "resources" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "entityType" : "RULE_CHAIN",
+  "entity" : {
+    "additionalInfo" : null,
+    "configuration" : {
+      "description" : "Ami-Onsen Modular Sub-Rule Chain: 01 • RC-Realtime-Demux"
+    },
+    "debugMode" : false,
+    "externalId" : null,
+    "firstRuleNodeId" : {
+      "entityType" : "RULE_NODE",
+      "id" : "0313c3f0-face-11f1-afd5-5b506bd0c376"
+    },
+    "id" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "030c49e0-face-11f1-afd5-5b506bd0c376"
+    },
+    "name" : "01 • RC-Realtime-Demux",
+    "root" : false,
+    "type" : "CORE"
+  },
+  "metaData" : {
+    "connections" : [ {
+      "fromIndex" : 0,
+      "toIndex" : 1,
+      "type" : "Slave"
+    }, {
+      "fromIndex" : 0,
+      "toIndex" : 3,
+      "type" : "PLC"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 2,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 3,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 6,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 4,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 4,
+      "toIndex" : 5,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 6,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 7,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 8,
+      "type" : "Success"
+    } ],
+    "firstNodeIndex" : 0,
+    "nodes" : [ {
+      "additionalInfo" : {
+        "layoutX" : 200,
+        "layoutY" : 200
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var dn = metadata.deviceName != null ? metadata.deviceName.toString() : \"\"; if (dn.equals(\"ONSEN_PLC_MAIN\")) return [\"PLC\"]; return [\"Slave\"];"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "0313c3f0-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "Phân loại PLC vs Slave (VX4/ĐH điện)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsSwitchNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 480,
+        "layoutY" : 120,
+        "description" : "Mirror TK4S PV/SV and ADL400 Power to ONSEN_PLC_MAIN latest"
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "var devName = metadata.deviceName != null ? metadata.deviceName.toString() : \"\";\nvar devType = metadata.deviceType != null ? metadata.deviceType.toString() : \"\";\nvar out = {};\nvar hasData = false;\n\nif (devType.equals(\"VX4_Controller\") || devName.startsWith(\"ONSEN_VX4_\")) {\n    if (msg.PV_Temp != null) { out[devName + \"_PV\"] = msg.PV_Temp; hasData = true; }\n    var svVal = msg.SV_Current != null ? msg.SV_Current : msg.SV_Target;\n    if (svVal != null) { out[devName + \"_SV\"] = svVal; hasData = true; }\n    if (msg.MV_Out != null) { out[devName + \"_MV\"] = msg.MV_Out; hasData = true; }\n    if (msg.Err_Status != null) { out[devName + \"_ERR\"] = msg.Err_Status; hasData = true; }\n    out[devName + \"_OK\"] = (msg.quality != null && msg.quality.toString().equals(\"BAD\")) ? 0 : 1;\n    hasData = true;\n} else if (devType.equals(\"TK4S_Controller\") || devName.startsWith(\"ONSEN_TK4S_\")) {\n    if (msg.PV_Temp != null) { out[devName + \"_PV\"] = msg.PV_Temp; hasData = true; }\n    if (msg.SV_Read != null) { out[devName + \"_SV\"] = msg.SV_Read; hasData = true; }\n    out[devName + \"_OK\"] = (msg.quality != null && msg.quality.toString().equals(\"BAD\")) ? 0 : 1;\n    hasData = true;\n} else if (devType.equals(\"Power_Meter\") || devName.startsWith(\"ONSEN_ADL400_\")) {\n    var pTot = msg.p_total != null ? msg.p_total : msg.Power_Active_Total;\n    var pA = msg.p_a != null ? msg.p_a : msg.Power_Active_A;\n    var pB = msg.p_b != null ? msg.p_b : msg.Power_Active_B;\n    var pC = msg.p_c != null ? msg.p_c : msg.Power_Active_C;\n    if (pTot != null) { out[devName + \"_P\"] = pTot; hasData = true; }\n    if (pA != null) { out[devName + \"_PA\"] = pA; hasData = true; }\n    if (pB != null) { out[devName + \"_PB\"] = pB; hasData = true; }\n    if (pC != null) { out[devName + \"_PC\"] = pC; hasData = true; }\n    out[devName + \"_OK\"] = (msg.quality != null && msg.quality.toString().equals(\"BAD\")) ? 0 : 1;\n}\n\nif (!hasData) {\n    return null;\n}\nvar mMeta = {};\nforeach (k : metadata.keySet()) {\n    mMeta[k] = metadata[k];\n}\nmMeta.plcMainName = \"ONSEN_PLC_MAIN\";\nmMeta.slaveSourceDevice = devName;\nreturn {msg: out, metadata: mMeta, msgType: \"POST_TELEMETRY_REQUEST\"};\n",
+        "tbelScript" : "var devName = metadata.deviceName != null ? metadata.deviceName.toString() : \"\";\nvar devType = metadata.deviceType != null ? metadata.deviceType.toString() : \"\";\nvar out = {};\nvar hasData = false;\nvar qBad = (msg.quality != null && msg.quality.toString().equalsIgnoreCase(\"BAD\"))\n    || (msg.comm_status != null && msg.comm_status.toString().equalsIgnoreCase(\"OFFLINE\"))\n    || (msg.online != null && msg.online.toString().equals(\"0\"));\n\nif (devType.equals(\"VX4_Controller\") || devName.startsWith(\"ONSEN_VX4_\")) {\n    var errCode = msg.Err_Status != null ? Integer.parseInt(msg.Err_Status.toString()) : 0;\n    var isBurnout = errCode != 0;\n    if (!isBurnout && msg.PV_Temp != null) {\n        out[devName + \"_PV\"] = msg.PV_Temp;\n        hasData = true;\n    }\n    var svVal = msg.SV_Current != null ? msg.SV_Current : msg.SV_Target;\n    if (svVal != null) { out[devName + \"_SV\"] = svVal; hasData = true; }\n    if (msg.MV_Out != null) { out[devName + \"_MV\"] = msg.MV_Out; hasData = true; }\n    if (msg.Err_Status != null) { out[devName + \"_ERR\"] = msg.Err_Status; hasData = true; }\n    out[devName + \"_BURNOUT\"] = isBurnout ? 1 : 0;\n    out[devName + \"_OK\"] = qBad ? 0 : 1;\n    hasData = true;\n} else if (devType.equals(\"TK4S_Controller\") || devName.startsWith(\"ONSEN_TK4S_\")) {\n    if (msg.PV_Temp != null) { out[devName + \"_PV\"] = msg.PV_Temp; hasData = true; }\n    if (msg.SV_Read != null) { out[devName + \"_SV\"] = msg.SV_Read; hasData = true; }\n    out[devName + \"_OK\"] = qBad ? 0 : 1;\n    hasData = true;\n} else if (devType.equals(\"Power_Meter\") || devName.startsWith(\"ONSEN_ADL400_\")) {\n    var pTot = msg.p_total != null ? msg.p_total : msg.Power_Active_Total;\n    var pA = msg.p_a != null ? msg.p_a : msg.Power_Active_A;\n    var pB = msg.p_b != null ? msg.p_b : msg.Power_Active_B;\n    var pC = msg.p_c != null ? msg.p_c : msg.Power_Active_C;\n    if (!qBad) {\n        if (pTot != null) { out[devName + \"_P\"] = pTot; hasData = true; }\n        if (pA != null) { out[devName + \"_PA\"] = pA; hasData = true; }\n        if (pB != null) { out[devName + \"_PB\"] = pB; hasData = true; }\n        if (pC != null) { out[devName + \"_PC\"] = pC; hasData = true; }\n    }\n    out[devName + \"_OK\"] = qBad ? 0 : 1;\n    hasData = true;\n}\n\nif (!hasData) {\n    return null;\n}\nvar mMeta = {};\nforeach (k : metadata.keySet()) {\n    mMeta[k] = metadata[k];\n}\nmMeta.plcMainName = \"ONSEN_PLC_MAIN\";\nmMeta.slaveSourceDevice = devName;\nreturn {msg: out, metadata: mMeta, msgType: \"POST_TELEMETRY_REQUEST\"};\n"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "0313c3f1-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_08A: Chuẩn Hóa VX4 (11..15) & Công Suất ADL400 (01..05) Về PLC",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 740,
+        "layoutY" : 120,
+        "description" : "Route slave mirror values to ONSEN_PLC_MAIN"
+      },
+      "configuration" : {
+        "originatorSource" : "ENTITY",
+        "entityType" : "DEVICE",
+        "entityNamePattern" : "${plcMainName}",
+        "relationsQuery" : {
+          "direction" : "FROM",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "Contains",
+            "entityTypes" : [ ]
+          } ],
+          "fetchLastLevelOnly" : false
+        }
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "0313eb00-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_08B: Đổi Originator Về ONSEN_PLC_MAIN",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 480,
+        "layoutY" : 280,
+        "description" : "Load station_io_matrix_json and latest multi-source values from ONSEN_PLC_MAIN"
+      },
+      "configuration" : {
+        "tellFailureIfAbsent" : false,
+        "fetchTo" : "METADATA",
+        "clientAttributeNames" : [ ],
+        "sharedAttributeNames" : [ ],
+        "serverAttributeNames" : [ "station_io_matrix_json" ],
+        "latestTsKeyNames" : [ "DI_01_X0", "DI_02_X1", "DI_03_X2", "DI_04_X3", "DI_05_X4", "DI_06_X5", "DI_07_X6", "DI_08_X7", "DI_09_X10", "DI_10_X11", "DI_11_X12", "DI_12_X13", "DI_13_X14", "DI_14_X15", "DI_15_X16", "DI_16_X17", "DO_01_Y0", "DO_02_Y1", "DO_03_Y2", "DO_04_Y3", "DO_05_Y4", "DO_06_Y5", "DO_07_Y6", "DO_08_Y7", "DO_09_Y10", "DO_10_Y11", "DO_11_Y12", "DO_12_Y13", "DO_13_Y14", "DO_14_Y15", "DO_15_Y16", "DO_16_Y17", "ONSEN_ADL400_01_OK", "ONSEN_ADL400_01_P", "ONSEN_ADL400_01_PA", "ONSEN_ADL400_01_PB", "ONSEN_ADL400_01_PC", "ONSEN_ADL400_02_OK", "ONSEN_ADL400_02_P", "ONSEN_ADL400_02_PA", "ONSEN_ADL400_02_PB", "ONSEN_ADL400_02_PC", "ONSEN_ADL400_03_OK", "ONSEN_ADL400_03_P", "ONSEN_ADL400_03_PA", "ONSEN_ADL400_03_PB", "ONSEN_ADL400_03_PC", "ONSEN_ADL400_04_OK", "ONSEN_ADL400_04_P", "ONSEN_ADL400_04_PA", "ONSEN_ADL400_04_PB", "ONSEN_ADL400_04_PC", "ONSEN_ADL400_05_OK", "ONSEN_ADL400_05_P", "ONSEN_ADL400_05_PA", "ONSEN_ADL400_05_PB", "ONSEN_ADL400_05_PC", "ONSEN_VX4_11_BURNOUT", "ONSEN_VX4_11_ERR", "ONSEN_VX4_11_MV", "ONSEN_VX4_11_OK", "ONSEN_VX4_11_PV", "ONSEN_VX4_11_SV", "ONSEN_VX4_12_BURNOUT", "ONSEN_VX4_12_ERR", "ONSEN_VX4_12_MV", "ONSEN_VX4_12_OK", "ONSEN_VX4_12_PV", "ONSEN_VX4_12_SV", "ONSEN_VX4_13_BURNOUT", "ONSEN_VX4_13_ERR", "ONSEN_VX4_13_MV", "ONSEN_VX4_13_OK", "ONSEN_VX4_13_PV", "ONSEN_VX4_13_SV", "ONSEN_VX4_14_BURNOUT", "ONSEN_VX4_14_ERR", "ONSEN_VX4_14_MV", "ONSEN_VX4_14_OK", "ONSEN_VX4_14_PV", "ONSEN_VX4_14_SV", "ONSEN_VX4_15_BURNOUT", "ONSEN_VX4_15_ERR", "ONSEN_VX4_15_MV", "ONSEN_VX4_15_OK", "ONSEN_VX4_15_PV", "ONSEN_VX4_15_SV", "ONSEN_VX4_16_BURNOUT", "ONSEN_VX4_16_ERR", "ONSEN_VX4_16_MV", "ONSEN_VX4_16_OK", "ONSEN_VX4_16_PV", "ONSEN_VX4_16_SV", "PT100_CH01_BoiNong40", "PT100_CH02_Jacuzzi35", "PT100_CH03_BoiLanh28", "PT100_CH04_BoiLanh18_1", "PT100_CH05_BoiLanh18_2", "PT100_CH06_SaunaKho_1", "PT100_CH07_SaunaKho_2", "PT100_CH08_SaunaUot_1", "PT100_CH09_SaunaUot_2", "PT100_CH10_PhongTuyet", "PT100_CH11_CapNhiet_1", "PT100_CH12_CapNhiet_2", "PT100_FAULT_MASK", "DI_BITMASK_16" ],
+        "getLatestValueWithTs" : false
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "0313eb01-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_07_ATTR: Nạp Ma Trận Đấu Nối Mềm Đa Nguồn (station_io_matrix_json)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 740,
+        "layoutY" : 280,
+        "description" : "Demultiplex multi-source temperature & machine status using station_io_matrix_json"
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "// 100% Soft-Configured Multi-Source Demultiplexer (Zero Hardcoded Channels)\n// Reads station_io_matrix_json from ONSEN_PLC_MAIN SERVER_SCOPE attribute\nvar isPlcOff = (msg.quality != null && msg.quality.toString().toUpperCase().equals(\"BAD\"));\nvar errStr = msg.errorReason != null ? msg.errorReason.toString() : \"\";\nvar fMask = msg.PT100_FAULT_MASK != null ? Integer.parseInt(msg.PT100_FAULT_MASK.toString()) : 0;\nvar diMask = msg.DI_BITMASK_16 != null ? Integer.parseInt(msg.DI_BITMASK_16.toString()) : -1;\n\nvar matrixRaw = metadata.ss_station_io_matrix_json;\nif (matrixRaw == null || matrixRaw.toString().trim().isEmpty()) {\n    return null;\n}\nvar matrixObj = JSON.parse(matrixRaw.toString());\nvar zonesMap = matrixObj.zones;\nif (zonesMap == null) {\n    return null;\n}\n\n// Helper to read value from msg first, then metadata (latest telemetry on ONSEN_PLC_MAIN)\nfunction getVal(key) {\n    if (key == null || key.equals(\"NONE\") || key.isEmpty()) return null;\n    if (msg[key] != null) return msg[key];\n    if (metadata[key] != null) return metadata[key];\n    return null;\n}\n\nvar outList = [];\n// Selective Zone Filtering: if this packet came from a single slave mirror (TK4S or ADL400),\n// only recompute the zone(s) that actually use that slave device!\nvar onlySlaveDev = metadata.slaveSourceDevice != null ? metadata.slaveSourceDevice.toString() : \"\";\n\nforeach (zEntry : zonesMap.entrySet()) {\n    var zCode = zEntry.getKey();\n    var zCfg = zEntry.getValue();\n    var astName = zCfg.assetName;\n    if (astName == null || astName.toString().isEmpty()) continue;\n\n    if (!onlySlaveDev.isEmpty()) {\n        var usesSlave = false;\n        var tCfgCheck = zCfg.tempConfig != null ? zCfg.tempConfig : {};\n        if ((tCfgCheck.vx4Device != null && tCfgCheck.vx4Device.toString().equals(onlySlaveDev)) || (tCfgCheck.tk4sDevice != null && tCfgCheck.tk4sDevice.toString().equals(onlySlaveDev))) {\n            usesSlave = true;\n        }\n        var mListCheck = zCfg.machines;\n        if (!usesSlave && mListCheck != null) {\n            for (var mk = 0; mk < mListCheck.size(); mk++) {\n                var mItem = mListCheck[mk];\n                if (mItem.meterDevice != null && mItem.meterDevice.toString().equals(onlySlaveDev)) {\n                    usesSlave = true;\n                }\n            }\n        }\n        if (!usesSlave) continue;\n    }\n\n    var zMsg = {};\n    var touched = false;\n\n    // 1. MULTI-SOURCE TEMPERATURE RESOLUTION (PT100 + TK4S Modbus + Offset + Fallback)\n    var tCfg = zCfg.tempConfig != null ? zCfg.tempConfig : {};\n    var tMode = tCfg.mode != null ? tCfg.mode.toString() : \"AUTO_PT100_FIRST\";\n    var pt1Key = tCfg.pt100Primary != null ? tCfg.pt100Primary.toString() : \"NONE\";\n    var pt2Key = tCfg.pt100Secondary != null ? tCfg.pt100Secondary.toString() : \"NONE\";\n    var tkDev = (tCfg.vx4Device != null && !tCfg.vx4Device.toString().equals(\"NONE\")) ? tCfg.vx4Device.toString() : (tCfg.tk4sDevice != null ? tCfg.tk4sDevice.toString() : \"NONE\");\n    var offsetC = tCfg.offsetC != null ? Double.parseDouble(tCfg.offsetC.toString()) : 0.0;\n    var maxDiffC = tCfg.maxDiffWarnC != null ? Double.parseDouble(tCfg.maxDiffWarnC.toString()) : 2.5;\n\n    var rawPt1 = getVal(pt1Key);\n    var rawPt2 = getVal(pt2Key);\n    var rawTkPv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_PV\") : null;\n    var rawTkSv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_SV\") : null;\n    var rawTkOk = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_OK\") : null;\n\n    var pt1Valid = (!isPlcOff && rawPt1 != null);\n    var pt2Valid = (!isPlcOff && rawPt2 != null);\n    var tkValid = (rawTkPv != null && (rawTkOk == null || !rawTkOk.toString().equals(\"0\")));\n\n    var ptVal = 0.0;\n    if (pt1Valid) {\n        ptVal = Double.parseDouble(rawPt1.toString());\n        if (ptVal < -50.0 || ptVal > 250.0) { pt1Valid = false; }\n    }\n    var pt2Val = 0.0;\n    if (pt2Valid) {\n        pt2Val = Double.parseDouble(rawPt2.toString());\n        if (pt2Val < -50.0 || pt2Val > 250.0) { pt2Valid = false; }\n    }\n    var tkVal = 0.0;\n    if (tkValid) {\n        tkVal = Double.parseDouble(rawTkPv.toString());\n        if (tkVal < -50.0 || tkVal > 250.0) { tkValid = false; }\n    }\n\n    if (pt1Valid) { zMsg.temp_pt100 = Math.round((ptVal + offsetC) * 10.0) / 10.0; }\n    if (pt2Valid) { zMsg.temperature_ch2 = Math.round((pt2Val + offsetC) * 10.0) / 10.0; }\n    if (tkValid)  { zMsg.temp_tk4s = Math.round(tkVal * 10.0) / 10.0; }\n    if (rawTkSv != null) { zMsg.tk4s_sv = Double.parseDouble(rawTkSv.toString()); zMsg.vx4_sv = zMsg.tk4s_sv; }\n    var rawVxMv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_MV\") : null;\n    if (rawVxMv != null) { zMsg.vx4_mv_out = Double.parseDouble(rawVxMv.toString()); }\n    if (tkValid) { zMsg.temp_vx4 = Math.round(tkVal * 10.0) / 10.0; }\n\n    if (pt1Valid && tkValid) {\n        var diff = Math.abs((ptVal + offsetC) - tkVal);\n        zMsg.temp_diff = Math.round(diff * 10.0) / 10.0;\n        zMsg.temp_drift_warn = (diff > maxDiffC) ? 1 : 0;\n    }\n\n    var finalT = null;\n    var activeSrc = \"NONE\";\n\n    if (tMode.equals(\"PT100_ONLY\")) {\n        if (pt1Valid) { finalT = ptVal + offsetC; activeSrc = \"PT100 (\" + pt1Key + \")\"; }\n    } else if (tMode.equals(\"TK4S_ONLY\")) {\n        if (tkValid) { finalT = tkVal + offsetC; activeSrc = \"TK4S (\" + tkDev + \")\"; }\n    } else if (tMode.equals(\"AUTO_TK4S_FIRST\")) {\n        if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"TK4S (\" + tkDev + \")\";\n        } else if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"FALLBACK_PT100 (\" + pt1Key + \")\";\n        }\n    } else if (tMode.equals(\"AVERAGE_BOTH\")) {\n        if (pt1Valid && pt2Valid) {\n            zMsg.temperature_ch1 = Math.round((ptVal + offsetC) * 10.0) / 10.0;\n            finalT = ((ptVal + pt2Val) / 2.0) + offsetC;\n            activeSrc = \"AVG_PT100 (\" + pt1Key + \"+\" + pt2Key + \")\";\n        } else if (pt1Valid && tkValid) {\n            finalT = ((ptVal + tkVal) / 2.0) + offsetC;\n            activeSrc = \"AVG (PT100+\" + tkDev + \")\";\n        } else if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"PT100 (\" + pt1Key + \")\";\n        } else if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"TK4S (\" + tkDev + \")\";\n        }\n    } else {\n        // Default: AUTO_PT100_FIRST\n        if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"PT100 (\" + pt1Key + \")\";\n        } else if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"FALLBACK_TK4S (\" + tkDev + \")\";\n        }\n    }\n\n    // Supply pipe temperatures on Z05\n    if (zCode.equals(\"Z05\")) {\n        var sup1 = getVal(\"PT100_CH11_CapNhiet_1\");\n        var sup2 = getVal(\"PT100_CH12_CapNhiet_2\");\n        if (sup1 != null) { zMsg.temp_supply_1 = Double.parseDouble(sup1.toString()); }\n        if (sup2 != null) { zMsg.temp_supply_2 = Double.parseDouble(sup2.toString()); }\n    }\n\n    if (finalT != null) {\n        zMsg.temperature = Math.round(finalT * 10.0) / 10.0;\n        zMsg.temp_source_active = activeSrc;\n        zMsg.quality = \"GOOD\";\n        zMsg.comm_status = \"ONLINE\";\n        zMsg.online = 1;\n        zMsg.errorReason = \"\";\n        touched = true;\n    } else if (isPlcOff) {\n        zMsg.quality = \"BAD\";\n        zMsg.comm_status = \"OFFLINE\";\n        zMsg.online = 0;\n        zMsg.errorReason = errStr.isEmpty() ? \"PLC_MODBUS_OFFLINE\" : errStr;\n        touched = true;\n    }\n\n    // 2. MULTI-SOURCE MACHINE STATUS RESOLUTION (DI + 3-Phase Power Inference + DO)\n    var machines = zCfg.machines;\n    if (machines != null && machines.size() > 0 && !isPlcOff) {\n        var runCnt = 0;\n        var totCnt = machines.size();\n        for (var j = 0; j < totCnt; j++) {\n            var m = machines[j];\n            var sMode = m.statusMode != null ? m.statusMode.toString() : \"HYBRID_DI_AND_POWER\";\n            var diK = m.diKey != null ? m.diKey.toString() : \"NONE\";\n            var doK = m.doKey != null ? m.doKey.toString() : \"NONE\";\n            var mDev = m.meterDevice != null ? m.meterDevice.toString() : \"NONE\";\n            var ph = m.phase != null ? m.phase.toString() : \"3P_COMBO\";\n            var thrKw = m.runThresholdKw != null ? Double.parseDouble(m.runThresholdKw.toString()) : 0.25;\n\n            var diOn = false;\n            if (!diK.equals(\"NONE\")) {\n                var dv = getVal(diK);\n                if (dv != null) {\n                    var ds = dv.toString().trim().toUpperCase();\n                    diOn = (ds.equals(\"1\") || ds.equals(\"1.0\") || ds.equals(\"TRUE\") || ds.equals(\"ON\"));\n                }\n            }\n            var doOn = false;\n            if (!doK.equals(\"NONE\")) {\n                var dov = getVal(doK);\n                if (dov != null) {\n                    var dos = dov.toString().trim().toUpperCase();\n                    doOn = (dos.equals(\"1\") || dos.equals(\"1.0\") || dos.equals(\"TRUE\") || dos.equals(\"ON\"));\n                }\n            }\n            var pwrOn = false;\n            if (!mDev.equals(\"NONE\")) {\n                var pKey = mDev + \"_P\";\n                if (ph.equals(\"PHASE_A\")) { pKey = mDev + \"_PA\"; }\n                else if (ph.equals(\"PHASE_B\")) { pKey = mDev + \"_PB\"; }\n                else if (ph.equals(\"PHASE_C\")) { pKey = mDev + \"_PC\"; }\n                var pv = getVal(pKey);\n                if (pv != null) {\n                    var pKw = Double.parseDouble(pv.toString());\n                    pwrOn = (pKw >= thrKw);\n                }\n            }\n\n            var isMRun = false;\n            if (sMode.equals(\"DI_ONLY\")) {\n                isMRun = diOn;\n            } else if (sMode.equals(\"POWER_ONLY\")) {\n                isMRun = pwrOn;\n            } else if (sMode.equals(\"DO_FEEDBACK\")) {\n                isMRun = doOn;\n            } else {\n                // HYBRID_DI_AND_POWER\n                isMRun = (!diK.equals(\"NONE\") && diOn) || pwrOn;\n            }\n            if (isMRun) {\n                runCnt = runCnt + 1;\n            }\n        }\n        zMsg.di_running_count = runCnt;\n        zMsg.di_total_count = totCnt;\n        zMsg.di_primary_status = runCnt > 0 ? \"RUNNING\" : \"STANDBY\";\n        zMsg.status = runCnt > 0 ? \"RUNNING\" : \"STANDBY\";\n        if (zMsg.quality == null) {\n            zMsg.quality = \"GOOD\";\n            zMsg.comm_status = \"ONLINE\";\n            zMsg.online = 1;\n            zMsg.errorReason = \"\";\n        }\n        touched = true;\n    }\n\n    if (touched) {\n        var zMeta = {};\n        foreach (k : metadata.keySet()) {\n            zMeta[k] = metadata[k];\n        }\n        zMeta.targetAssetName = astName;\n        zMeta.deviceName = astName;\n        zMeta.deviceType = \"Onsen_Zone\";\n        outList.add({msg: zMsg, metadata: zMeta, msgType: \"POST_TELEMETRY_REQUEST\"});\n    }\n}\nreturn outList;\n",
+        "tbelScript" : "// 100% Soft-Configured Multi-Source Demultiplexer (Zero Hardcoded Channels)\n// Reads station_io_matrix_json from ONSEN_PLC_MAIN SERVER_SCOPE attribute\nvar isPlcOff = (msg.quality != null && msg.quality.toString().toUpperCase().equals(\"BAD\"));\nvar errStr = msg.errorReason != null ? msg.errorReason.toString() : \"\";\nvar fMask = 0;\nif (msg.PT100_FAULT_MASK != null) { fMask = Double.parseDouble(msg.PT100_FAULT_MASK.toString()).intValue(); }\nelse if (metadata.PT100_FAULT_MASK != null) { fMask = Double.parseDouble(metadata.PT100_FAULT_MASK.toString()).intValue(); }\nfunction ptBad(k) {\n    if (k == null || !k.startsWith(\"PT100_CH\") || k.length() < 10) return false;\n    var ch = Integer.parseInt(k.substring(8, 10));\n    return ((fMask >> (ch - 1)) & 1) == 1;\n}\nvar diMask = msg.DI_BITMASK_16 != null ? Double.parseDouble(msg.DI_BITMASK_16.toString()).intValue() : -1;\n\nvar matrixRaw = metadata.ss_station_io_matrix_json;\nif (matrixRaw == null || matrixRaw.toString().trim().isEmpty()) {\n    return null;\n}\nvar matrixObj = JSON.parse(matrixRaw.toString());\nvar zonesMap = matrixObj.zones;\nif (zonesMap == null) {\n    return null;\n}\n\n// Helper to read value from msg first, then metadata (latest telemetry on ONSEN_PLC_MAIN)\nfunction getVal(key) {\n    if (key == null || key.equals(\"NONE\") || key.isEmpty()) return null;\n    if (msg[key] != null) return msg[key];\n    if (metadata[key] != null) return metadata[key];\n    return null;\n}\n\nvar outList = [];\n// Selective Zone Filtering: if this packet came from a single slave mirror (TK4S or ADL400),\n// only recompute the zone(s) that actually use that slave device!\nvar onlySlaveDev = metadata.slaveSourceDevice != null ? metadata.slaveSourceDevice.toString() : \"\";\n\nforeach (zEntry : zonesMap.entrySet()) {\n    var zCode = zEntry.getKey();\n    var zCfg = zEntry.getValue();\n    var astName = zCfg.assetName;\n    var skipZ = (astName == null || astName.toString().isEmpty());\n\n    if (!onlySlaveDev.isEmpty()) {\n        var usesSlave = false;\n        var tCfgCheck = zCfg.tempConfig != null ? zCfg.tempConfig : {};\n        if ((tCfgCheck.vx4Device != null && tCfgCheck.vx4Device.toString().equals(onlySlaveDev)) || (tCfgCheck.tk4sDevice != null && tCfgCheck.tk4sDevice.toString().equals(onlySlaveDev))) {\n            usesSlave = true;\n        }\n        var mListCheck = zCfg.machines;\n        if (!usesSlave && mListCheck != null) {\n            for (var mk = 0; mk < mListCheck.size(); mk++) {\n                var mItem = mListCheck[mk];\n                if (mItem.meterDevice != null && mItem.meterDevice.toString().equals(onlySlaveDev)) {\n                    usesSlave = true;\n                }\n            }\n        }\n        if (!usesSlave) { skipZ = true; }\n    }\n\n    if (!skipZ) {\n    var zMsg = {};\n    var touched = false;\n\n    // 1. MULTI-SOURCE TEMPERATURE RESOLUTION (PT100 + TK4S Modbus + Offset + Fallback)\n    var tCfg = zCfg.tempConfig != null ? zCfg.tempConfig : {};\n    var tMode = tCfg.mode != null ? tCfg.mode.toString() : \"AUTO_PT100_FIRST\";\n    var pt1Key = tCfg.pt100Primary != null ? tCfg.pt100Primary.toString() : \"NONE\";\n    var pt2Key = tCfg.pt100Secondary != null ? tCfg.pt100Secondary.toString() : \"NONE\";\n    var tkDev = (tCfg.vx4Device != null && !tCfg.vx4Device.toString().equals(\"NONE\")) ? tCfg.vx4Device.toString() : (tCfg.tk4sDevice != null ? tCfg.tk4sDevice.toString() : \"NONE\");\n    var offsetC = tCfg.offsetC != null ? Double.parseDouble(tCfg.offsetC.toString()) : 0.0;\n    var maxDiffC = tCfg.maxDiffWarnC != null ? Double.parseDouble(tCfg.maxDiffWarnC.toString()) : 2.5;\n\n    var rawPt1 = getVal(pt1Key);\n    var rawPt2 = getVal(pt2Key);\n    var rawTkPv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_PV\") : null;\n    var rawTkSv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_SV\") : null;\n    var rawTkOk = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_OK\") : null;\n\n    var pt1Valid = (!isPlcOff && rawPt1 != null && !ptBad(pt1Key));\n    var pt2Valid = (!isPlcOff && rawPt2 != null && !ptBad(pt2Key));\n    var rawTkErr = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_ERR\") : null;\n    var rawTkBo = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_BURNOUT\") : null;\n    var tkValid = (rawTkPv != null && (rawTkOk == null || !rawTkOk.toString().equals(\"0\")));\n    if (rawTkErr != null && Double.parseDouble(rawTkErr.toString()) != 0.0) { tkValid = false; }\n    if (rawTkBo != null && Double.parseDouble(rawTkBo.toString()) != 0.0) { tkValid = false; }\n\n    var ptVal = 0.0;\n    if (pt1Valid) {\n        ptVal = Double.parseDouble(rawPt1.toString());\n        if (ptVal < -50.0 || ptVal > 250.0) { pt1Valid = false; }\n    }\n    var pt2Val = 0.0;\n    if (pt2Valid) {\n        pt2Val = Double.parseDouble(rawPt2.toString());\n        if (pt2Val < -50.0 || pt2Val > 250.0) { pt2Valid = false; }\n    }\n    var tkVal = 0.0;\n    if (tkValid) {\n        tkVal = Double.parseDouble(rawTkPv.toString());\n        if (tkVal < -50.0 || tkVal > 250.0) { tkValid = false; }\n    }\n\n    if (pt1Valid) { zMsg.temp_pt100 = Math.round((ptVal + offsetC) * 10.0) / 10.0; }\n    if (pt2Valid) { zMsg.temperature_ch2 = Math.round((pt2Val + offsetC) * 10.0) / 10.0; }\n    if (tkValid)  { zMsg.temp_tk4s = Math.round(tkVal * 10.0) / 10.0; }\n    if (rawTkSv != null) { zMsg.tk4s_sv = Double.parseDouble(rawTkSv.toString()); zMsg.vx4_sv = zMsg.tk4s_sv; }\n    var rawVxMv = (!tkDev.equals(\"NONE\")) ? getVal(tkDev + \"_MV\") : null;\n    if (rawVxMv != null) { zMsg.vx4_mv_out = Double.parseDouble(rawVxMv.toString()); }\n    if (tkValid) { zMsg.temp_vx4 = Math.round(tkVal * 10.0) / 10.0; }\n\n    if (pt1Valid && tkValid) {\n        var diff = Math.abs((ptVal + offsetC) - tkVal);\n        zMsg.temp_diff = Math.round(diff * 10.0) / 10.0;\n        zMsg.temp_drift_warn = (diff > maxDiffC) ? 1 : 0;\n    }\n\n    var finalT = null;\n    var activeSrc = \"NONE\";\n\n    if (tMode.equals(\"PT100_ONLY\")) {\n        if (pt1Valid) { finalT = ptVal + offsetC; activeSrc = \"PT100 (\" + pt1Key + \")\"; }\n    } else if (tMode.equals(\"TK4S_ONLY\")) {\n        if (tkValid) { finalT = tkVal + offsetC; activeSrc = \"TK4S (\" + tkDev + \")\"; }\n    } else if (tMode.equals(\"AUTO_TK4S_FIRST\")) {\n        if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"TK4S (\" + tkDev + \")\";\n        } else if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"FALLBACK_PT100 (\" + pt1Key + \")\";\n        }\n    } else if (tMode.equals(\"AVERAGE_BOTH\")) {\n        if (pt1Valid && pt2Valid) {\n            zMsg.temperature_ch1 = Math.round((ptVal + offsetC) * 10.0) / 10.0;\n            finalT = ((ptVal + pt2Val) / 2.0) + offsetC;\n            activeSrc = \"AVG_PT100 (\" + pt1Key + \"+\" + pt2Key + \")\";\n        } else if (pt1Valid && tkValid) {\n            finalT = ((ptVal + tkVal) / 2.0) + offsetC;\n            activeSrc = \"AVG (PT100+\" + tkDev + \")\";\n        } else if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"PT100 (\" + pt1Key + \")\";\n        } else if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"TK4S (\" + tkDev + \")\";\n        }\n    } else {\n        // Default: AUTO_PT100_FIRST\n        if (pt1Valid) {\n            finalT = ptVal + offsetC;\n            activeSrc = \"PT100 (\" + pt1Key + \")\";\n        } else if (tkValid) {\n            finalT = tkVal + offsetC;\n            activeSrc = \"FALLBACK_TK4S (\" + tkDev + \")\";\n        }\n    }\n\n    // Supply pipe temperatures on Z05\n    if (zCode.equals(\"Z05\")) {\n        var sup1 = getVal(\"PT100_CH11_CapNhiet_1\");\n        var sup2 = getVal(\"PT100_CH12_CapNhiet_2\");\n        if (sup1 != null) { zMsg.temp_supply_1 = Double.parseDouble(sup1.toString()); }\n        if (sup2 != null) { zMsg.temp_supply_2 = Double.parseDouble(sup2.toString()); }\n    }\n\n    if (finalT != null) {\n        zMsg.temperature = Math.round(finalT * 10.0) / 10.0;\n        zMsg.temp_source_active = activeSrc;\n        zMsg.quality = \"GOOD\";\n        zMsg.comm_status = \"ONLINE\";\n        zMsg.online = 1;\n        zMsg.errorReason = \"\";\n        zMsg.sensor_fault = 0;\n        touched = true;\n    } else if (!isPlcOff && (msg.PT100_FAULT_MASK != null || rawPt1 != null)) {\n        zMsg.sensor_fault = 1;\n        zMsg.temp_source_active = \"SENSOR_FAULT\";\n        touched = true;\n    } else if (isPlcOff) {\n        zMsg.quality = \"BAD\";\n        zMsg.comm_status = \"OFFLINE\";\n        zMsg.online = 0;\n        zMsg.errorReason = errStr.isEmpty() ? \"PLC_MODBUS_OFFLINE\" : errStr;\n        touched = true;\n    }\n\n    // 2. MULTI-SOURCE MACHINE STATUS RESOLUTION (DI + 3-Phase Power Inference + DO)\n    var machines = zCfg.machines;\n    if (machines != null && machines.size() > 0 && !isPlcOff) {\n        var runCnt = 0;\n        var totCnt = 0;\n        for (var j = 0; j < machines.size(); j++) {\n            var m = machines[j];\n            var sMode = m.statusMode != null ? m.statusMode.toString() : \"HYBRID_DI_AND_POWER\";\n            // step53: \"AI\" (trạng thái do tiến trình NILM ngoài ghi vào nilm_status_json) và \"NONE\" (dự phòng) không đếm ở đây\n            var countIt = !(sMode.equals(\"AI\") || sMode.equals(\"NONE\"));\n            if (sMode.equals(\"DI\")) { sMode = \"DI_ONLY\"; }\n            if (countIt) { totCnt = totCnt + 1; }\n            var diK = m.diKey != null ? m.diKey.toString() : \"NONE\";\n            var doK = m.doKey != null ? m.doKey.toString() : \"NONE\";\n            var mDev = m.meterDevice != null ? m.meterDevice.toString() : \"NONE\";\n            var ph = m.phase != null ? m.phase.toString() : \"3P_COMBO\";\n            var thrKw = m.runThresholdKw != null ? Double.parseDouble(m.runThresholdKw.toString()) : 0.25;\n\n            var diOn = false;\n            if (!diK.equals(\"NONE\")) {\n                var dv = getVal(diK);\n                if (dv != null) {\n                    var ds = dv.toString().trim().toUpperCase();\n                    diOn = (ds.equals(\"1\") || ds.equals(\"1.0\") || ds.equals(\"TRUE\") || ds.equals(\"ON\"));\n                }\n            }\n            var doOn = false;\n            if (!doK.equals(\"NONE\")) {\n                var dov = getVal(doK);\n                if (dov != null) {\n                    var dos = dov.toString().trim().toUpperCase();\n                    doOn = (dos.equals(\"1\") || dos.equals(\"1.0\") || dos.equals(\"TRUE\") || dos.equals(\"ON\"));\n                }\n            }\n            var pwrOn = false;\n            if (!mDev.equals(\"NONE\")) {\n                var pKey = mDev + \"_P\";\n                if (ph.equals(\"PHASE_A\")) { pKey = mDev + \"_PA\"; }\n                else if (ph.equals(\"PHASE_B\")) { pKey = mDev + \"_PB\"; }\n                else if (ph.equals(\"PHASE_C\")) { pKey = mDev + \"_PC\"; }\n                var pv = getVal(pKey);\n                if (pv != null) {\n                    var pKw = Double.parseDouble(pv.toString());\n                    pwrOn = (pKw >= thrKw);\n                }\n            }\n\n            var isMRun = false;\n            if (sMode.equals(\"DI_ONLY\")) {\n                isMRun = diOn;\n            } else if (sMode.equals(\"POWER_ONLY\")) {\n                isMRun = pwrOn;\n            } else if (sMode.equals(\"DO_FEEDBACK\")) {\n                isMRun = doOn;\n            } else {\n                // HYBRID_DI_AND_POWER\n                isMRun = (!diK.equals(\"NONE\") && diOn) || pwrOn;\n            }\n            if (isMRun && countIt) {\n                runCnt = runCnt + 1;\n            }\n        }\n        zMsg.di_running_count = runCnt;\n        zMsg.di_total_count = totCnt;\n        zMsg.di_primary_status = runCnt > 0 ? \"RUNNING\" : \"STANDBY\";\n        zMsg.status = runCnt > 0 ? \"RUNNING\" : \"STANDBY\";\n        if (zMsg.quality == null) {\n            zMsg.quality = \"GOOD\";\n            zMsg.comm_status = \"ONLINE\";\n            zMsg.online = 1;\n            zMsg.errorReason = \"\";\n        }\n        touched = true;\n    }\n\n    // 3. CÔNG SUẤT ĐIỆN KHU VỰC = tổng kW các đồng hồ (meterDevice) của zone\n    var meterList = [];\n    var mList2 = zCfg.machines;\n    if (mList2 != null) {\n        for (var q = 0; q < mList2.size(); q++) {\n            var md0 = mList2[q].meterDevice;\n            if (md0 != null) {\n                var mds = md0.toString();\n                if (!mds.equals(\"NONE\") && !meterList.contains(mds)) { meterList.add(mds); }\n            }\n        }\n    }\n    if (meterList.size() > 0 && !isPlcOff) {\n        var pSum = 0.0;\n        var allOk = true;\n        var anyVal = false;\n        for (var q2 = 0; q2 < meterList.size(); q2++) {\n            var okv = getVal(meterList[q2] + \"_OK\");\n            if (okv != null && Double.parseDouble(okv.toString()) == 0.0) { allOk = false; }\n            var pv2 = getVal(meterList[q2] + \"_P\");\n            if (pv2 != null) { pSum = pSum + Double.parseDouble(pv2.toString()); anyVal = true; }\n        }\n        zMsg.meter_online = allOk ? 1 : 0;\n        if (allOk && anyVal) { zMsg.p_total = Math.round(pSum * 1000.0) / 1000.0; }\n        touched = true;\n    }\n\n    if (touched) {\n        var zMeta = {};\n        foreach (k : metadata.keySet()) {\n            zMeta[k] = metadata[k];\n        }\n        zMeta.targetAssetName = astName;\n        zMeta.deviceName = astName;\n        zMeta.deviceType = \"Onsen_Zone\";\n        outList.add({msg: zMsg, metadata: zMeta, msgType: \"POST_TELEMETRY_REQUEST\"});\n    }\n    }\n}\nreturn outList;\n"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "03141210-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_07B: Tách Dữ Liệu PLC/ĐH điện/BĐK nhiệt -> 9 Khu Vực",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 1000,
+        "layoutY" : 280,
+        "description" : "Switch originator to target Zone Asset"
+      },
+      "configuration" : {
+        "originatorSource" : "ENTITY",
+        "entityType" : "ASSET",
+        "entityNamePattern" : "${targetAssetName}",
+        "relationsQuery" : {
+          "direction" : "FROM",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "Contains",
+            "entityTypes" : [ ]
+          } ],
+          "fetchLastLevelOnly" : false
+        }
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "03146030-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_07C: Đổi Originator Sang Asset Khu Vực (AST_*)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "Cập nhật tức thời lên giao diện & bảng ts_kv_latest cho 35 biến tổng hợp mà không làm phình bảng lịch sử ts_kv",
+        "layoutX" : 1260,
+        "layoutY" : 180
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ADVANCED",
+          "timeseries" : {
+            "type" : "SKIP"
+          },
+          "latest" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "webSockets" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "calculatedFields" : {
+            "type" : "ON_EVERY_MESSAGE"
+          }
+        },
+        "defaultTTL" : 31536000,
+        "useServerTs" : null
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "03146031-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_06_SAVE_LATEST (Chỉ Lưu Latest & WebSockets • Không Ghi Rác ts_kv)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    }, {
+      "additionalInfo" : {
+        "layoutX" : 1260,
+        "layoutY" : 340,
+        "description" : "Cắt bỏ khóa trùng ADL400, biến đếm giây PLC, chuỗi tĩnh và làm tròn theo ngưỡng Deadband vật lý trước khi qua DEDUPLICATE 60s"
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "jsScript" : "// Smart History Pruner & Physical Deadband Quantizer before writing to ts_kv\n// (Note: 100% of raw + alias keys are ALREADY saved to ts_kv_latest & pushed to WebSockets via AI_06_SAVE_LATEST)\n\n// 1. Strip volatile 1-2s PLC diagnostic counters & internal mirror tags\nvar dropKeys = [\n    \"SYS_HEARTBEAT\", \"SYS_SCAN_MS\", \"SYS_UPTIME_SEC_32\",\n    \"PLC_Heartbeat\", \"PLC_Scan_Time_ms\", \"PLC_Uptime_Sec_32\",\n    \"SLOW_POLL_TIMER_SEC\", \"COM0_ROW_IDX\", \"COM1_ROW_IDX\", \"COM0_CUR_SLAVE\", \"COM1_CUR_SLAVE\",\n    \"Poll_Mode\", \"Disable_Flag\", \"Comm_OK\",\n    // Static status strings (already stored in ts_kv_latest, zero need to bloat historical ts_kv)\n    \"quality\", \"comm_status\", \"online\", \"errorReason\", \"health_chain_code\",\n    \"temp_source_active\", \"di_primary_status\", \"status\", \"di_total_count\",\n    // Duplicate verbose keys on ADL400 Power Meters (already saved in ts_kv under standard lowercase keys: kwh, p_total, q_total, s_total, p_a/b/c, v_a/b/c, i_a/b/c, pf, frequency)\n    \"Energy\", \"Energy_Reactive\",\n    \"Power_Active_Total\", \"Power_Active_A\", \"Power_Active_B\", \"Power_Active_C\",\n    \"Power_Reactive_Total\", \"Power_Reactive_A\", \"Power_Reactive_B\", \"Power_Reactive_C\",\n    \"Power_Apparent_Total\", \"Power_Apparent_A\", \"Power_Apparent_B\", \"Power_Apparent_C\",\n    \"Voltage_A\", \"Voltage_B\", \"Voltage_C\", \"Voltage_AB\", \"Voltage_CB\", \"Voltage_AC\",\n    \"u_a\", \"u_b\", \"u_c\",\n    \"Current_A\", \"Current_B\", \"Current_C\",\n    \"PF_Total\", \"PF_A\", \"PF_B\", \"PF_C\", \"Frequency\",\n    // Duplicate secondary temperature keys on Zone Assets (temperature is the canonical zone history key)\n    \"temp_pt100\", \"temp_tk4s\"\n];\n\nfor (var i = 0; i < dropKeys.size(); i++) {\n    msg.remove(dropKeys[i]);\n}\n\n// Also remove any internal slave mirror keys (ONSEN_ADL400_* or ONSEN_TK4S_*) if present on ONSEN_PLC_MAIN\nvar keysToRemove = [];\nforeach (k : msg.keySet()) {\n    var ks = k.toString();\n    if (ks.startsWith(\"ONSEN_ADL400_\") || ks.startsWith(\"ONSEN_TK4S_\") || ks.startsWith(\"ONSEN_VX4_\")) {\n        keysToRemove.add(ks);\n    }\n}\nfor (var j = 0; j < keysToRemove.size(); j++) {\n    msg.remove(keysToRemove[j]);\n}\n\nif (msg.isEmpty()) {\n    return null;\n}\n\n// 2. Physical Deadband Quantization so micro-noise (e.g. 220.01V -> 220.04V or 35.18C -> 35.21C)\n// is quantized to physical sensor resolution, allowing TbMsgTimeseriesNode DEDUPLICATE (60s) to suppress 85-95% of redundant writes\nvar out = {};\nforeach (entry : msg.entrySet()) {\n    var key = entry.getKey().toString();\n    var val = entry.getValue();\n    if (val == null) continue;\n\n    var valStr = val.toString().trim();\n    if (valStr.equals(\"true\") || valStr.equals(\"false\")) {\n        out[key] = val;\n        continue;\n    }\n\n    try {\n        var d = Double.parseDouble(valStr);\n        if (key.startsWith(\"PT100_\") || key.equals(\"PV_Temp\") || key.equals(\"SV_Read\") || key.startsWith(\"temp\")) {\n            // Temperature deadband step: 0.2 °C\n            out[key] = Math.round(d * 5.0) / 5.0;\n        } else if (key.startsWith(\"v_\") || key.equals(\"frequency\")) {\n            // Voltage (0.5V step) & Frequency (0.1Hz step)\n            if (key.equals(\"frequency\")) {\n                out[key] = Math.round(d * 10.0) / 10.0;\n            } else {\n                out[key] = Math.round(d * 2.0) / 2.0;\n            }\n        } else if (key.startsWith(\"i_\") || key.startsWith(\"p_\") || key.startsWith(\"q_\") || key.startsWith(\"s_\") || key.equals(\"Facility_Total_Active_Power\")) {\n            // Current & Power deadband step: 0.1 A / 0.1 kW\n            out[key] = Math.round(d * 10.0) / 10.0;\n        } else if (key.equals(\"pf\")) {\n            // Power factor deadband step: 0.01\n            out[key] = Math.round(d * 100.0) / 100.0;\n        } else if (key.equals(\"kwh\")) {\n            // Energy accumulator deadband step: 0.1 kWh\n            out[key] = Math.round(d * 10.0) / 10.0;\n        } else {\n            out[key] = val;\n        }\n    } catch (Exception e) {\n        out[key] = val;\n    }\n}\n\nif (out.isEmpty()) {\n    return null;\n}\nreturn {msg: out, metadata: metadata, msgType: msgType};\n",
+        "tbelScript" : "// AI_07A v2 (2026-12-16): Lọc khóa trùng + lượng tử hóa deadband trước khi ghi ts_kv.\n// Viết lại không dùng try/catch / continue (TBEL không parse được -> node không khởi động -> mất toàn bộ lịch sử).\nvar dropKeys = [\n    \"SYS_HEARTBEAT\", \"SYS_SCAN_MS\", \"SYS_UPTIME_SEC_32\",\n    \"PLC_Heartbeat\", \"PLC_Scan_Time_ms\", \"PLC_Uptime_Sec_32\",\n    \"SLOW_POLL_TIMER_SEC\", \"COM0_ROW_IDX\", \"COM1_ROW_IDX\", \"COM0_CUR_SLAVE\", \"COM1_CUR_SLAVE\",\n    \"Poll_Mode\", \"Disable_Flag\", \"Comm_OK\",\n    \"quality\", \"comm_status\", \"online\", \"errorReason\", \"health_chain_code\",\n    \"temp_source_active\", \"di_primary_status\", \"status\", \"di_total_count\",\n    \"Energy\", \"Energy_Reactive\",\n    \"Power_Active_A\", \"Power_Active_B\", \"Power_Active_C\",\n    \"Power_Reactive_Total\", \"Power_Reactive_A\", \"Power_Reactive_B\", \"Power_Reactive_C\",\n    \"Power_Apparent_Total\", \"Power_Apparent_A\", \"Power_Apparent_B\", \"Power_Apparent_C\",\n    \"Voltage_A\", \"Voltage_B\", \"Voltage_C\", \"Voltage_AB\", \"Voltage_CB\", \"Voltage_AC\",\n    \"u_a\", \"u_b\", \"u_c\",\n    \"Current_A\", \"Current_B\", \"Current_C\",\n    \"PF_Total\", \"PF_A\", \"PF_B\", \"PF_C\", \"Frequency\",\n    \"temp_pt100\", \"temp_tk4s\",\n    \"alarmNote\", \"alarmLevel\", \"device_state\", \"di_runtime_map_json\", \"station_io_matrix_json\"\n];\nfor (var i = 0; i < dropKeys.size(); i++) {\n    msg.remove(dropKeys[i]);\n}\nvar rmKeys = [];\nforeach (k : msg.keySet()) {\n    var ks = k.toString();\n    if (ks.startsWith(\"ONSEN_ADL400_\") || ks.startsWith(\"ONSEN_TK4S_\") || ks.startsWith(\"ONSEN_VX4_\")) {\n        rmKeys.add(ks);\n    }\n}\nfor (var j = 0; j < rmKeys.size(); j++) {\n    msg.remove(rmKeys[j]);\n}\n\nvar out = {};\nforeach (entry : msg.entrySet()) {\n    var key = entry.getKey().toString();\n    var val = entry.getValue();\n    if (val != null) {\n        var vs = val.toString().trim();\n        var isNum = vs.matches(\"^-?[0-9]+(\\\\.[0-9]+)?([eE][-+]?[0-9]+)?$\");\n        if (!isNum) {\n            out[key] = val;\n        } else {\n            var d = Double.parseDouble(vs);\n            var step = 0.0;\n            if (key.startsWith(\"PT100_\") || key.equals(\"PV_Temp\") || key.equals(\"SV_Read\") || key.startsWith(\"temp\")) {\n                step = 5.0;\n            } else if (key.equals(\"frequency\")) {\n                step = 10.0;\n            } else if (key.startsWith(\"v_\")) {\n                step = 2.0;\n            } else if (key.startsWith(\"i_\") || key.startsWith(\"p_\") || key.startsWith(\"q_\") || key.startsWith(\"s_\") || key.equals(\"Power_Active_Total\") || key.equals(\"Facility_Total_Active_Power\") || key.equals(\"FACILITY_P_TOT_KW\")) {\n                step = 100.0;\n            } else if (key.equals(\"pf\")) {\n                step = 100.0;\n            } else if (key.equals(\"kwh\")) {\n                step = 100.0;\n            }\n            if (step > 0.0) {\n                out[key] = Math.round(d * step) / step;\n            } else {\n                out[key] = val;\n            }\n        }\n    }\n}\nif (out.isEmpty()) {\n    return null;\n}\nreturn {msg: out, metadata: metadata, msgType: msgType};\n"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "03148740-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "AI_07A: Lọc Khóa Trùng, Biến Đếm Giây & Lượng Tử Hóa Deadband (Chống Phình ts_kv)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "WebSockets & Latest cập nhật tức thời (1s); Lịch sử ts_kv lọc trùng 60s + làm tròn chống nhiễu + tự động dọn dữ liệu thô quá 90 ngày",
+        "layoutX" : 1520,
+        "layoutY" : 340
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ADVANCED",
+          "timeseries" : {
+            "type" : "DEDUPLICATE",
+            "deduplicationIntervalSecs" : 60
+          },
+          "latest" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "webSockets" : {
+            "type" : "ON_EVERY_MESSAGE"
+          },
+          "calculatedFields" : {
+            "type" : "ON_EVERY_MESSAGE"
+          }
+        },
+        "defaultTTL" : 7776000,
+        "useServerTs" : false
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "03148741-face-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "Save Timeseries (DEDUPLICATE 60s • Raw TTL 90d)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    } ],
+    "ruleChainConnections" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "0fcd5850-9628-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "RULE_CHAIN",
+      "id" : "030c49e0-face-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Uses",
+    "typeGroup" : "COMMON",
+    "version" : 5875
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

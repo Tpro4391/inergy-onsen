@@ -1,0 +1,445 @@
+{
+  "entityType" : "ASSET",
+  "entity" : {
+    "additionalInfo" : null,
+    "assetProfileId" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62d0bbe0-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET",
+      "id" : "862eb060-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Phòng Xông Khô",
+    "name" : "AST_SAUNA_DRY",
+    "type" : "Sauna_Room"
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86203170-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "862eb060-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1615
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "862eb060-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3389
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : 88.0,
+      "jsonValue" : null,
+      "key" : "H",
+      "lastUpdateTs" : 1793588718807,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 95.0,
+      "jsonValue" : null,
+      "key" : "HH",
+      "lastUpdateTs" : 1793588718807,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 70.0,
+      "jsonValue" : null,
+      "key" : "L",
+      "lastUpdateTs" : 1793588718807,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 60.0,
+      "jsonValue" : null,
+      "key" : "LL",
+      "lastUpdateTs" : 1793588718807,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_H",
+      "lastUpdateTs" : 1797349767294,
+      "longValue" : 88,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_HH",
+      "lastUpdateTs" : 1797349767294,
+      "longValue" : 95,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_L",
+      "lastUpdateTs" : 1797349767294,
+      "longValue" : 70,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "alarm_LL",
+      "lastUpdateTs" : 1797349767294,
+      "longValue" : 60,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "comm_status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "ONLINE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "diKeysJson",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "[\"DI_06_X5\", \"DI_07_X6\", \"DI_08_X7\"]"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_label",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "3 Heaters phòng xông khô"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "STANDBY"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_running_count",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : 0,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_total_count",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : 3,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "displayName",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "Phòng xông khô (3 Heater)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "errorReason",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.7918219690630547,
+      "jsonValue" : null,
+      "key" : "latitude",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "longitude",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "0.35517147194956605"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "meterLabel",
+      "lastUpdateTs" : 1793599528899,
+      "longValue" : null,
+      "strValue" : "ONSEN_ADL400_07, ONSEN_ADL400_08, ONSEN_ADL400_09"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "navOrder",
+      "lastUpdateTs" : 1793324549829,
+      "longValue" : 6,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "online",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.025936599423631124,0.48133123360805796],[0.03710374639769452,0.4811864817768476],[0.03734390009606148,0.4903042136588965],[0.05936311341034597,0.4903713892709766],[0.05943804034582133,0.4848044608150044],[0.1276416906820365,0.48422552155200477],[0.1282420749279539,0.5688858771232972],[0.1276416906820365,0.5752533582432694],[0.1252863656936954,0.5814993122420908],[0.11959654178674352,0.5863968330510817],[0.11167146974063401,0.5885668513751621],[0.06400096061479346,0.5884221676057936],[0.06392767381365054,0.5398899587345255],[0.025971480494139984,0.5395460797799174]]",
+      "key" : "perimeter",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.049135,0.150705],[0.070722,0.150384],[0.071186,0.170553],[0.113749,0.170702],[0.113894,0.158387],[0.245731,0.157107],[0.246892,0.344376],[0.245731,0.35846],[0.241179,0.372276],[0.23018,0.38311],[0.214861,0.38791],[0.122714,0.38759],[0.122572,0.280237],[0.049203,0.279476]]",
+      "key" : "perimeter_3d",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "primaryMachineLabel",
+      "lastUpdateTs" : 1793240384865,
+      "longValue" : null,
+      "strValue" : "3 Heaters phòng xông khô"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "PT100_CH06_SaunaKho_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key2",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "PT100_CH07_SaunaKho_2"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Name",
+      "lastUpdateTs" : 1793599528899,
+      "longValue" : null,
+      "strValue" : "PT100_CH06_SaunaKho_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "quality",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "GOOD"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "scada_diagram_url",
+      "lastUpdateTs" : 1797584504991,
+      "longValue" : null,
+      "strValue" : "tb-image;/api/images/tenant/scada_z06_(1).webp"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "shortLabel",
+      "lastUpdateTs" : 1793324549829,
+      "longValue" : null,
+      "strValue" : "Xông Khô"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_control_mode",
+      "lastUpdateTs" : 1793345608133,
+      "longValue" : null,
+      "strValue" : "Cấu trúc 3 Thanh gia nhiệt độc lập (Heater 1, 2, 3) đấu nối trên 3 đồng hồ riêng (METER_07, METER_08, METER_09). Đóng/cắt phân tầng (Staging) để giữ nhiệt ổn định và giảm sốc tải lưới điện."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_thermal_criteria",
+      "lastUpdateTs" : 1793345608133,
+      "longValue" : null,
+      "strValue" : "Duy trì nhiệt độ phòng xông khô Hinoki 60°C – 85°C theo chế độ cài đặt. Giám sát chặt ngưỡng cảnh báo cao (H) và cắt khẩn cấp (HH) để phòng ngừa quá nhiệt/cháy nổ."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "status",
+      "lastUpdateTs" : 1793595045061,
+      "longValue" : null,
+      "strValue" : "STANDBY"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "summaryQuote",
+      "lastUpdateTs" : 1793345608133,
+      "longValue" : null,
+      "strValue" : "Phòng Xông Khô Hinoki (3 Heater / 3 Đồng hồ riêng) — Ưu tiên giám sát cân bằng pha điện trở nhiệt và an toàn phòng cháy."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetTemp",
+      "lastUpdateTs" : 1797349767294,
+      "longValue" : 75,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tempSourceMode",
+      "lastUpdateTs" : 1793599528899,
+      "longValue" : null,
+      "strValue" : "AVERAGE_BOTH"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 79.3,
+      "jsonValue" : null,
+      "key" : "temperature",
+      "lastUpdateTs" : 1793596705497,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 78.8,
+      "jsonValue" : null,
+      "key" : "temperature_ch1",
+      "lastUpdateTs" : 1793596724086,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 79.7,
+      "jsonValue" : null,
+      "key" : "temperature_ch2",
+      "lastUpdateTs" : 1793596724086,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tk4sName",
+      "lastUpdateTs" : 1793599528899,
+      "longValue" : null,
+      "strValue" : "NONE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "watchItemsHtml",
+      "lastUpdateTs" : 1793345608133,
+      "longValue" : null,
+      "strValue" : "<li>Kiểm tra cân bằng thời gian hoạt động và dòng điện 3 pha của từng bộ Heater 1, 2, 3.</li><li>Kiểm tra mặt bằng đá sauna, vách gỗ Hinoki và khoảng cách an toàn quanh lò xông khô.</li><li>Kiểm tra cầu chì nhiệt (Thermal Cut-off) và cảm biến PT100_SAUNA_DRY lắp trên vách phòng.</li><li>Đảm bảo quạt thông gió đối lưu và đèn chiếu sáng chịu nhiệt hoạt động bình thường.</li>"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.41,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.68,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetId",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "862eb060-95fc-11f1-9766-9145df04a0d0"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetName",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "AST_SAUNA_DRY"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneCode",
+      "lastUpdateTs" : 1793594565686,
+      "longValue" : null,
+      "strValue" : "Z06"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneLabel",
+      "lastUpdateTs" : 1793240384865,
+      "longValue" : null,
+      "strValue" : "Phòng xông khô (Z06)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneTitle",
+      "lastUpdateTs" : 1793324549829,
+      "longValue" : null,
+      "strValue" : "Phòng xông khô (3 Heater)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zone_io_mapping_json",
+      "lastUpdateTs" : 1793599528899,
+      "longValue" : null,
+      "strValue" : "{\"zoneCode\":\"Z06\",\"assetName\":\"AST_SAUNA_DRY\",\"zoneTitle\":\"Phòng xông khô (3 Heater)\",\"tempConfig\":{\"mode\":\"AVERAGE_BOTH\",\"pt100Primary\":\"PT100_CH06_SaunaKho_1\",\"pt100Secondary\":\"PT100_CH07_SaunaKho_2\",\"tk4sDevice\":\"NONE\",\"offsetC\":0,\"maxDiffWarnC\":5},\"meterDevice\":\"ONSEN_ADL400_07\",\"extraMeters\":[\"ONSEN_ADL400_08\",\"ONSEN_ADL400_09\"],\"machines\":[{\"id\":\"Z06_M01\",\"code\":\"SAUNA_HTR_1\",\"name\":\"Cụm Thanh Nhiệt Xông Khô #1 (MCC-07)\",\"statusMode\":\"HYBRID_DI_AND_POWER\",\"diKey\":\"DI_06_X5\",\"doKey\":\"DO_07_Y6\",\"doChannel\":6,\"meterDevice\":\"ONSEN_ADL400_07\",\"phase\":\"3P_SOLO\",\"ratedKw\":80,\"runThresholdKw\":2},{\"id\":\"Z06_M02\",\"code\":\"SAUNA_HTR_2\",\"name\":\"Cụm Thanh Nhiệt Xông Khô #2 (MCC-08)\",\"statusMode\":\"HYBRID_DI_AND_POWER\",\"diKey\":\"DI_07_X6\",\"doKey\":\"DO_08_Y7\",\"doChannel\":7,\"meterDevice\":\"ONSEN_ADL400_08\",\"phase\":\"3P_SOLO\",\"ratedKw\":67.5,\"runThresholdKw\":2},{\"id\":\"Z06_M03\",\"code\":\"SAUNA_HTR_3\",\"name\":\"Cụm Thanh Nhiệt Xông Khô #3 (MCC-09)\",\"statusMode\":\"HYBRID_DI_AND_POWER\",\"diKey\":\"DI_08_X7\",\"doKey\":\"DO_09_Y10\",\"doChannel\":8,\"meterDevice\":\"ONSEN_ADL400_09\",\"phase\":\"3P_SOLO\",\"ratedKw\":61.5,\"runThresholdKw\":2},{\"id\":\"Z06_M04\",\"code\":\"SAUNA_FAN_1\",\"name\":\"Quạt Đối Lưu & Đèn Phòng Xông #1 (Pha A)\",\"statusMode\":\"POWER_ONLY\",\"diKey\":\"NONE\",\"doKey\":\"NONE\",\"doChannel\":-1,\"meterDevice\":\"ONSEN_ADL400_07\",\"phase\":\"PHASE_A\",\"ratedKw\":2.5,\"runThresholdKw\":0.2}]}"
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

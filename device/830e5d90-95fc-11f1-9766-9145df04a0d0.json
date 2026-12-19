@@ -1,0 +1,214 @@
+{
+  "entityType" : "DEVICE",
+  "entity" : {
+    "additionalInfo" : {
+      "gateway" : true
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "7a3d6e40-d404-11f1-a6d9-970576ca9a33"
+    },
+    "deviceData" : {
+      "configuration" : {
+        "type" : "DEFAULT",
+        "type" : "DEFAULT"
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "deviceProfileId" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "56f4ff70-95fc-11f1-9766-9145df04a0d0"
+    },
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Ami-onsen Collector Gateway",
+    "name" : "AMI-ONSEN-SVC-COLLECTOR",
+    "softwareId" : null,
+    "type" : "Gateway"
+  },
+  "credentials" : {
+    "credentialsId" : "1b0msM4mzle6D9BH1zho",
+    "credentialsType" : "ACCESS_TOKEN",
+    "credentialsValue" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "86f31a20-facb-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 5641
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3279
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e14a70-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3285
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3e8c480-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3286
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3f40f20-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3287
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3ff80d0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3288
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a40721f0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Created",
+    "typeGroup" : "COMMON",
+    "version" : 3289
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "830e5d90-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3401
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : true,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "active",
+      "lastUpdateTs" : 1796630255274,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "inactivityAlarmTime",
+      "lastUpdateTs" : 1796614144946,
+      "longValue" : 1796614144945,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastActivityTime",
+      "lastUpdateTs" : 1797646817231,
+      "longValue" : 1797646815247,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastConnectTime",
+      "lastUpdateTs" : 1797588747010,
+      "longValue" : 1797588747010,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastDisconnectTime",
+      "lastUpdateTs" : 1797588746909,
+      "longValue" : 1797588746909,
+      "strValue" : null
+    } ],
+    "SHARED_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "{\"mode\":\"basic\",\"name\":\"PLC2\",\"type\":\"modbus\",\"logLevel\":\"INFO\",\"sendDataOnlyOnChange\":false,\"configuration\":\"plc2.json\",\"configurationJson\":{\"master\":{\"slaves\":[{\"host\":\"127.0.0.1\",\"port\":5021,\"method\":\"socket\",\"unitId\":1,\"deviceName\":\"Bể lạnh 28\",\"deviceType\":\"default\",\"timeout\":35,\"byteOrder\":\"LITTLE\",\"wordOrder\":\"LITTLE\",\"retries\":3,\"retryOnEmpty\":true,\"retryOnInvalid\":true,\"pollPeriod\":5000,\"connectAttemptTimeMs\":5000,\"connectAttemptCount\":5,\"waitAfterFailedAttemptsMs\":300000,\"sendDataOnlyOnChange\":true,\"type\":\"tcp\",\"attributes\":[{\"tag\":\"string_read\",\"type\":\"string\",\"functionCode\":4,\"objectsCount\":4,\"address\":1},{\"tag\":\"bits_read\",\"type\":\"bits\",\"functionCode\":4,\"objectsCount\":1,\"address\":5},{\"tag\":\"16int_read\",\"type\":\"16int\",\"functionCode\":4,\"objectsCount\":1,\"address\":7},{\"tag\":\"32int_read_divider\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":8,\"divider\":10},{\"tag\":\"32int_read\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":11},{\"tag\":\"64int_read\",\"type\":\"64int\",\"functionCode\":4,\"objectsCount\":4,\"address\":13}],\"timeseries\":[{\"tag\":\"16uint_read\",\"type\":\"16uint\",\"functionCode\":4,\"objectsCount\":2,\"address\":18},{\"tag\":\"32uint_read\",\"type\":\"32uint\",\"functionCode\":4,\"objectsCount\":4,\"address\":20},{\"tag\":\"64uint_read\",\"type\":\"64uint\",\"functionCode\":4,\"objectsCount\":1,\"address\":24},{\"tag\":\"16float_read\",\"type\":\"16float\",\"functionCode\":4,\"objectsCount\":1,\"address\":25},{\"tag\":\"32float_read\",\"type\":\"32float\",\"functionCode\":4,\"objectsCount\":2,\"address\":26},{\"tag\":\"64float_read\",\"type\":\"64float\",\"functionCode\":4,\"objectsCount\":4,\"address\":28}],\"attributeUpdates\":[{\"tag\":\"shared_attribute_write\",\"type\":\"32int\",\"functionCode\":6,\"objectsCount\":2,\"address\":29}],\"rpc\":[{\"tag\":\"setValue\",\"type\":\"bits\",\"functionCode\":5,\"objectsCount\":1,\"address\":31},{\"tag\":\"getValue\",\"type\":\"bits\",\"functionCode\":1,\"objectsCount\":1,\"address\":31},{\"tag\":\"setCPUFanSpeed\",\"type\":\"32int\",\"functionCode\":16,\"objectsCount\":2,\"address\":33},{\"tag\":\"getCPULoad\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":35}]}]},\"slave\":{\"type\":\"tcp\",\"host\":\"127.0.0.1\",\"port\":5026,\"method\":\"socket\",\"deviceName\":\"Modbus Slave Example\",\"deviceType\":\"default\",\"pollPeriod\":5000,\"sendDataToThingsBoard\":false,\"byteOrder\":\"LITTLE\",\"wordOrder\":\"LITTLE\",\"unitId\":0,\"values\":{\"holding_registers\":[{\"attributes\":[{\"address\":1,\"type\":\"string\",\"tag\":\"sm\",\"objectsCount\":1,\"value\":\"ON\"}],\"timeseries\":[{\"address\":2,\"type\":\"16int\",\"tag\":\"smm\",\"objectsCount\":1,\"value\":\"12334\"}],\"attributeUpdates\":[{\"tag\":\"shared_attribute_write\",\"type\":\"32int\",\"functionCode\":6,\"objectsCount\":2,\"address\":29,\"value\":1243}],\"rpc\":[{\"tag\":\"setValue\",\"type\":\"bits\",\"functionCode\":5,\"objectsCount\":1,\"address\":31,\"value\":1}]}],\"coils_initializer\":[{\"attributes\":[{\"address\":5,\"type\":\"string\",\"tag\":\"sm\",\"objectsCount\":1,\"value\":\"12\"}],\"timeseries\":[],\"attributeUpdates\":[],\"rpc\":[]}]}}},\"configVersion\":\"\",\"ts\":1786680286752}",
+      "key" : "PLC2",
+      "lastUpdateTs" : 1786680291721,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[\"test\",\"PLC2\"]",
+      "key" : "active_connectors",
+      "lastUpdateTs" : 1786680260798,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "{\"mode\":\"basic\",\"name\":\"test\",\"type\":\"modbus\",\"logLevel\":\"INFO\",\"sendDataOnlyOnChange\":false,\"configuration\":\"test.json\",\"configurationJson\":{\"master\":{\"slaves\":[{\"host\":\"127.0.0.1\",\"port\":5021,\"method\":\"socket\",\"unitId\":1,\"deviceName\":\"Bể lạnh 28\",\"deviceType\":\"default\",\"timeout\":35,\"byteOrder\":\"LITTLE\",\"wordOrder\":\"LITTLE\",\"retries\":3,\"retryOnEmpty\":true,\"retryOnInvalid\":true,\"pollPeriod\":5000,\"connectAttemptTimeMs\":5000,\"connectAttemptCount\":5,\"waitAfterFailedAttemptsMs\":300000,\"sendDataOnlyOnChange\":true,\"type\":\"tcp\",\"attributes\":[{\"tag\":\"string_read\",\"type\":\"string\",\"functionCode\":4,\"objectsCount\":4,\"address\":1},{\"tag\":\"bits_read\",\"type\":\"bits\",\"functionCode\":4,\"objectsCount\":1,\"address\":5},{\"tag\":\"16int_read\",\"type\":\"16int\",\"functionCode\":4,\"objectsCount\":1,\"address\":7},{\"tag\":\"32int_read_divider\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":8,\"divider\":10},{\"tag\":\"32int_read\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":11},{\"tag\":\"64int_read\",\"type\":\"64int\",\"functionCode\":4,\"objectsCount\":4,\"address\":13}],\"timeseries\":[{\"tag\":\"16uint_read\",\"type\":\"16uint\",\"functionCode\":4,\"objectsCount\":2,\"address\":18},{\"tag\":\"32uint_read\",\"type\":\"32uint\",\"functionCode\":4,\"objectsCount\":4,\"address\":20},{\"tag\":\"64uint_read\",\"type\":\"64uint\",\"functionCode\":4,\"objectsCount\":1,\"address\":24},{\"tag\":\"16float_read\",\"type\":\"16float\",\"functionCode\":4,\"objectsCount\":1,\"address\":25},{\"tag\":\"32float_read\",\"type\":\"32float\",\"functionCode\":4,\"objectsCount\":2,\"address\":26},{\"tag\":\"64float_read\",\"type\":\"64float\",\"functionCode\":4,\"objectsCount\":4,\"address\":28}],\"attributeUpdates\":[{\"tag\":\"shared_attribute_write\",\"type\":\"32int\",\"functionCode\":6,\"objectsCount\":2,\"address\":29}],\"rpc\":[{\"tag\":\"setValue\",\"type\":\"bits\",\"functionCode\":5,\"objectsCount\":1,\"address\":31},{\"tag\":\"getValue\",\"type\":\"bits\",\"functionCode\":1,\"objectsCount\":1,\"address\":31},{\"tag\":\"setCPUFanSpeed\",\"type\":\"32int\",\"functionCode\":16,\"objectsCount\":2,\"address\":33},{\"tag\":\"getCPULoad\",\"type\":\"32int\",\"functionCode\":4,\"objectsCount\":2,\"address\":35}]}]},\"slave\":{\"type\":\"tcp\",\"host\":\"127.0.0.1\",\"port\":5026,\"method\":\"socket\",\"deviceName\":\"Modbus Slave Example\",\"deviceType\":\"default\",\"pollPeriod\":5000,\"sendDataToThingsBoard\":false,\"byteOrder\":\"LITTLE\",\"wordOrder\":\"LITTLE\",\"unitId\":0,\"values\":{\"holding_registers\":[{\"attributes\":[{\"address\":1,\"type\":\"string\",\"tag\":\"sm\",\"objectsCount\":1,\"value\":\"ON\"}],\"timeseries\":[{\"address\":2,\"type\":\"16int\",\"tag\":\"smm\",\"objectsCount\":1,\"value\":\"12334\"}],\"attributeUpdates\":[{\"tag\":\"shared_attribute_write\",\"type\":\"32int\",\"functionCode\":6,\"objectsCount\":2,\"address\":29,\"value\":1243}],\"rpc\":[{\"tag\":\"setValue\",\"type\":\"bits\",\"functionCode\":5,\"objectsCount\":1,\"address\":31,\"value\":1}]}],\"coils_initializer\":[{\"attributes\":[{\"address\":5,\"type\":\"string\",\"tag\":\"sm\",\"objectsCount\":1,\"value\":\"12\"}],\"timeseries\":[],\"attributeUpdates\":[],\"rpc\":[]}]}}},\"configVersion\":\"\",\"ts\":1786680293185}",
+      "key" : "test",
+      "lastUpdateTs" : 1786680298174,
+      "longValue" : null,
+      "strValue" : null
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

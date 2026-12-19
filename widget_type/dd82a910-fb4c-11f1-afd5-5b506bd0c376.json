@@ -1,0 +1,34 @@
+{
+  "entityType" : "WIDGET_TYPE",
+  "entity" : {
+    "id" : {
+      "entityType" : "WIDGET_TYPE",
+      "id" : "dd82a910-fb4c-11f1-afd5-5b506bd0c376"
+    },
+    "fqn" : "amitech.scada_run_timeline",
+    "name" : "AMITECH SCADA Run/Stop History Timeline",
+    "deprecated" : false,
+    "scada" : false,
+    "descriptor" : {
+      "type" : "timeseries",
+      "sizeX" : 8,
+      "sizeY" : 2,
+      "resources" : [ ],
+      "templateHtml" : "<div class=\"ami-tl-root\" style=\"width:100%;height:100%;\"></div>",
+      "templateCss" : ".ami-tl-root { width:100%; height:100%; box-sizing:border-box; }",
+      "controllerScript" : "\nself.onInit = function() {\n  self.el = self.ctx.$container[0].querySelector('.ami-tl-root');\n  self.onDataUpdated();\n};\n\nself.onDataUpdated = function() {\n  if (!self.el) return;\n  var tw = self.ctx.defaultSubscription && self.ctx.defaultSubscription.timeWindow\n    ? self.ctx.defaultSubscription.timeWindow : null;\n  var now = Date.now();\n  var tMin = tw && tw.minTime ? tw.minTime : (now - 86400000);\n  var tMax = tw && tw.maxTime ? tw.maxTime : now;\n  if (tMax <= tMin) tMax = tMin + 3600000;\n  var span = tMax - tMin;\n\n  var pts = [];\n  if (self.ctx.data && self.ctx.data.length > 0 && Array.isArray(self.ctx.data[0].data)) {\n    pts = self.ctx.data[0].data.slice().sort(function(a, b) { return a[0] - b[0]; });\n  }\n\n  var fmtHm = function(ms) {\n    var d = new Date(ms);\n    var hh = ('0' + d.getHours()).slice(-2);\n    var mm = ('0' + d.getMinutes()).slice(-2);\n    return hh + ':' + mm;\n  };\n\n  var segs = [];\n  var GAP_MS = 10 * 60 * 1000; // >10 min gap -> gray (no data)\n  var runMs = 0, validMs = 0;\n\n  if (pts.length === 0) {\n    segs.push({ s: tMin, e: tMax, st: 'none' });\n  } else {\n    if (pts[0][0] > tMin) {\n      segs.push({ s: tMin, e: Math.min(pts[0][0], tMax), st: 'none' });\n    }\n    for (var i = 0; i < pts.length; i++) {\n      var ts = Math.max(tMin, pts[i][0]);\n      var nextTs = (i + 1 < pts.length) ? Math.min(tMax, pts[i + 1][0]) : Math.min(tMax, now);\n      if (nextTs <= ts) continue;\n      var val = Number(pts[i][1] || 0);\n      var st = val > 0 ? 'run' : 'stop';\n      if (nextTs - ts > GAP_MS && i + 1 < pts.length) {\n        var cut = ts + GAP_MS;\n        segs.push({ s: ts, e: cut, st: st });\n        segs.push({ s: cut, e: nextTs, st: 'none' });\n        validMs += (cut - ts);\n        if (st === 'run') runMs += (cut - ts);\n      } else {\n        segs.push({ s: ts, e: nextTs, st: st });\n        validMs += (nextTs - ts);\n        if (st === 'run') runMs += (nextTs - ts);\n      }\n    }\n    var lastEnd = segs.length ? segs[segs.length - 1].e : tMin;\n    if (lastEnd < tMax) {\n      segs.push({ s: lastEnd, e: tMax, st: 'none' });\n    }\n  }\n\n  var lastSt = pts.length ? (Number(pts[pts.length - 1][1] || 0) > 0 ? 'run' : 'stop') : 'none';\n  var badgeCol = lastSt === 'run' ? '#22c55e' : (lastSt === 'stop' ? '#ef4444' : '#64748b');\n  var badgeTxt = lastSt === 'run' ? 'ĐANG CHẠY (RUN)' : (lastSt === 'stop' ? 'ĐANG DỪNG (STOP)' : 'CHƯA CÓ DỮ LIỆU');\n  var pctRun = validMs > 0 ? Math.round((runMs / validMs) * 100) : 0;\n\n  var barHtml = segs.map(function(g) {\n    var wPct = ((g.e - g.s) / span) * 100;\n    if (wPct <= 0) return '';\n    var col = g.st === 'run' ? '#22c55e' : (g.st === 'stop' ? '#dc2626' : '#475569');\n    var lbl = g.st === 'run' ? 'RUNNING' : (g.st === 'stop' ? 'STOP' : 'CHƯA CÓ DỮ LIỆU');\n    return '<div title=\"' + fmtHm(g.s) + ' – ' + fmtHm(g.e) + ' • ' + lbl + '\" style=\"width:' + wPct.toFixed(3) + '%;height:100%;background:' + col + ';cursor:pointer;\"></div>';\n  }).join('');\n\n  var ticks = [0, 0.25, 0.5, 0.75, 1].map(function(f) {\n    return '<span>' + fmtHm(tMin + span * f) + '</span>';\n  }).join('');\n\n  self.el.innerHTML =\n    '<div style=\"height:100%;box-sizing:border-box;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-between;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;\">'\n    + '<div style=\"display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;gap:6px;\">'\n    +   '<span style=\"color:#94a3b8;\">TIMELINE HOẠT ĐỘNG RUN / STOP</span>'\n    +   '<span style=\"color:' + badgeCol + ';white-space:nowrap;\">● ' + badgeTxt + (validMs > 0 ? ' (' + pctRun + '%)' : '') + '</span>'\n    + '</div>'\n    + '<div style=\"height:18px;border-radius:5px;overflow:hidden;display:flex;width:100%;background:#334155;\">' + barHtml + '</div>'\n    + '<div style=\"display:flex;justify-content:space-between;font-size:9.5px;color:#64748b;\">' + ticks + '</div>'\n    + '</div>';\n};\n",
+      "settingsForm" : [ ],
+      "dataKeySettingsForm" : [ ],
+      "defaultConfig" : "{\"datasources\":[],\"useDashboardTimewindow\":true,\"showTitle\":false,\"dropShadow\":false,\"backgroundColor\":\"transparent\",\"color\":\"#f1f5f9\",\"padding\":\"0px\",\"margin\":\"0px\",\"settings\":{}}"
+    },
+    "image" : null,
+    "description" : "Thanh Gantt lịch sử hoạt động Run (xanh) / Stop (đỏ) / Chưa có dữ liệu (xám) đọc trực tiếp timeseries.",
+    "tags" : [ "amitech", "scada", "timeline", "onsen" ],
+    "externalId" : null,
+    "resources" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

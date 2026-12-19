@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "H4sIAAAAAAAA/+1XyW4cNxC9+yuI9iU6NIfFnYFkIIoS+JAAOesmt0bSwK0FMxPLztfnPXb3qEeaRHHg3AIbGi7FWl69KrKPN5+u1efb/m5z0txstw/fLxaPj4/60en79fXCGmMWkGjU4+pye3PSxNiom+Xq+mY7jK9WfX/S3N3fLRv1abV8PL3/fNIYZVSM+N+8e6PU8bXq+tVD+3BBBb+v++/eXhzVHeytl9120h2sFlee9E9zaIw6YvCFgyBpMvs2pR/OfjSNWkPEay+lWRzSm3UMM7+nOQ457Z2tip22ASY22/X9x+VM9bDQ3j9cdKst5LTdrU2QDC7Rh6RjSjsfGPDk6dXV1eD1TFOYmav7+3p1btTlSXMrRQeXVDBarFcevvs26BLDjSBmY3ss2aDq0vtB+Hznw+3F5qNaQc2HZu7KsPsMJ+e0KzOcrE5OKkwwFLkDr+GGC2EIV/sUdpYWNHUA/a/S+u/REg1NdGGk2IejAz5+m4z86owOJSmx2ud4Y6220X7CrBh5P+z9cdDk6elZPPv5n9kAIqZY5URb4zqjBAi52GbtspKsk8R2+NnNKJCUGZerZLsvaSah2d5zZaOWcVnN7I0/T9xa9ijrzVJ1LCRBlgFf96WOrfv7ZNqRQQDNCSJef6ljW2QfuB1S6EMHalFeFCPQCgOA3ukoogZnAGAE7ywKx8fCzElpaZBh1Qm2fUWvLlIu5GlSJbBXVaDQfKpLuSqaBDAbdYyrFAxJza08YfeyJ3ZHT1X5Gk/zKxyy1u2YWqKyTgefu1YXm1ogngV/TYgt2p/NGMcSWg8W91gJ4LMpriW5kwKpc+6Aqm+h1SqgmUOrjYCauqQMgWiEf0FW/BWP9RgC+lQpAeMMGHLIvehcbIvj0XdAGWsJalyBxeigvMQIfM2MX98UhwzKwdkE922HXoHcAg1Aow3iAQ5C9wPw8dpF94sr2iB3RWdPUHKrcQ78xGpBxAFACN320SFUdLRNa0d2BPRn3iugg8kOgRf2CmBKux7g5QhcUNVwIUnG8ZwdYfDu/BZqwc+EVuI7+OPZW4h0AfyRWBorLXkFvcHymCSwsXqO3KXYaTFIJTRyRjeZWrEF4aHFUig4ptEQbxFhFjEqHuwV10O584SlZPqLOzj76gFDTtkjKl9Tbbw/v23Zw5FEzFLHeDK6BaAKQCMncsEZ2kRLgVMEIziyQhIqs1YLgHE4Co8jtICHCLolCglwurZeEXQ3MVZ47mgK5elgCRpSwDin0BODejBEOhILnIlMhCmC88hTS6CJfC7/DcekdklQLWbfATai5MVVQOh4dKwn7wRY+CI9aw3+VbhDrbhcKhS1ZTCYZEExYy1JaaUyrKUsqziZTGBtZHo59HwWmIqETxlTqDKR4GXkXYsvDL7kWqoBvlrkL2kaMjoh3Sx5qAaOTFkpsC3gEZRyJELNOUntCbUAarEnG2goWTheMDUCMZOYcBdTPcKMR4xpBfyJHuVUUAUJTmIYyTorlcYpdzWTkUoqp50hEiUJE83o91tEt1p3/dMdFO3THWTxnlvzwYEyevFkfDWnX2OC/JS9C2/3Krp+/hC7PPwQqzQc7y3U4d69lTNiDxLqXcIuWm/NcbYZpxQhVMNk2FP12DARNd+aZpQwTs01CmiBOyAJrjLYD+xu9dk5vA6QWfz4aYxtEH14n5TMevVxmowipqUOboGHw1r9QVMbZ1TihudJfeH62M5snB98Y87r9uwn/nslqan5H9+/wHf+cL48GuAeqXt8ubzajJDzyfIbYSePLw5/RMSw/4HIJ7gkt/8afPm9tph0HzLVHTZlefek2ZeF1yG74dOCF3WqnxZ4tRbvX9p/9tzcc+B4MUR9zG/fd2/+BFBQtpgkDwAA",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 0,
+      "height" : 0,
+      "size" : 1413,
+      "etag" : "c410d5e550b203a5066941ba8ce4f2d56934ac981f8b6f5789666eb293b66437",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 0,
+        "height" : 0,
+        "size" : 2555,
+        "etag" : "a6df7370670d19bd351eb6f0e844a1417bcc370715ea3e89047ebc412af1a857"
+      }
+    },
+    "etag" : "c410d5e550b203a5066941ba8ce4f2d56934ac981f8b6f5789666eb293b66437",
+    "externalId" : null,
+    "fileName" : "water-pump.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "50d0d090-95fe-11f1-9766-9145df04a0d0"
+    },
+    "link" : "/api/images/tenant/water-pump.svg",
+    "name" : "water-pump.svg",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/KL3fQZlwUoIQ7IOiwj5NoBjrTLGHSXka",
+    "publicResourceKey" : "KL3fQZlwUoIQ7IOiwj5NoBjrTLGHSXka",
+    "resourceKey" : "water-pump.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "water-pump.svg"
+  }
+}

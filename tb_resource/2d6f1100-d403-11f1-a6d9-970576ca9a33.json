@@ -1,0 +1,24 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "LyoqCiAqIEFtaS1PbnNlbiBCTVMgJiBFTVMgVW5pZmllZCBTUEEgSGVscGVyIEVuZ2luZSAoVGhpbmdzQm9hcmQgNC54IEpTIE1vZHVsZSkKICogTW9kdWxlIEtleTogYW1pX2Jtc19oZWxwZXIuanMKICovCmV4cG9ydCBmdW5jdGlvbiBnZXRBbWlCbXNIZWxwZXIoKSB7CiAgcmV0dXJuIHdpbmRvdy5fX2FtaUJtc0hlbHBlciB8fCBudWxsOwp9Cg==",
+    "descriptor" : null,
+    "etag" : "507b7d00d785ae927987db9e56e1fb09cf3c7aa7725af27ac24cfd56d39a7108",
+    "externalId" : null,
+    "fileName" : "ami_bms_helper.js",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "2d6f1100-d403-11f1-a6d9-970576ca9a33"
+    },
+    "link" : "/api/resource/js_module/tenant/ami_bms_helper.js",
+    "name" : "Ami-Onsen BMS SPA Helper Engine (ami_bms_helper.js)",
+    "preview" : null,
+    "public" : false,
+    "publicLink" : null,
+    "publicResourceKey" : null,
+    "resourceKey" : "ami_bms_helper.js",
+    "resourceSubType" : null,
+    "resourceType" : "JS_MODULE",
+    "title" : "Ami-Onsen BMS SPA Helper Engine (ami_bms_helper.js)"
+  }
+}

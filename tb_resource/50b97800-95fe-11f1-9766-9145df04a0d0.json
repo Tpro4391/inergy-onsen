@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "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",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 0,
+      "height" : 0,
+      "size" : 2509,
+      "etag" : "a9c8ade22dd34764f4ce2bd3aed51eed8d63f87455800ba609161f11c4952f9d",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 0,
+        "height" : 0,
+        "size" : 4652,
+        "etag" : "7bc870ce30a1a2c952c3825e1814ff2da3e0db0ffe34fc7aa2645292d1481ebe"
+      }
+    },
+    "etag" : "a9c8ade22dd34764f4ce2bd3aed51eed8d63f87455800ba609161f11c4952f9d",
+    "externalId" : null,
+    "fileName" : "water-sensor.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "50b97800-95fe-11f1-9766-9145df04a0d0"
+    },
+    "link" : "/api/images/tenant/water-sensor.svg",
+    "name" : "water-sensor.svg",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/sjGc5qQVTME9HoLozxrynNoz9VmaGL7w",
+    "publicResourceKey" : "sjGc5qQVTME9HoLozxrynNoz9VmaGL7w",
+    "resourceKey" : "water-sensor.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "water-sensor.svg"
+  }
+}

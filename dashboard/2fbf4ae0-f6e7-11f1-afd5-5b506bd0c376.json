@@ -1,0 +1,216 @@
+{
+  "entityType" : "DASHBOARD",
+  "entity" : {
+    "id" : {
+      "entityType" : "DASHBOARD",
+      "id" : "2fbf4ae0-f6e7-11f1-afd5-5b506bd0c376"
+    },
+    "title" : "DB-01 • Ami-Onsen Kiosk TV Phòng Điều Khiển",
+    "name" : "DB-01 • Ami-Onsen Kiosk TV Phòng Điều Khiển",
+    "image" : null,
+    "mobileHide" : false,
+    "mobileOrder" : null,
+    "assignedCustomers" : null,
+    "configuration" : {
+      "description" : "Màn hình Kiosk TV Full-HD 16:9 giám sát tập trung 9 khu vực Onsen & Sauna + Tổng công suất 5 bể (v3.20)",
+      "timewindow" : {
+        "realtime" : {
+          "timewindowMs" : 60000
+        }
+      },
+      "settings" : {
+        "stateControllerId" : "entity",
+        "showTitle" : false,
+        "showDashboardsSelect" : false,
+        "showEntitiesSelect" : false,
+        "showDashboardTimewindow" : false,
+        "showDashboardExport" : false,
+        "toolbarAlwaysOpen" : false
+      },
+      "entityAliases" : {
+        "b1000001-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "b1000001-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "9 Khu Vực Onsen",
+          "filter" : {
+            "type" : "entityList",
+            "entityType" : "ASSET",
+            "entityList" : [ "86251370-95fc-11f1-9766-9145df04a0d0", "8627ab80-95fc-11f1-9766-9145df04a0d0", "86227b60-95fc-11f1-9766-9145df04a0d0", "862c6670-95fc-11f1-9766-9145df04a0d0", "8629ce60-95fc-11f1-9766-9145df04a0d0", "862eb060-95fc-11f1-9766-9145df04a0d0", "86351900-95fc-11f1-9766-9145df04a0d0", "8630d340-95fc-11f1-9766-9145df04a0d0", "8632f620-95fc-11f1-9766-9145df04a0d0" ],
+            "resolveMultiple" : true
+          }
+        },
+        "b1000002-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "b1000002-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "ONSEN_PLC_MAIN",
+          "filter" : {
+            "type" : "singleEntity",
+            "singleEntity" : {
+              "entityType" : "DEVICE",
+              "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+            },
+            "resolveMultiple" : false
+          }
+        },
+        "d0000021-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000021-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "5 Tủ Điện ADL400 (Status Dots)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "Power_Meter" ],
+            "deviceNameFilter" : "ONSEN_ADL400_"
+          }
+        },
+        "d0000022-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000022-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "6 Bộ Nhiệt VX4 (Status Dots)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "VX4_Controller" ],
+            "deviceNameFilter" : "ONSEN_VX4_"
+          }
+        }
+      },
+      "widgets" : {
+        "b1100001-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "b1100001-95fc-11f1-9766-9145df04a0d0",
+          "type" : "latest",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "sizeX" : 24,
+          "sizeY" : 3,
+          "row" : 0,
+          "col" : 0,
+          "config" : {
+            "showTitle" : false,
+            "backgroundColor" : "#0b1120",
+            "color" : "#f8fafc",
+            "padding" : "0px",
+            "dropShadow" : false,
+            "datasources" : [ {
+              "type" : "entity",
+              "entityAliasId" : "b1000002-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "SYS_FW_VERSION",
+                "type" : "timeseries",
+                "label" : "FW"
+              }, {
+                "name" : "BITMASK_ADL400_OK",
+                "type" : "timeseries",
+                "label" : "D93"
+              }, {
+                "name" : "FACILITY_P_TOT_KW",
+                "type" : "timeseries",
+                "label" : "kW"
+              }, {
+                "name" : "SYS_ALARM_BITMASK",
+                "type" : "timeseries",
+                "label" : "D669"
+              } ]
+            } ],
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "\nvar d = (data && data[0]) ? data[0] : {};\nvar fw = d.SYS_FW_VERSION != null ? d.SYS_FW_VERSION : '--';\nvar bm = d.BITMASK_ADL400_OK != null ? Number(d.BITMASK_ADL400_OK) : 0;\nvar pTot = d.FACILITY_P_TOT_KW != null ? Number(d.FACILITY_P_TOT_KW).toFixed(1) : '--';\nvar alm = d.SYS_ALARM_BITMASK != null ? Number(d.SYS_ALARM_BITMASK) : 0;\nvar okBadge = (bm === 1023 && alm === 0)\n  ? '<span style=\"background:#065f46;color:#34d399;border:1px solid #10b981;padding:6px 14px;border-radius:8px;font-size:15px;font-weight:800;\">● HỆ THỐNG AN TOÀN (10/10 RS485 OK)</span>'\n  : '<span style=\"background:#7f1d1d;color:#fca5a5;border:1px solid #ef4444;padding:6px 14px;border-radius:8px;font-size:15px;font-weight:800;\">⚠ CẢNH BÁO PHẦN CỨNG (D93=' + bm + ' • D669=' + alm + ')</span>';\nvar nowStr = new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});\nreturn '<div style=\"display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:12px;padding:12px 22px;height:100%;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;\">' +\n  '<div><div style=\"font-size:22px;font-weight:900;color:#f8fafc;letter-spacing:0.4px;\">AMI-ONSEN • BẢNG GIÁM SÁT TRỰC QUAN KIOSK TV</div>' +\n  '<div style=\"font-size:12px;color:#94a3b8;margin-top:2px;\">Tổ hợp Khoáng nóng &amp; Sauna Tầng 4 • PLC Samkoon v' + fw + ' • Cập nhật: ' + nowStr + '</div></div>' +\n  '<div style=\"display:flex;align-items:center;gap:18px;\">' +\n    '<div style=\"text-align:right;\"><div style=\"font-size:11px;color:#94a3b8;font-weight:700;\">TỔNG CÔNG SUẤT 5 BỂ</div><div style=\"font-size:26px;font-weight:900;color:#38bdf8;\">' + pTot + ' <span style=\"font-size:14px;color:#94a3b8;\">kW</span></div></div>' +\n    okBadge +\n  '</div>' +\n'</div>';\n"
+            }
+          }
+        },
+        "b1100002-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "b1100002-95fc-11f1-9766-9145df04a0d0",
+          "type" : "latest",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "sizeX" : 24,
+          "sizeY" : 16,
+          "row" : 3,
+          "col" : 0,
+          "config" : {
+            "showTitle" : false,
+            "backgroundColor" : "#0b1120",
+            "color" : "#f8fafc",
+            "padding" : "0px",
+            "dropShadow" : false,
+            "datasources" : [ {
+              "type" : "entity",
+              "entityAliasId" : "b1000001-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "temperature",
+                "type" : "timeseries",
+                "label" : "temperature"
+              }, {
+                "name" : "status",
+                "type" : "timeseries",
+                "label" : "status"
+              }, {
+                "name" : "comm_status",
+                "type" : "timeseries",
+                "label" : "comm_status"
+              }, {
+                "name" : "vx4_sv",
+                "type" : "timeseries",
+                "label" : "vx4_sv"
+              }, {
+                "name" : "vx4_mv_out",
+                "type" : "timeseries",
+                "label" : "vx4_mv_out"
+              }, {
+                "name" : "alarm_LL",
+                "type" : "attribute",
+                "label" : "alarm_LL"
+              }, {
+                "name" : "alarm_L",
+                "type" : "attribute",
+                "label" : "alarm_L"
+              }, {
+                "name" : "alarm_H",
+                "type" : "attribute",
+                "label" : "alarm_H"
+              }, {
+                "name" : "alarm_HH",
+                "type" : "attribute",
+                "label" : "alarm_HH"
+              } ]
+            } ],
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "\nvar cards = (data || []).map(function(d) {\n  var name = d.entityLabel || d.entityName || 'Zone';\n  var t = d.temperature != null ? Number(d.temperature) : null;\n  var hh = d.alarm_HH != null ? Number(d.alarm_HH) : null;\n  var h  = d.alarm_H  != null ? Number(d.alarm_H)  : null;\n  var l  = d.alarm_L  != null ? Number(d.alarm_L)  : null;\n  var ll = d.alarm_LL != null ? Number(d.alarm_LL) : null;\n  var st = (d.status || 'STANDBY').toString().toUpperCase();\n  var comm = (d.comm_status || 'ONLINE').toString().toUpperCase();\n  var vxSv = d.vx4_sv != null ? Number(d.vx4_sv).toFixed(1) : null;\n  var vxMv = d.vx4_mv_out != null ? Number(d.vx4_mv_out).toFixed(0) : null;\n\n  var border = '#1e293b', bg = '#0f172a', tColor = '#38bdf8', badge = '<span style=\"background:#064e3b;color:#34d399;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:800;\">● AN TOÀN</span>';\n  if (comm === 'OFFLINE') {\n    border = '#ef4444'; bg = '#1f1016'; tColor = '#f87171';\n    badge = '<span style=\"background:#7f1d1d;color:#fca5a5;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:800;\">✕ MẤT KẾT NỐI</span>';\n  } else if (t !== null && ((hh !== null && t >= hh) || (ll !== null && t <= ll))) {\n    border = '#ef4444'; bg = '#241118'; tColor = '#f87171';\n    badge = '<span style=\"background:#7f1d1d;color:#fecaca;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:800;\">▲▲ CẢNH BÁO NGUY HIỂM</span>';\n  } else if (t !== null && ((h !== null && t >= h) || (l !== null && t <= l))) {\n    border = '#f59e0b'; bg = '#21190d'; tColor = '#fbbf24';\n    badge = '<span style=\"background:#78350f;color:#fde68a;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:800;\">▲ NGOÀI NGƯỠNG</span>';\n  }\n\n  var runPill = st === 'RUNNING'\n    ? '<span style=\"color:#34d399;font-weight:800;\">● RUNNING</span>'\n    : '<span style=\"color:#94a3b8;font-weight:700;\">○ STANDBY</span>';\n\n  var vxRow = vxSv !== null\n    ? '<div style=\"font-size:12px;color:#7dd3fc;margin-top:4px;\">VX4 Đặt: <b>' + vxSv + '°C</b>' + (vxMv !== null ? (' • MV: <b>' + vxMv + '%</b>') : '') + '</div>'\n    : '<div style=\"font-size:12px;color:#64748b;margin-top:4px;\">Ngưỡng: ' + (l !== null ? l : '--') + '°C ~ ' + (h !== null ? h : '--') + '°C</div>';\n\n  return '<div style=\"background:' + bg + ';border:2px solid ' + border + ';border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,0.35);\">' +\n    '<div style=\"display:flex;justify-content:space-between;align-items:flex-start;gap:8px;\">' +\n      '<div style=\"font-size:16px;font-weight:800;color:#f8fafc;line-height:1.25;\">' + name + '</div>' +\n      badge +\n    '</div>' +\n    '<div style=\"margin:10px 0 6px;display:flex;align-items:baseline;justify-content:space-between;\">' +\n      '<div style=\"font-size:48px;font-weight:900;color:' + tColor + ';line-height:1;\">' + (t !== null ? t.toFixed(1) : '--') + '<span style=\"font-size:20px;color:#94a3b8;margin-left:4px;\">°C</span></div>' +\n      '<div style=\"font-size:13px;\">' + runPill + '</div>' +\n    '</div>' +\n    vxRow +\n  '</div>';\n});\nreturn '<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:100%;padding:4px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;\">' + cards.join('') + '</div>';\n"
+            }
+          }
+        }
+      },
+      "states" : {
+        "default" : {
+          "name" : "Kiosk TV Phòng Điều Khiển",
+          "root" : true,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "b1100001-95fc-11f1-9766-9145df04a0d0" : {
+                  "sizeX" : 24,
+                  "sizeY" : 3,
+                  "row" : 0,
+                  "col" : 0
+                },
+                "b1100002-95fc-11f1-9766-9145df04a0d0" : {
+                  "sizeX" : 24,
+                  "sizeY" : 16,
+                  "row" : 3,
+                  "col" : 0
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#0b1120",
+                "columns" : 24,
+                "margin" : 8,
+                "autoFillHeight" : true
+              }
+            }
+          }
+        }
+      }
+    },
+    "resources" : null,
+    "externalId" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

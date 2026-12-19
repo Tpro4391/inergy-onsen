@@ -1,0 +1,4080 @@
+{
+  "entityType" : "DASHBOARD",
+  "entity" : {
+    "id" : {
+      "entityType" : "DASHBOARD",
+      "id" : "57cf1ef0-f969-11f1-afd5-5b506bd0c376"
+    },
+    "title" : "DB-04 • Ami-Onsen Executive SCADA Suite",
+    "name" : "DB-04 • Ami-Onsen Executive SCADA Suite",
+    "image" : null,
+    "mobileHide" : false,
+    "mobileOrder" : null,
+    "assignedCustomers" : [ {
+      "customerId" : {
+        "entityType" : "CUSTOMER",
+        "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+      },
+      "public" : false,
+      "title" : "Onsen Operator"
+    } ],
+    "configuration" : {
+      "description" : "Giao diện Quản lý Giám sát (Overview 3 cột + 3D Map sát mép, 9 State Chi tiết riêng cho từng bể/phòng, Alarm Setting, Report/Output)",
+      "widgets" : {
+        "f4000001-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000001-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "tenant.amitech.sidebar_menu_v2",
+          "type" : "static",
+          "sizeX" : 1,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 0,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#e2e8f0",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "headerTitle" : "AMI-ONSEN",
+              "orientation" : "vertical",
+              "alignment" : "start",
+              "stateAction" : "update",
+              "keepParams" : true,
+              "activeDefault" : 0,
+              "collapsedByDefault" : true,
+              "showToggle" : true,
+              "togglePosition" : "top",
+              "rememberState" : true,
+              "stateKey" : "ami-onsen-db04",
+              "expandedWidth" : 210,
+              "hoverBehavior" : "item",
+              "collapseAfterClick" : true,
+              "themeMode" : "dark",
+              "themeSwitch" : false,
+              "langSwitch" : true,
+              "activeStyle" : "both",
+              "iconSize" : 20,
+              "itemHeight" : 42,
+              "itemGap" : 4,
+              "itemInset" : 3,
+              "itemRadius" : 8,
+              "panelRadius" : 6,
+              "alarmRefreshSec" : 30,
+              "badgeColor" : "#ef4444",
+              "badgeTextColor" : "#ffffff",
+              "badgeMax" : 99,
+              "darkColors" : {
+                "bg" : "#0b1324",
+                "text" : "#94a3b8",
+                "hover" : "rgba(56,189,248,0.14)",
+                "activeBg" : "rgba(14,165,233,0.28)",
+                "activeText" : "#ffffff",
+                "accent" : "#38bdf8",
+                "border" : "rgba(56,189,248,0.22)",
+                "glowEnabled" : true,
+                "glow" : "#38bdf8"
+              },
+              "items" : [ {
+                "icon" : "map",
+                "label" : "Tổng quan",
+                "labelEn" : "Overview",
+                "labelVi" : "Tổng quan",
+                "type" : "state",
+                "stateId" : "default",
+                "matchStates" : "default"
+              }, {
+                "icon" : "analytics",
+                "label" : "Chi tiết",
+                "labelEn" : "Detail",
+                "labelVi" : "Chi tiết",
+                "type" : "state",
+                "stateId" : "detail_z01",
+                "matchStates" : "detail_z01,detail_z02,detail_z03,detail_z04,detail_z05,detail_z06,detail_z07,detail_z08,detail_z09"
+              }, {
+                "icon" : "notifications_active",
+                "label" : "Cảnh báo",
+                "labelEn" : "Alarm Setting",
+                "labelVi" : "Cài đặt cảnh báo",
+                "type" : "state",
+                "stateId" : "alarm_setting",
+                "matchStates" : "alarm_setting",
+                "showAlarmBadge" : true,
+                "alarmScope" : "all",
+                "alarmSeverity" : "all"
+              }, {
+                "icon" : "assessment",
+                "label" : "Báo cáo",
+                "labelEn" : "Report / Output",
+                "labelVi" : "Báo cáo / Xuất dữ liệu",
+                "type" : "state",
+                "stateId" : "report",
+                "matchStates" : "report"
+              } ]
+            }
+          }
+        },
+        "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000002-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "tenant.amitech.sidebar_menu_v2",
+          "type" : "static",
+          "sizeX" : 1,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 0,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#e2e8f0",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "headerTitle" : "AMI-ONSEN",
+              "orientation" : "vertical",
+              "alignment" : "start",
+              "stateAction" : "update",
+              "keepParams" : true,
+              "activeDefault" : 0,
+              "collapsedByDefault" : true,
+              "showToggle" : true,
+              "togglePosition" : "top",
+              "rememberState" : true,
+              "stateKey" : "ami-onsen-db04",
+              "expandedWidth" : 210,
+              "hoverBehavior" : "item",
+              "collapseAfterClick" : true,
+              "themeMode" : "dark",
+              "themeSwitch" : false,
+              "langSwitch" : true,
+              "activeStyle" : "both",
+              "iconSize" : 20,
+              "itemHeight" : 42,
+              "itemGap" : 4,
+              "itemInset" : 3,
+              "itemRadius" : 8,
+              "panelRadius" : 6,
+              "alarmRefreshSec" : 30,
+              "badgeColor" : "#ef4444",
+              "badgeTextColor" : "#ffffff",
+              "badgeMax" : 99,
+              "darkColors" : {
+                "bg" : "#0b1324",
+                "text" : "#94a3b8",
+                "hover" : "rgba(56,189,248,0.14)",
+                "activeBg" : "rgba(14,165,233,0.28)",
+                "activeText" : "#ffffff",
+                "accent" : "#38bdf8",
+                "border" : "rgba(56,189,248,0.22)",
+                "glowEnabled" : true,
+                "glow" : "#38bdf8"
+              },
+              "items" : [ {
+                "icon" : "map",
+                "label" : "Tổng quan",
+                "labelEn" : "Overview",
+                "labelVi" : "Tổng quan",
+                "type" : "state",
+                "stateId" : "default",
+                "matchStates" : "default"
+              }, {
+                "icon" : "analytics",
+                "label" : "Chi tiết",
+                "labelEn" : "Detail",
+                "labelVi" : "Chi tiết",
+                "type" : "state",
+                "stateId" : "detail_z01",
+                "matchStates" : "detail_z01,detail_z02,detail_z03,detail_z04,detail_z05,detail_z06,detail_z07,detail_z08,detail_z09"
+              }, {
+                "icon" : "notifications_active",
+                "label" : "Cảnh báo",
+                "labelEn" : "Alarm Setting",
+                "labelVi" : "Cài đặt cảnh báo",
+                "type" : "state",
+                "stateId" : "alarm_setting",
+                "matchStates" : "alarm_setting",
+                "showAlarmBadge" : true,
+                "alarmScope" : "all",
+                "alarmSeverity" : "all"
+              }, {
+                "icon" : "assessment",
+                "label" : "Báo cáo",
+                "labelEn" : "Report / Output",
+                "labelVi" : "Báo cáo / Xuất dữ liệu",
+                "type" : "state",
+                "stateId" : "report",
+                "matchStates" : "report"
+              } ]
+            }
+          }
+        },
+        "f4000003-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000003-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "tenant.amitech.sidebar_menu_v2",
+          "type" : "static",
+          "sizeX" : 1,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 0,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#e2e8f0",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "headerTitle" : "AMI-ONSEN",
+              "orientation" : "vertical",
+              "alignment" : "start",
+              "stateAction" : "update",
+              "keepParams" : true,
+              "activeDefault" : 0,
+              "collapsedByDefault" : true,
+              "showToggle" : true,
+              "togglePosition" : "top",
+              "rememberState" : true,
+              "stateKey" : "ami-onsen-db04",
+              "expandedWidth" : 210,
+              "hoverBehavior" : "item",
+              "collapseAfterClick" : true,
+              "themeMode" : "dark",
+              "themeSwitch" : false,
+              "langSwitch" : true,
+              "activeStyle" : "both",
+              "iconSize" : 20,
+              "itemHeight" : 42,
+              "itemGap" : 4,
+              "itemInset" : 3,
+              "itemRadius" : 8,
+              "panelRadius" : 6,
+              "alarmRefreshSec" : 30,
+              "badgeColor" : "#ef4444",
+              "badgeTextColor" : "#ffffff",
+              "badgeMax" : 99,
+              "darkColors" : {
+                "bg" : "#0b1324",
+                "text" : "#94a3b8",
+                "hover" : "rgba(56,189,248,0.14)",
+                "activeBg" : "rgba(14,165,233,0.28)",
+                "activeText" : "#ffffff",
+                "accent" : "#38bdf8",
+                "border" : "rgba(56,189,248,0.22)",
+                "glowEnabled" : true,
+                "glow" : "#38bdf8"
+              },
+              "items" : [ {
+                "icon" : "map",
+                "label" : "Tổng quan",
+                "labelEn" : "Overview",
+                "labelVi" : "Tổng quan",
+                "type" : "state",
+                "stateId" : "default",
+                "matchStates" : "default"
+              }, {
+                "icon" : "analytics",
+                "label" : "Chi tiết",
+                "labelEn" : "Detail",
+                "labelVi" : "Chi tiết",
+                "type" : "state",
+                "stateId" : "detail_z01",
+                "matchStates" : "detail_z01,detail_z02,detail_z03,detail_z04,detail_z05,detail_z06,detail_z07,detail_z08,detail_z09"
+              }, {
+                "icon" : "notifications_active",
+                "label" : "Cảnh báo",
+                "labelEn" : "Alarm Setting",
+                "labelVi" : "Cài đặt cảnh báo",
+                "type" : "state",
+                "stateId" : "alarm_setting",
+                "matchStates" : "alarm_setting",
+                "showAlarmBadge" : true,
+                "alarmScope" : "all",
+                "alarmSeverity" : "all"
+              }, {
+                "icon" : "assessment",
+                "label" : "Báo cáo",
+                "labelEn" : "Report / Output",
+                "labelVi" : "Báo cáo / Xuất dữ liệu",
+                "type" : "state",
+                "stateId" : "report",
+                "matchStates" : "report"
+              } ]
+            }
+          }
+        },
+        "f4000004-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000004-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "tenant.amitech.sidebar_menu_v2",
+          "type" : "static",
+          "sizeX" : 1,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 0,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#e2e8f0",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "headerTitle" : "AMI-ONSEN",
+              "orientation" : "vertical",
+              "alignment" : "start",
+              "stateAction" : "update",
+              "keepParams" : true,
+              "activeDefault" : 0,
+              "collapsedByDefault" : true,
+              "showToggle" : true,
+              "togglePosition" : "top",
+              "rememberState" : true,
+              "stateKey" : "ami-onsen-db04",
+              "expandedWidth" : 210,
+              "hoverBehavior" : "item",
+              "collapseAfterClick" : true,
+              "themeMode" : "dark",
+              "themeSwitch" : false,
+              "langSwitch" : true,
+              "activeStyle" : "both",
+              "iconSize" : 20,
+              "itemHeight" : 42,
+              "itemGap" : 4,
+              "itemInset" : 3,
+              "itemRadius" : 8,
+              "panelRadius" : 6,
+              "alarmRefreshSec" : 30,
+              "badgeColor" : "#ef4444",
+              "badgeTextColor" : "#ffffff",
+              "badgeMax" : 99,
+              "darkColors" : {
+                "bg" : "#0b1324",
+                "text" : "#94a3b8",
+                "hover" : "rgba(56,189,248,0.14)",
+                "activeBg" : "rgba(14,165,233,0.28)",
+                "activeText" : "#ffffff",
+                "accent" : "#38bdf8",
+                "border" : "rgba(56,189,248,0.22)",
+                "glowEnabled" : true,
+                "glow" : "#38bdf8"
+              },
+              "items" : [ {
+                "icon" : "map",
+                "label" : "Tổng quan",
+                "labelEn" : "Overview",
+                "labelVi" : "Tổng quan",
+                "type" : "state",
+                "stateId" : "default",
+                "matchStates" : "default"
+              }, {
+                "icon" : "analytics",
+                "label" : "Chi tiết",
+                "labelEn" : "Detail",
+                "labelVi" : "Chi tiết",
+                "type" : "state",
+                "stateId" : "detail_z01",
+                "matchStates" : "detail_z01,detail_z02,detail_z03,detail_z04,detail_z05,detail_z06,detail_z07,detail_z08,detail_z09"
+              }, {
+                "icon" : "notifications_active",
+                "label" : "Cảnh báo",
+                "labelEn" : "Alarm Setting",
+                "labelVi" : "Cài đặt cảnh báo",
+                "type" : "state",
+                "stateId" : "alarm_setting",
+                "matchStates" : "alarm_setting",
+                "showAlarmBadge" : true,
+                "alarmScope" : "all",
+                "alarmSeverity" : "all"
+              }, {
+                "icon" : "assessment",
+                "label" : "Báo cáo",
+                "labelEn" : "Report / Output",
+                "labelVi" : "Báo cáo / Xuất dữ liệu",
+                "type" : "state",
+                "stateId" : "report",
+                "matchStates" : "report"
+              } ]
+            }
+          }
+        },
+        "f4000011-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000011-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "type" : "latest",
+          "sizeX" : 6,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 1,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "All_Zones",
+              "entityAliasId" : "d0000007-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "zoneCode",
+                "type" : "attribute",
+                "label" : "zoneCode"
+              }, {
+                "name" : "zone_io_mapping_json",
+                "type" : "attribute",
+                "label" : "zone_io_mapping_json"
+              }, {
+                "name" : "targetTemp",
+                "type" : "attribute",
+                "label" : "targetTemp"
+              }, {
+                "name" : "temperature",
+                "type" : "timeseries",
+                "label" : "temperature"
+              }, {
+                "name" : "tk4s_sv",
+                "type" : "timeseries",
+                "label" : "tk4s_sv"
+              }, {
+                "name" : "di_running_count",
+                "type" : "timeseries",
+                "label" : "di_running_count"
+              }, {
+                "name" : "quality",
+                "type" : "timeseries",
+                "label" : "quality"
+              }, {
+                "name" : "comm_status",
+                "type" : "timeseries",
+                "label" : "comm_status"
+              }, {
+                "name" : "online",
+                "type" : "timeseries",
+                "label" : "online"
+              } ]
+            }, {
+              "type" : "entity",
+              "name" : "PLC_Main",
+              "entityAliasId" : "d0000003-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "entityName",
+                "type" : "entityField",
+                "label" : "entityName"
+              }, {
+                "name" : "DI_01_X0",
+                "type" : "timeseries",
+                "label" : "DI_01_X0"
+              }, {
+                "name" : "DI_02_X1",
+                "type" : "timeseries",
+                "label" : "DI_02_X1"
+              }, {
+                "name" : "DI_03_X2",
+                "type" : "timeseries",
+                "label" : "DI_03_X2"
+              }, {
+                "name" : "DI_04_X3",
+                "type" : "timeseries",
+                "label" : "DI_04_X3"
+              }, {
+                "name" : "DI_05_X4",
+                "type" : "timeseries",
+                "label" : "DI_05_X4"
+              }, {
+                "name" : "DI_06_X5",
+                "type" : "timeseries",
+                "label" : "DI_06_X5"
+              }, {
+                "name" : "DI_07_X6",
+                "type" : "timeseries",
+                "label" : "DI_07_X6"
+              }, {
+                "name" : "DI_08_X7",
+                "type" : "timeseries",
+                "label" : "DI_08_X7"
+              }, {
+                "name" : "DI_09_X10",
+                "type" : "timeseries",
+                "label" : "DI_09_X10"
+              }, {
+                "name" : "DI_10_X11",
+                "type" : "timeseries",
+                "label" : "DI_10_X11"
+              }, {
+                "name" : "DI_11_X12",
+                "type" : "timeseries",
+                "label" : "DI_11_X12"
+              }, {
+                "name" : "DI_12_X13",
+                "type" : "timeseries",
+                "label" : "DI_12_X13"
+              }, {
+                "name" : "DI_13_X14",
+                "type" : "timeseries",
+                "label" : "DI_13_X14"
+              }, {
+                "name" : "DI_14_X15",
+                "type" : "timeseries",
+                "label" : "DI_14_X15"
+              }, {
+                "name" : "DI_15_X16",
+                "type" : "timeseries",
+                "label" : "DI_15_X16"
+              }, {
+                "name" : "DI_16_X17",
+                "type" : "timeseries",
+                "label" : "DI_16_X17"
+              }, {
+                "name" : "ONSEN_VX4_11_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_11_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_12_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_12_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_13_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_13_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_14_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_14_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_15_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_15_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_16_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_16_BURNOUT"
+              } ]
+            } ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "\nvar ZONES = [{\"code\": \"Z01\", \"id\": \"86227b60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_28\", \"label\": \"Bể Lạnh 28°C\", \"short\": \"Bể mát 28°C\"}, {\"code\": \"Z02\", \"id\": \"86251370-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_1\", \"label\": \"Bể Lạnh Bé\", \"short\": \"Bể lạnh bé\"}, {\"code\": \"Z03\", \"id\": \"8627ab80-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_2\", \"label\": \"Bể Lạnh To\", \"short\": \"Bể lạnh lớn\"}, {\"code\": \"Z04\", \"id\": \"8629ce60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_JACUZZI_35\", \"label\": \"Bể Jacuzzi 35°C\", \"short\": \"Jacuzzi 35°C\"}, {\"code\": \"Z05\", \"id\": \"862c6670-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_HOT_POOL_40\", \"label\": \"Bể Nóng 40°C\", \"short\": \"Bể nóng 40°C\"}, {\"code\": \"Z06\", \"id\": \"862eb060-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SAUNA_DRY\", \"label\": \"Phòng Xông Khô\", \"short\": \"Xông khô\"}, {\"code\": \"Z07\", \"id\": \"8630d340-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_BIG\", \"label\": \"Phòng Xông Ướt To\", \"short\": \"Xông ướt lớn\"}, {\"code\": \"Z08\", \"id\": \"8632f620-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_SMALL\", \"label\": \"Phòng Xông Ướt Bé\", \"short\": \"Xông ướt bé\"}, {\"code\": \"Z09\", \"id\": \"86351900-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SNOW_ROOM\", \"label\": \"Phòng Tuyết Lạnh\", \"short\": \"Phòng tuyết\"}];\nvar HIGHLIGHT = false;\nvar rows = Array.isArray(data) ? data : [];\nvar byCode = {}, plcRow = {};\nrows.forEach(function(r) {\n  if (!r) return;\n  if (String(r.entityName || '') === 'ONSEN_PLC_MAIN' || r.DI_01_X0 !== undefined) plcRow = r;\n  else if (r.zoneCode) byCode[String(r.zoneCode)] = r;\n});\nvar selId = window.__db4SelId || '';\ntry {\n  var sp = ctx && ctx.stateController ? ctx.stateController.getStateParams() : null;\n  if (sp && sp.entityId && sp.entityId.id) selId = String(sp.entityId.id);\n} catch (e) {}\nwindow.__db4SelId = selId;\nvar isRunVal = function(v) { return v === 1 || v === '1' || v === true || v === 'true' || v === 'ON'; };\nvar ZONE_VX4_MAP = { Z03: '11', Z02: '12', Z01: '13', Z05: '14', Z04: '15' };\n\nvar trs = ZONES.map(function(z) {\n  var r = byCode[z.code] || {};\n  var isSel = HIGHLIGHT && selId && selId === z.id;\n  var isPool = ['Z01','Z02','Z03','Z04','Z05'].indexOf(z.code) >= 0;\n  var vxIdx = ZONE_VX4_MAP[z.code];\n  var isBurnout = vxIdx ? (plcRow['ONSEN_VX4_' + vxIdx + '_BURNOUT'] === 1 || plcRow['ONSEN_VX4_' + vxIdx + '_BURNOUT'] === '1') : false;\n  var isOff = String(r.quality || '').toUpperCase() === 'BAD' || String(r.comm_status || '').toUpperCase() === 'OFFLINE' || r.online === 0 || r.online === '0';\n\n  // Run/Stop: chi can >= 1 may/bom trong khu vuc chay la Running\n  var running = Number(r.di_running_count || 0) > 0;\n  try {\n    var ioRaw = r.zone_io_mapping_json;\n    var ioObj = typeof ioRaw === 'string' ? JSON.parse(ioRaw) : ioRaw;\n    if (ioObj && Array.isArray(ioObj.machines)) {\n      ioObj.machines.forEach(function(m) {\n        var dk = m.diKey || m.di || '';\n        if (dk && dk !== 'NONE' && isRunVal(plcRow[dk])) running = true;\n      });\n    }\n  } catch (e) {}\n\n  var pv = parseFloat(r.temperature);\n  var sv = parseFloat(r.tk4s_sv), tgt = parseFloat(r.targetTemp);\n  var spVal = (isPool && isFinite(sv) && sv > -19) ? sv : tgt;\n\n  var pvTxt = isOff ? 'OFF' : (isFinite(pv) ? pv.toFixed(1) + '°C' : (isBurnout ? 'N/A' : '--'));\n  var spTxt = isFinite(spVal) ? ('Cài đặt: ' + spVal.toFixed(1) + '°C') : 'Cài đặt: ---';\n\n  var stBtn = isOff\n    ? '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#475569;color:#f8fafc;font-size:11px;font-weight:800;\">Offline</span>'\n    : (running\n      ? '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#22c55e;color:#ffffff;font-size:11px;font-weight:800;box-shadow:0 0 8px rgba(34,197,94,0.4);\">Running</span>'\n      : '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#dc2626;color:#ffffff;font-size:11px;font-weight:800;\">Stop</span>');\n\n  var rowBg = isSel ? '#c2410c' : 'transparent';\n  var spColor = isSel ? '#fde68a' : '#2dd4bf';\n  var tdBorder = 'border:1px solid rgba(56,189,248,0.22);';\n  return '<tr id=\"db4_row_' + z.code + '\" style=\"background:' + rowBg + ';cursor:pointer;transition:background .15s;\">'\n    + '<td style=\"' + tdBorder + 'padding:8px 8px;font-size:12px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;\" title=\"' + z.label + '\">' + z.short + '</td>'\n    + '<td style=\"' + tdBorder + 'padding:6px 4px;text-align:center;white-space:nowrap;\">'\n    +   '<div style=\"font-size:13.5px;font-weight:900;color:' + (isBurnout ? '#fb923c' : '#f8fafc') + ';line-height:1.1;\">' + pvTxt + '</div>'\n    +   '<div style=\"font-size:9.5px;color:' + spColor + ';margin-top:2px;\">(' + spTxt + ')</div>'\n    + '</td>'\n    + '<td style=\"' + tdBorder + 'padding:6px 6px;text-align:center;\">' + stBtn + '</td>'\n    + '</tr>';\n}).join('');\n\nsetTimeout(function() {\n  ZONES.forEach(function(z) {\n    var tr = document.getElementById('db4_row_' + z.code);\n    if (tr) tr.onclick = function(e) {\n      e.preventDefault();\n      window.__db4SelId = z.id;\n      if (HIGHLIGHT) {\n        ZONES.forEach(function(oz) {\n          var otr = document.getElementById('db4_row_' + oz.code);\n          if (otr) otr.style.background = (oz.code === z.code) ? '#c2410c' : 'transparent';\n        });\n      }\n      var sc = ctx.stateController;\n      var p = { entityId: { entityType: 'ASSET', id: z.id }, entityName: z.name, entityLabel: z.label };\n      sc.updateState('detail_' + z.code.toLowerCase(), p, false);\n    };\n  });\n}, 40);\n\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0b1324;border:1px solid rgba(56,189,248,0.22);border-radius:10px;overflow:auto;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;\">'\n  + '<table style=\"width:100%;border-collapse:collapse;\">'\n  +   '<thead><tr style=\"background:#0f172a;font-size:11.5px;color:#cbd5e1;\">'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 8px;text-align:left;font-weight:800;\">Tên thiết bị</th>'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 4px;text-align:center;font-weight:800;\">Nhiệt độ</th>'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 6px;text-align:center;font-weight:800;\">Status</th>'\n  +   '</tr></thead>'\n  +   '<tbody>' + trs + '</tbody>'\n  + '</table>'\n+ '</div>';\n",
+              "applyDefaultMarkdownStyle" : false
+            }
+          }
+        },
+        "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000012-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "type" : "latest",
+          "sizeX" : 6,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 1,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "All_Zones",
+              "entityAliasId" : "d0000007-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "zoneCode",
+                "type" : "attribute",
+                "label" : "zoneCode"
+              }, {
+                "name" : "zone_io_mapping_json",
+                "type" : "attribute",
+                "label" : "zone_io_mapping_json"
+              }, {
+                "name" : "targetTemp",
+                "type" : "attribute",
+                "label" : "targetTemp"
+              }, {
+                "name" : "temperature",
+                "type" : "timeseries",
+                "label" : "temperature"
+              }, {
+                "name" : "tk4s_sv",
+                "type" : "timeseries",
+                "label" : "tk4s_sv"
+              }, {
+                "name" : "di_running_count",
+                "type" : "timeseries",
+                "label" : "di_running_count"
+              }, {
+                "name" : "quality",
+                "type" : "timeseries",
+                "label" : "quality"
+              }, {
+                "name" : "comm_status",
+                "type" : "timeseries",
+                "label" : "comm_status"
+              }, {
+                "name" : "online",
+                "type" : "timeseries",
+                "label" : "online"
+              } ]
+            }, {
+              "type" : "entity",
+              "name" : "PLC_Main",
+              "entityAliasId" : "d0000003-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "entityName",
+                "type" : "entityField",
+                "label" : "entityName"
+              }, {
+                "name" : "DI_01_X0",
+                "type" : "timeseries",
+                "label" : "DI_01_X0"
+              }, {
+                "name" : "DI_02_X1",
+                "type" : "timeseries",
+                "label" : "DI_02_X1"
+              }, {
+                "name" : "DI_03_X2",
+                "type" : "timeseries",
+                "label" : "DI_03_X2"
+              }, {
+                "name" : "DI_04_X3",
+                "type" : "timeseries",
+                "label" : "DI_04_X3"
+              }, {
+                "name" : "DI_05_X4",
+                "type" : "timeseries",
+                "label" : "DI_05_X4"
+              }, {
+                "name" : "DI_06_X5",
+                "type" : "timeseries",
+                "label" : "DI_06_X5"
+              }, {
+                "name" : "DI_07_X6",
+                "type" : "timeseries",
+                "label" : "DI_07_X6"
+              }, {
+                "name" : "DI_08_X7",
+                "type" : "timeseries",
+                "label" : "DI_08_X7"
+              }, {
+                "name" : "DI_09_X10",
+                "type" : "timeseries",
+                "label" : "DI_09_X10"
+              }, {
+                "name" : "DI_10_X11",
+                "type" : "timeseries",
+                "label" : "DI_10_X11"
+              }, {
+                "name" : "DI_11_X12",
+                "type" : "timeseries",
+                "label" : "DI_11_X12"
+              }, {
+                "name" : "DI_12_X13",
+                "type" : "timeseries",
+                "label" : "DI_12_X13"
+              }, {
+                "name" : "DI_13_X14",
+                "type" : "timeseries",
+                "label" : "DI_13_X14"
+              }, {
+                "name" : "DI_14_X15",
+                "type" : "timeseries",
+                "label" : "DI_14_X15"
+              }, {
+                "name" : "DI_15_X16",
+                "type" : "timeseries",
+                "label" : "DI_15_X16"
+              }, {
+                "name" : "DI_16_X17",
+                "type" : "timeseries",
+                "label" : "DI_16_X17"
+              }, {
+                "name" : "ONSEN_VX4_11_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_11_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_12_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_12_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_13_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_13_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_14_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_14_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_15_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_15_BURNOUT"
+              }, {
+                "name" : "ONSEN_VX4_16_BURNOUT",
+                "type" : "timeseries",
+                "label" : "ONSEN_VX4_16_BURNOUT"
+              } ]
+            } ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "\nvar ZONES = [{\"code\": \"Z01\", \"id\": \"86227b60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_28\", \"label\": \"Bể Lạnh 28°C\", \"short\": \"Bể mát 28°C\"}, {\"code\": \"Z02\", \"id\": \"86251370-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_1\", \"label\": \"Bể Lạnh Bé\", \"short\": \"Bể lạnh bé\"}, {\"code\": \"Z03\", \"id\": \"8627ab80-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_2\", \"label\": \"Bể Lạnh To\", \"short\": \"Bể lạnh lớn\"}, {\"code\": \"Z04\", \"id\": \"8629ce60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_JACUZZI_35\", \"label\": \"Bể Jacuzzi 35°C\", \"short\": \"Jacuzzi 35°C\"}, {\"code\": \"Z05\", \"id\": \"862c6670-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_HOT_POOL_40\", \"label\": \"Bể Nóng 40°C\", \"short\": \"Bể nóng 40°C\"}, {\"code\": \"Z06\", \"id\": \"862eb060-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SAUNA_DRY\", \"label\": \"Phòng Xông Khô\", \"short\": \"Xông khô\"}, {\"code\": \"Z07\", \"id\": \"8630d340-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_BIG\", \"label\": \"Phòng Xông Ướt To\", \"short\": \"Xông ướt lớn\"}, {\"code\": \"Z08\", \"id\": \"8632f620-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_SMALL\", \"label\": \"Phòng Xông Ướt Bé\", \"short\": \"Xông ướt bé\"}, {\"code\": \"Z09\", \"id\": \"86351900-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SNOW_ROOM\", \"label\": \"Phòng Tuyết Lạnh\", \"short\": \"Phòng tuyết\"}];\nvar HIGHLIGHT = true;\nvar rows = Array.isArray(data) ? data : [];\nvar byCode = {}, plcRow = {};\nrows.forEach(function(r) {\n  if (!r) return;\n  if (String(r.entityName || '') === 'ONSEN_PLC_MAIN' || r.DI_01_X0 !== undefined) plcRow = r;\n  else if (r.zoneCode) byCode[String(r.zoneCode)] = r;\n});\nvar selId = window.__db4SelId || '';\ntry {\n  var sp = ctx && ctx.stateController ? ctx.stateController.getStateParams() : null;\n  if (sp && sp.entityId && sp.entityId.id) selId = String(sp.entityId.id);\n} catch (e) {}\nwindow.__db4SelId = selId;\nvar isRunVal = function(v) { return v === 1 || v === '1' || v === true || v === 'true' || v === 'ON'; };\nvar ZONE_VX4_MAP = { Z03: '11', Z02: '12', Z01: '13', Z05: '14', Z04: '15' };\n\nvar trs = ZONES.map(function(z) {\n  var r = byCode[z.code] || {};\n  var isSel = HIGHLIGHT && selId && selId === z.id;\n  var isPool = ['Z01','Z02','Z03','Z04','Z05'].indexOf(z.code) >= 0;\n  var vxIdx = ZONE_VX4_MAP[z.code];\n  var isBurnout = vxIdx ? (plcRow['ONSEN_VX4_' + vxIdx + '_BURNOUT'] === 1 || plcRow['ONSEN_VX4_' + vxIdx + '_BURNOUT'] === '1') : false;\n  var isOff = String(r.quality || '').toUpperCase() === 'BAD' || String(r.comm_status || '').toUpperCase() === 'OFFLINE' || r.online === 0 || r.online === '0';\n\n  // Run/Stop: chi can >= 1 may/bom trong khu vuc chay la Running\n  var running = Number(r.di_running_count || 0) > 0;\n  try {\n    var ioRaw = r.zone_io_mapping_json;\n    var ioObj = typeof ioRaw === 'string' ? JSON.parse(ioRaw) : ioRaw;\n    if (ioObj && Array.isArray(ioObj.machines)) {\n      ioObj.machines.forEach(function(m) {\n        var dk = m.diKey || m.di || '';\n        if (dk && dk !== 'NONE' && isRunVal(plcRow[dk])) running = true;\n      });\n    }\n  } catch (e) {}\n\n  var pv = parseFloat(r.temperature);\n  var sv = parseFloat(r.tk4s_sv), tgt = parseFloat(r.targetTemp);\n  var spVal = (isPool && isFinite(sv) && sv > -19) ? sv : tgt;\n\n  var pvTxt = isOff ? 'OFF' : (isFinite(pv) ? pv.toFixed(1) + '°C' : (isBurnout ? 'N/A' : '--'));\n  var spTxt = isFinite(spVal) ? ('Cài đặt: ' + spVal.toFixed(1) + '°C') : 'Cài đặt: ---';\n\n  var stBtn = isOff\n    ? '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#475569;color:#f8fafc;font-size:11px;font-weight:800;\">Offline</span>'\n    : (running\n      ? '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#22c55e;color:#ffffff;font-size:11px;font-weight:800;box-shadow:0 0 8px rgba(34,197,94,0.4);\">Running</span>'\n      : '<span style=\"display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:4px;background:#dc2626;color:#ffffff;font-size:11px;font-weight:800;\">Stop</span>');\n\n  var rowBg = isSel ? '#c2410c' : 'transparent';\n  var spColor = isSel ? '#fde68a' : '#2dd4bf';\n  var tdBorder = 'border:1px solid rgba(56,189,248,0.22);';\n  return '<tr id=\"db4_row_' + z.code + '\" style=\"background:' + rowBg + ';cursor:pointer;transition:background .15s;\">'\n    + '<td style=\"' + tdBorder + 'padding:8px 8px;font-size:12px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;\" title=\"' + z.label + '\">' + z.short + '</td>'\n    + '<td style=\"' + tdBorder + 'padding:6px 4px;text-align:center;white-space:nowrap;\">'\n    +   '<div style=\"font-size:13.5px;font-weight:900;color:' + (isBurnout ? '#fb923c' : '#f8fafc') + ';line-height:1.1;\">' + pvTxt + '</div>'\n    +   '<div style=\"font-size:9.5px;color:' + spColor + ';margin-top:2px;\">(' + spTxt + ')</div>'\n    + '</td>'\n    + '<td style=\"' + tdBorder + 'padding:6px 6px;text-align:center;\">' + stBtn + '</td>'\n    + '</tr>';\n}).join('');\n\nsetTimeout(function() {\n  ZONES.forEach(function(z) {\n    var tr = document.getElementById('db4_row_' + z.code);\n    if (tr) tr.onclick = function(e) {\n      e.preventDefault();\n      window.__db4SelId = z.id;\n      if (HIGHLIGHT) {\n        ZONES.forEach(function(oz) {\n          var otr = document.getElementById('db4_row_' + oz.code);\n          if (otr) otr.style.background = (oz.code === z.code) ? '#c2410c' : 'transparent';\n        });\n      }\n      var sc = ctx.stateController;\n      var p = { entityId: { entityType: 'ASSET', id: z.id }, entityName: z.name, entityLabel: z.label };\n      sc.updateState('detail_' + z.code.toLowerCase(), p, false);\n    };\n  });\n}, 40);\n\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0b1324;border:1px solid rgba(56,189,248,0.22);border-radius:10px;overflow:auto;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;\">'\n  + '<table style=\"width:100%;border-collapse:collapse;\">'\n  +   '<thead><tr style=\"background:#0f172a;font-size:11.5px;color:#cbd5e1;\">'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 8px;text-align:left;font-weight:800;\">Tên thiết bị</th>'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 4px;text-align:center;font-weight:800;\">Nhiệt độ</th>'\n  +     '<th style=\"border:1px solid rgba(56,189,248,0.28);padding:9px 6px;text-align:center;font-weight:800;\">Status</th>'\n  +   '</tr></thead>'\n  +   '<tbody>' + trs + '</tbody>'\n  + '</table>'\n+ '</div>';\n",
+              "applyDefaultMarkdownStyle" : false
+            }
+          }
+        },
+        "127190ba-178e-6f7b-4f39-d63c99ab0336" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : false,
+            "backgroundColor" : "#0f172a",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/Onsen_3D.png",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ {
+                "dsType" : "entity",
+                "dsLabel" : "Sensors",
+                "dsDeviceId" : null,
+                "dsEntityAliasId" : "68a058e1-fdda-8482-715b-3ae4a488568e",
+                "dsFilterId" : null,
+                "additionalDataSources" : [ {
+                  "dsType" : "entity",
+                  "dsEntityAliasId" : "d0000006-95fc-11f1-9766-9145df04a0d0"
+                } ],
+                "additionalDataKeys" : [ {
+                  "name" : "temperature",
+                  "type" : "timeseries",
+                  "label" : "temperature",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "alarm_H",
+                  "type" : "timeseries",
+                  "label" : "alarm_H",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "alarm_L",
+                  "type" : "timeseries",
+                  "label" : "alarm_L",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "di_primary_label",
+                  "type" : "attribute",
+                  "label" : "di_primary_label",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "di_primary_status",
+                  "type" : "attribute",
+                  "label" : "di_primary_status",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "di_summary_html",
+                  "type" : "attribute",
+                  "label" : "di_summary_html",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "di_running_count",
+                  "type" : "timeseries",
+                  "label" : "di_running_count",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "di_total_count",
+                  "type" : "timeseries",
+                  "label" : "di_total_count",
+                  "color" : "#000000",
+                  "settings" : { }
+                }, {
+                  "name" : "zoneCode",
+                  "type" : "attribute",
+                  "label" : "zoneCode",
+                  "color" : "#38bdf8",
+                  "settings" : { }
+                }, {
+                  "name" : "zoneTitle",
+                  "type" : "attribute",
+                  "label" : "zoneTitle",
+                  "color" : "#38bdf8",
+                  "settings" : { }
+                }, {
+                  "name" : "zoneAssetId",
+                  "type" : "attribute",
+                  "label" : "zoneAssetId",
+                  "color" : "#38bdf8",
+                  "settings" : { }
+                }, {
+                  "name" : "zoneAssetName",
+                  "type" : "attribute",
+                  "label" : "zoneAssetName",
+                  "color" : "#38bdf8",
+                  "settings" : { }
+                }, {
+                  "name" : "zoneLabel",
+                  "type" : "attribute",
+                  "label" : "zoneLabel",
+                  "color" : "#38bdf8",
+                  "settings" : { }
+                }, {
+                  "name" : "status",
+                  "type" : "timeseries",
+                  "label" : "status"
+                }, {
+                  "name" : "displayName",
+                  "type" : "attribute",
+                  "label" : "displayName"
+                }, {
+                  "name" : "alarm_LL",
+                  "type" : "attribute",
+                  "label" : "alarm_LL"
+                }, {
+                  "name" : "alarm_L",
+                  "type" : "attribute",
+                  "label" : "alarm_L"
+                }, {
+                  "name" : "alarm_H",
+                  "type" : "attribute",
+                  "label" : "alarm_H"
+                }, {
+                  "name" : "alarm_HH",
+                  "type" : "attribute",
+                  "label" : "alarm_HH"
+                }, {
+                  "name" : "quality",
+                  "type" : "timeseries",
+                  "label" : "quality",
+                  "color" : "#ef4444",
+                  "settings" : { }
+                }, {
+                  "name" : "comm_status",
+                  "type" : "timeseries",
+                  "label" : "comm_status",
+                  "color" : "#ef4444",
+                  "settings" : { }
+                }, {
+                  "name" : "errorReason",
+                  "type" : "timeseries",
+                  "label" : "errorReason",
+                  "color" : "#ef4444",
+                  "settings" : { }
+                }, {
+                  "name" : "online",
+                  "type" : "timeseries",
+                  "label" : "online",
+                  "color" : "#ef4444",
+                  "settings" : { }
+                }, {
+                  "name" : "p_total",
+                  "type" : "timeseries",
+                  "label" : "p_total"
+                }, {
+                  "name" : "power_kw",
+                  "type" : "timeseries",
+                  "label" : "power_kw"
+                }, {
+                  "name" : "tk4s_sv",
+                  "type" : "timeseries",
+                  "label" : "tk4s_sv"
+                }, {
+                  "name" : "targetTemp",
+                  "type" : "attribute",
+                  "label" : "targetTemp"
+                } ],
+                "label" : {
+                  "show" : true,
+                  "type" : "function",
+                  "pattern" : "${entityName}",
+                  "patternFunction" : "\nvar d = data || {};\nvar code = d.zoneCode || '';\nvar t = parseFloat(d.temperature);\nvar tStr = isFinite(t) ? t.toFixed(1) + '°C' : '--';\nvar rCnt = Number(d.di_running_count || 0), tot = Number(d.di_total_count || 0);\nvar dotColor = rCnt > 0 ? '#22c55e' : '#94a3b8';\nvar hasMeter = ['Z01','Z02','Z03','Z04','Z05'].indexOf(code) >= 0;\nvar kw = parseFloat(d.p_total !== undefined ? d.p_total : d.power_kw);\nvar pStr = hasMeter ? (isFinite(kw) ? kw.toFixed(1) + ' kW' : '0.0 kW') : 'N/A';\nreturn '<div style=\"text-align:center;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,0.95);font-family:Inter,sans-serif;\">'\n  + '<div style=\"font-size:11px;font-weight:900;color:#ffffff;\">' + code + ' ' + tStr + '</div>'\n  + '<div style=\"font-size:9.5px;font-weight:800;color:#e2e8f0;margin-top:1px;\">'\n  +   '<span style=\"color:' + dotColor + ';\">●</span> ' + rCnt + '/' + tot\n  +   ' &nbsp;<span style=\"color:#fbbf24;\">⚡</span> ' + pStr\n  + '</div>'\n+ '</div>';\n"
+                },
+                "tooltip" : {
+                  "show" : true,
+                  "trigger" : "hover",
+                  "autoclose" : true,
+                  "type" : "function",
+                  "pattern" : "<b>${entityName}</b>",
+                  "offsetX" : 0,
+                  "offsetY" : -1,
+                  "patternFunction" : "\nvar d = data || {};\nvar code = d.zoneCode || '';\nvar title = d.displayName || d.zoneTitle || d.entityLabel || code;\nvar t = parseFloat(d.temperature);\nvar tStr = isFinite(t) ? t.toFixed(1) + ' °C' : '--';\nvar isPool = ['Z01','Z02','Z03','Z04','Z05'].indexOf(code) >= 0;\nvar sv = parseFloat(d.tk4s_sv), tgt = parseFloat(d.targetTemp);\nvar sp = (isPool && isFinite(sv) && sv > -19) ? sv : tgt;\nvar spStr = isFinite(sp) ? sp.toFixed(1) + ' °C' : '---';\nvar rCnt = Number(d.di_running_count || 0), tot = Number(d.di_total_count || 0);\nvar isRun = rCnt > 0;\nvar hasMeter = isPool;\nvar kw = parseFloat(d.p_total !== undefined ? d.p_total : d.power_kw);\nvar pStr = hasMeter ? (isFinite(kw) ? kw.toFixed(2) + ' kW' : '0.00 kW') : 'N/A';\nreturn '<div style=\"font-family:Inter,sans-serif;min-width:210px;padding:2px 4px;color:#0f172a;\">'\n  + '<div style=\"font-size:12.5px;font-weight:900;margin-bottom:4px;\">[' + code + '] ' + title + '</div>'\n  + '<div style=\"font-size:12px;margin-bottom:3px;\">Nhiệt độ: <b style=\"color:#0284c7;\">' + tStr + '</b> <span style=\"color:#64748b;font-size:11px;\">(SP: ' + spStr + ')</span></div>'\n  + '<div style=\"font-size:12px;margin-bottom:3px;\">Trạng thái: <b style=\"color:' + (isRun ? '#16a34a' : '#dc2626') + ';\">' + (isRun ? 'RUNNING' : 'STOP') + ' (' + rCnt + '/' + tot + ' máy)</b></div>'\n  + '<div style=\"font-size:12px;\">Công suất điện: <b style=\"color:#d97706;\">⚡ ' + pStr + '</b></div>'\n  + '<div style=\"font-size:10px;color:#64748b;margin-top:4px;\">Click vào bể để mở Chi tiết</div>'\n+ '</div>';\n",
+                  "tagActions" : null
+                },
+                "click" : {
+                  "type" : "custom",
+                  "customFunction" : "\nvar zc = String((additionalParams && additionalParams.zoneCode) || '');\nif (!zc && entityName) {\n  var m = {\n    AST_COLD_POOL_28: 'z01', AST_COLD_POOL_1: 'z02', AST_COLD_POOL_2: 'z03',\n    AST_JACUZZI_35: 'z04', AST_HOT_POOL_40: 'z05', AST_SAUNA_DRY: 'z06',\n    AST_STEAM_BIG: 'z07', AST_STEAM_SMALL: 'z08', AST_SNOW_ROOM: 'z09'\n  };\n  zc = m[entityName] || 'z01';\n}\nvar stId = 'detail_' + zc.toLowerCase();\nvar params = { entityId: entityId, entityName: entityName, entityLabel: entityLabel };\nwidgetContext.stateController.updateState(stId, params, false);\n"
+                },
+                "groups" : null,
+                "edit" : {
+                  "enabledActions" : [ ],
+                  "attributeScope" : "SERVER_SCOPE",
+                  "snappable" : false
+                },
+                "fillType" : "color",
+                "fillColor" : {
+                  "type" : "function",
+                  "color" : "#10b981",
+                  "colorFunction" : "var isOff = String(data.quality||'').toUpperCase()==='BAD' || String(data.comm_status||'').toUpperCase()==='OFFLINE' || data.online===0 || data.online==='0';\nif(isOff) return 'rgba(239,68,68,0.34)';\nvar t=parseFloat(data.temperature), ll=parseFloat(data.alarm_LL), l=parseFloat(data.alarm_L), h=parseFloat(data.alarm_H), hh=parseFloat(data.alarm_HH);\nif(isFinite(t)){\n  if(isFinite(ll)&&t<=ll&&(!isFinite(hh)||t<hh)) return 'rgba(168,85,247,0.30)';\n  if(isFinite(l)&&t<=l&&(!isFinite(h)||t<h)) return 'rgba(6,182,212,0.28)';\n  if(isFinite(hh)&&t>=hh) return 'rgba(239,68,68,0.32)';\n  if(isFinite(h)&&t>=h) return 'rgba(249,115,22,0.28)';\n}\nreturn 'rgba(16,185,129,0.18)';"
+                },
+                "fillStripe" : {
+                  "weight" : 3,
+                  "color" : {
+                    "type" : "constant",
+                    "color" : "#8f8f8f"
+                  },
+                  "spaceWeight" : 9,
+                  "spaceColor" : {
+                    "type" : "constant",
+                    "color" : "rgba(143,143,143,0)"
+                  },
+                  "angle" : 45
+                },
+                "fillImage" : {
+                  "type" : "image",
+                  "image" : "/assets/widget-preview-empty.svg",
+                  "preserveAspectRatio" : true,
+                  "opacity" : 1,
+                  "angle" : 0,
+                  "scale" : 1
+                },
+                "strokeColor" : {
+                  "type" : "function",
+                  "color" : "#10b981",
+                  "colorFunction" : "var isOff = String(data.quality||'').toUpperCase()==='BAD' || String(data.comm_status||'').toUpperCase()==='OFFLINE' || data.online===0 || data.online==='0';\nif(isOff) return '#ef4444';\nvar t=parseFloat(data.temperature), ll=parseFloat(data.alarm_LL), l=parseFloat(data.alarm_L), h=parseFloat(data.alarm_H), hh=parseFloat(data.alarm_HH);\nif(isFinite(t)){\n  if(isFinite(ll)&&t<=ll&&(!isFinite(hh)||t<hh)) return '#a855f7';\n  if(isFinite(l)&&t<=l&&(!isFinite(h)||t<h)) return '#06b6d4';\n  if(isFinite(hh)&&t>=hh) return '#ef4444';\n  if(isFinite(h)&&t>=h) return '#f97316';\n}\nreturn '#10b981';"
+                },
+                "strokeWeight" : 3,
+                "polygonKey" : {
+                  "name" : "perimeter_3d",
+                  "label" : "perimeter_3d",
+                  "type" : "attribute",
+                  "settings" : { },
+                  "color" : "#38bdf8"
+                },
+                "polygonClick" : {
+                  "type" : "custom",
+                  "customFunction" : "\nvar zc = String((additionalParams && additionalParams.zoneCode) || '');\nif (!zc && entityName) {\n  var m = {\n    AST_COLD_POOL_28: 'z01', AST_COLD_POOL_1: 'z02', AST_COLD_POOL_2: 'z03',\n    AST_JACUZZI_35: 'z04', AST_HOT_POOL_40: 'z05', AST_SAUNA_DRY: 'z06',\n    AST_STEAM_BIG: 'z07', AST_STEAM_SMALL: 'z08', AST_SNOW_ROOM: 'z09'\n  };\n  zc = m[entityName] || 'z01';\n}\nvar stId = 'detail_' + zc.toLowerCase();\nvar params = { entityId: entityId, entityName: entityName, entityLabel: entityLabel };\nwidgetContext.stateController.updateState(stId, params, false);\n"
+                }
+              } ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Mặt bằng 3D Tổ hợp Khoáng nóng & Sauna (Click vào bể để mở chi tiết)",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "127190ba-178e-6f7b-4f39-d63c99ab0336"
+        },
+        "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000021-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "type" : "latest",
+          "sizeX" : 9,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 7,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "Selected_Zone",
+              "entityAliasId" : "d0000001-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "entityName",
+                "type" : "entityField",
+                "label" : "entityName"
+              }, {
+                "name" : "entityLabel",
+                "type" : "entityField",
+                "label" : "entityLabel"
+              }, {
+                "name" : "zoneCode",
+                "type" : "attribute",
+                "label" : "zoneCode"
+              }, {
+                "name" : "displayName",
+                "type" : "attribute",
+                "label" : "displayName"
+              }, {
+                "name" : "zoneTitle",
+                "type" : "attribute",
+                "label" : "zoneTitle"
+              }, {
+                "name" : "targetTemp",
+                "type" : "attribute",
+                "label" : "targetTemp"
+              }, {
+                "name" : "zone_io_mapping_json",
+                "type" : "attribute",
+                "label" : "zone_io_mapping_json"
+              }, {
+                "name" : "temperature",
+                "type" : "timeseries",
+                "label" : "temperature"
+              }, {
+                "name" : "tk4s_sv",
+                "type" : "timeseries",
+                "label" : "tk4s_sv"
+              }, {
+                "name" : "p_total",
+                "type" : "timeseries",
+                "label" : "p_total"
+              }, {
+                "name" : "quality",
+                "type" : "timeseries",
+                "label" : "quality"
+              }, {
+                "name" : "comm_status",
+                "type" : "timeseries",
+                "label" : "comm_status"
+              }, {
+                "name" : "online",
+                "type" : "timeseries",
+                "label" : "online"
+              } ]
+            }, {
+              "type" : "entity",
+              "name" : "PLC_Main",
+              "entityAliasId" : "d0000003-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "entityName",
+                "type" : "entityField",
+                "label" : "entityName"
+              }, {
+                "name" : "quality",
+                "type" : "timeseries",
+                "label" : "quality"
+              }, {
+                "name" : "comm_status",
+                "type" : "timeseries",
+                "label" : "comm_status"
+              }, {
+                "name" : "online",
+                "type" : "timeseries",
+                "label" : "online"
+              }, {
+                "name" : "DI_01_X0",
+                "type" : "timeseries",
+                "label" : "DI_01_X0"
+              }, {
+                "name" : "DI_02_X1",
+                "type" : "timeseries",
+                "label" : "DI_02_X1"
+              }, {
+                "name" : "DI_03_X2",
+                "type" : "timeseries",
+                "label" : "DI_03_X2"
+              }, {
+                "name" : "DI_04_X3",
+                "type" : "timeseries",
+                "label" : "DI_04_X3"
+              }, {
+                "name" : "DI_05_X4",
+                "type" : "timeseries",
+                "label" : "DI_05_X4"
+              }, {
+                "name" : "DI_06_X5",
+                "type" : "timeseries",
+                "label" : "DI_06_X5"
+              }, {
+                "name" : "DI_07_X6",
+                "type" : "timeseries",
+                "label" : "DI_07_X6"
+              }, {
+                "name" : "DI_08_X7",
+                "type" : "timeseries",
+                "label" : "DI_08_X7"
+              }, {
+                "name" : "DI_09_X10",
+                "type" : "timeseries",
+                "label" : "DI_09_X10"
+              }, {
+                "name" : "DI_10_X11",
+                "type" : "timeseries",
+                "label" : "DI_10_X11"
+              }, {
+                "name" : "DI_11_X12",
+                "type" : "timeseries",
+                "label" : "DI_11_X12"
+              }, {
+                "name" : "DI_12_X13",
+                "type" : "timeseries",
+                "label" : "DI_12_X13"
+              }, {
+                "name" : "DI_13_X14",
+                "type" : "timeseries",
+                "label" : "DI_13_X14"
+              }, {
+                "name" : "DI_14_X15",
+                "type" : "timeseries",
+                "label" : "DI_14_X15"
+              }, {
+                "name" : "DI_15_X16",
+                "type" : "timeseries",
+                "label" : "DI_15_X16"
+              }, {
+                "name" : "DI_16_X17",
+                "type" : "timeseries",
+                "label" : "DI_16_X17"
+              }, {
+                "name" : "ONSEN_ADL400_01_P",
+                "type" : "timeseries",
+                "label" : "ONSEN_ADL400_01_P"
+              }, {
+                "name" : "ONSEN_ADL400_02_P",
+                "type" : "timeseries",
+                "label" : "ONSEN_ADL400_02_P"
+              }, {
+                "name" : "ONSEN_ADL400_03_P",
+                "type" : "timeseries",
+                "label" : "ONSEN_ADL400_03_P"
+              }, {
+                "name" : "ONSEN_ADL400_04_P",
+                "type" : "timeseries",
+                "label" : "ONSEN_ADL400_04_P"
+              }, {
+                "name" : "ONSEN_ADL400_05_P",
+                "type" : "timeseries",
+                "label" : "ONSEN_ADL400_05_P"
+              } ]
+            } ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "var rows = Array.isArray(data) ? data : [];\nvar z = {}, plc = {};\nrows.forEach(function(r) {\n  if (!r) return;\n  if (String(r.entityName || '') === 'ONSEN_PLC_MAIN' || r.DI_01_X0 !== undefined) plc = r;\n  else Object.assign(z, r);\n});\nvar zc = String(z.zoneCode || 'Z01');\nvar title = String(z.displayName || z.zoneTitle || z.entityLabel || zc);\nvar isOff = String(z.quality || '').toUpperCase() === 'BAD' || String(z.comm_status || '').toUpperCase() === 'OFFLINE' || z.online === 0 || z.online === '0'\n  || String(plc.quality || '').toUpperCase() === 'BAD' || String(plc.comm_status || '').toUpperCase() === 'OFFLINE' || plc.online === 0 || plc.online === '0';\nvar isPool = ['Z01','Z02','Z03','Z04','Z05'].indexOf(zc) >= 0;\nvar pv = parseFloat(z.temperature);\nvar sv = parseFloat(z.tk4s_sv), tgt = parseFloat(z.targetTemp);\nvar sp = (isPool && isFinite(sv) && sv > -19) ? sv : tgt;\n\nvar METER_MAP = { Z03: '01', Z02: '02', Z01: '03', Z05: '04', Z04: '05' };\nvar mIdx = METER_MAP[zc];\nvar pKw = mIdx ? parseFloat(plc['ONSEN_ADL400_' + mIdx + '_P']) : NaN;\nif (!isFinite(pKw) && mIdx) pKw = parseFloat(z.p_total);\n\nvar isRunVal = function(v) { return v === 1 || v === '1' || v === true || v === 'true' || v === 'ON'; };\nvar machines = [];\ntry {\n  var raw = z.zone_io_mapping_json;\n  var parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;\n  if (parsed && Array.isArray(parsed.machines)) machines = parsed.machines;\n} catch (e) {}\n\nvar anyRun = false;\nvar machCards = machines.map(function(m) {\n  var dk = m.diKey || m.di || '';\n  var hasDi = dk && dk !== 'NONE';\n  var run = hasDi && !isOff && isRunVal(plc[dk]);\n  if (run) anyRun = true;\n  var bg = isOff ? '#1e293b' : (run ? 'rgba(34,197,94,0.16)' : '#1e293b');\n  var bd = isOff ? 'rgba(148,163,184,0.22)' : (run ? '#22c55e' : 'rgba(148,163,184,0.22)');\n  var stLabel = !hasDi ? 'NO DI' : (isOff ? 'OFFLINE' : (run ? 'RUNNING' : 'STOP'));\n  var stBg = !hasDi ? '#334155' : (isOff ? '#475569' : (run ? '#22c55e' : '#dc2626'));\n  return '<div title=\"' + (m.name || 'Thiết bị') + ' • DI: ' + (dk || 'NONE') + '\" style=\"flex:1 1 160px;background:' + bg + ';border:1px solid ' + bd + ';border-radius:8px;padding:6px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;\">'\n    + '<span style=\"font-size:11px;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">' + (m.name || 'Thiết bị') + '</span>'\n    + '<span style=\"font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:4px;background:' + stBg + ';color:#fff;white-space:nowrap;\">' + stLabel + '</span>'\n    + '</div>';\n}).join('');\n\nvar pvTxt = isOff ? 'OFF' : (isFinite(pv) ? pv.toFixed(1) + '°C' : '--');\nvar spTxt = isFinite(sp) ? sp.toFixed(1) + '°C' : '---';\nvar pwrTxt = mIdx ? (isOff ? 'OFF' : (isFinite(pKw) ? pKw.toFixed(2) + ' kW' : '0.00 kW')) : 'N/A';\nvar hdrBg = isOff ? '#475569' : (anyRun ? '#22c55e' : '#dc2626');\nvar hdrTxt = isOff ? 'OFFLINE' : (anyRun ? 'RUNNING' : 'STOP');\n\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;overflow:auto;\">'\n  + '<div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;\">'\n  +   '<span style=\"font-size:11.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;\">CHI TIẾT CỤM THIẾT BỊ • ' + zc + ' (' + machines.length + ')</span>'\n  +   '<div style=\"display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;\">'\n  +     '<span style=\"color:#f8fafc;\">PV: ' + pvTxt + '</span>'\n  +     '<span style=\"color:#2dd4bf;\">SP: ' + spTxt + '</span>'\n  +     '<span style=\"color:#fbbf24;\">⚡ ' + pwrTxt + '</span>'\n  +     '<span style=\"padding:2px 8px;border-radius:4px;background:' + hdrBg + ';color:#fff;font-size:10px;\">' + hdrTxt + '</span>'\n  +   '</div>'\n  + '</div>'\n  + '<div style=\"display:flex;flex-wrap:wrap;gap:6px;\">' + (machCards || '<span style=\"color:#64748b;font-size:12px;\">Chưa gán thiết bị</span>') + '</div>'\n+ '</div>';\n",
+              "applyDefaultMarkdownStyle" : false
+            }
+          }
+        },
+        "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000022-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "tenant.amitech.scada_run_timeline",
+          "type" : "timeseries",
+          "sizeX" : 8,
+          "sizeY" : 2,
+          "row" : 0,
+          "col" : 16,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "Selected_Zone",
+              "entityAliasId" : "d0000001-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "di_running_count",
+                "type" : "timeseries",
+                "label" : "di_running_count"
+              } ]
+            } ],
+            "useDashboardTimewindow" : true,
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : { }
+          }
+        },
+        "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.time_series_chart",
+          "type" : "timeseries",
+          "sizeX" : 8,
+          "sizeY" : 5,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "Selected_Zone",
+              "entityAliasId" : "d0000001-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "temperature",
+                "type" : "timeseries",
+                "label" : "Nhiệt độ thực tế (PV)",
+                "color" : "#38bdf8",
+                "settings" : {
+                  "type" : "line",
+                  "lineSettings" : {
+                    "smooth" : true,
+                    "strokeWidth" : 2
+                  }
+                }
+              }, {
+                "name" : "tk4s_sv",
+                "type" : "timeseries",
+                "label" : "Nhiệt độ cài đặt (SP)",
+                "color" : "#fbbf24",
+                "settings" : {
+                  "type" : "line",
+                  "lineSettings" : {
+                    "smooth" : false,
+                    "strokeWidth" : 2
+                  }
+                }
+              } ]
+            } ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#f1f5f9",
+            "padding" : "8px",
+            "settings" : {
+              "showLegend" : true,
+              "legendConfig" : {
+                "direction" : "row",
+                "position" : "bottom",
+                "sortDataKeys" : false,
+                "showMin" : true,
+                "showMax" : true,
+                "showAvg" : true,
+                "showTotal" : false,
+                "showLatest" : true,
+                "valueFormat" : null
+              },
+              "thresholds" : [ {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_HH",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (HH)",
+                "decimals" : 0,
+                "lineColor" : "#ef4444",
+                "lineType" : "solid",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideEndBottom",
+                "labelColor" : "#ef4444",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(239,68,68,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_H",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (H)",
+                "decimals" : 0,
+                "lineColor" : "#f97316",
+                "lineType" : "dashed",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideStartBottom",
+                "labelColor" : "#f97316",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(249,115,22,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_L",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (L)",
+                "decimals" : 0,
+                "lineColor" : "#06b6d4",
+                "lineType" : "dashed",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideStartTop",
+                "labelColor" : "#06b6d4",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(6,182,212,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_LL",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (LL)",
+                "decimals" : 0,
+                "lineColor" : "#3b82f6",
+                "lineType" : "solid",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideEndTop",
+                "labelColor" : "#3b82f6",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(59,130,246,0.16)"
+              } ],
+              "dataZoom" : false,
+              "stack" : false,
+              "yAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "#64748b",
+                "position" : "left",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "#64748b",
+                "showTicks" : true,
+                "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                "showLine" : true,
+                "lineColor" : "rgba(148, 163, 184, 0.30)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(148, 163, 184, 0.14)"
+              },
+              "xAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "#64748b",
+                "position" : "bottom",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 10,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "#64748b",
+                "ticksFormat" : { },
+                "showTicks" : true,
+                "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                "showLine" : true,
+                "lineColor" : "rgba(148, 163, 184, 0.30)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(148, 163, 184, 0.14)"
+              },
+              "legendLabelFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "legendLabelColor" : "var(--ami-text, #cbd5e1)",
+              "showTooltip" : true,
+              "tooltipTrigger" : "axis",
+              "tooltipValueFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "500",
+                "lineHeight" : "16px"
+              },
+              "tooltipValueColor" : "#38bdf8",
+              "tooltipShowDate" : true,
+              "tooltipDateFormat" : {
+                "format" : null,
+                "lastUpdateAgo" : false,
+                "custom" : false,
+                "auto" : true,
+                "autoDateFormatSettings" : { }
+              },
+              "tooltipDateFont" : {
+                "family" : "Roboto",
+                "size" : 11,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "tooltipDateColor" : "#94a3b8",
+              "tooltipDateInterval" : true,
+              "tooltipBackgroundColor" : "rgba(15, 23, 42, 0.92)",
+              "tooltipBackgroundBlur" : 4,
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "yAxes" : {
+                "default" : {
+                  "units" : {
+                    "from" : "°C",
+                    "METRIC" : "°C",
+                    "IMPERIAL" : "°F",
+                    "HYBRID" : "°C"
+                  },
+                  "decimals" : 0,
+                  "show" : true,
+                  "label" : "",
+                  "labelFont" : {
+                    "family" : "Roboto",
+                    "size" : 12,
+                    "sizeUnit" : "px",
+                    "style" : "normal",
+                    "weight" : "600",
+                    "lineHeight" : "1"
+                  },
+                  "labelColor" : "#64748b",
+                  "position" : "left",
+                  "showTickLabels" : true,
+                  "tickLabelFont" : {
+                    "family" : "Roboto",
+                    "size" : 12,
+                    "sizeUnit" : "px",
+                    "style" : "normal",
+                    "weight" : "400",
+                    "lineHeight" : "1"
+                  },
+                  "tickLabelColor" : "#64748b",
+                  "ticksFormatter" : null,
+                  "showTicks" : true,
+                  "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                  "showLine" : true,
+                  "lineColor" : "rgba(148, 163, 184, 0.30)",
+                  "showSplitLines" : true,
+                  "splitLinesColor" : "rgba(148, 163, 184, 0.14)",
+                  "id" : "default",
+                  "order" : 0,
+                  "min" : {
+                    "type" : "constant",
+                    "value" : null,
+                    "entityAlias" : null
+                  },
+                  "max" : {
+                    "type" : "constant",
+                    "value" : null,
+                    "entityAlias" : null
+                  }
+                }
+              },
+              "noAggregationBarWidthSettings" : {
+                "strategy" : "group",
+                "groupWidth" : {
+                  "relative" : true,
+                  "relativeWidth" : 2,
+                  "absoluteWidth" : 1000
+                },
+                "barWidth" : {
+                  "relative" : true,
+                  "relativeWidth" : 2,
+                  "absoluteWidth" : 1000
+                }
+              },
+              "animation" : {
+                "animation" : true,
+                "animationThreshold" : 2000,
+                "animationDuration" : 500,
+                "animationEasing" : "cubicOut",
+                "animationDelay" : 0,
+                "animationDurationUpdate" : 300,
+                "animationEasingUpdate" : "cubicOut",
+                "animationDelayUpdate" : 0
+              },
+              "padding" : "12px",
+              "comparisonEnabled" : false,
+              "timeForComparison" : "previousInterval",
+              "comparisonCustomIntervalValue" : 7200000,
+              "comparisonXAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "rgba(0, 0, 0, 0.54)",
+                "position" : "top",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 10,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "rgba(0, 0, 0, 0.54)",
+                "ticksFormat" : { },
+                "showTicks" : true,
+                "ticksColor" : "rgba(0, 0, 0, 0.54)",
+                "showLine" : true,
+                "lineColor" : "rgba(0, 0, 0, 0.54)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(0, 0, 0, 0.12)"
+              },
+              "grid" : {
+                "show" : false,
+                "backgroundColor" : null,
+                "borderWidth" : 1,
+                "borderColor" : "#ccc"
+              },
+              "legendColumnTitleFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "legendColumnTitleColor" : "var(--ami-muted, #94a3b8)",
+              "legendValueFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "500",
+                "lineHeight" : "16px"
+              },
+              "legendValueColor" : "var(--ami-text, #f8fafc)",
+              "tooltipLabelFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "tooltipLabelColor" : "#f8fafc",
+              "tooltipHideZeroValues" : null,
+              "tooltipStackedShowTotal" : false,
+              "dataZoomUpdateTimewindow" : true
+            },
+            "title" : "Biểu đồ đường Nhiệt độ SP / PV (°C)",
+            "dropShadow" : true,
+            "enableFullscreen" : true,
+            "titleStyle" : null,
+            "configMode" : "basic",
+            "actions" : {
+              "headerButton" : [ {
+                "name" : "toggle_card_timewindow",
+                "displayName" : "Giờ riêng / Theo chung",
+                "icon" : "schedule",
+                "useShowWidgetHeaderActionFunction" : false,
+                "showWidgetHeaderActionFunction" : "return true;",
+                "buttonType" : "icon",
+                "showIcon" : true,
+                "type" : "custom",
+                "customFunction" : "var w = widgetContext.dashboardWidget;\nvar sub = widgetContext.defaultSubscription;\nif (!w || !w.widget || !w.widget.config) return;\nvar cur = w.widget.config.useDashboardTimewindow !== false;\nif (cur) {\n  w.widget.config.useDashboardTimewindow = false;\n  w.widget.config.displayTimewindow = true;\n  if (!w.widget.config.timewindow && widgetContext.dashboardTimewindow) {\n    w.widget.config.timewindow = JSON.parse(JSON.stringify(widgetContext.dashboardTimewindow));\n  }\n  if (sub) { sub.useDashboardTimewindow = false; }\n  w.updateWidgetParams(true);\n} else {\n  w.widget.config.useDashboardTimewindow = true;\n  if (sub) {\n    sub.useDashboardTimewindow = true;\n    if (widgetContext.dashboardTimewindow) {\n      sub.updateTimewindowConfig(JSON.parse(JSON.stringify(widgetContext.dashboardTimewindow)));\n    }\n  }\n  w.updateWidgetParams(true);\n}\n"
+              } ]
+            },
+            "showTitleIcon" : false,
+            "titleIcon" : "thermostat",
+            "iconColor" : "#1F6BDD",
+            "useDashboardTimewindow" : true,
+            "titleFont" : {
+              "size" : 16,
+              "sizeUnit" : "px",
+              "family" : "Roboto",
+              "weight" : "500",
+              "style" : "normal",
+              "lineHeight" : "24px"
+            },
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "titleTooltip" : "",
+            "widgetStyle" : { },
+            "widgetCss" : "",
+            "pageSize" : 1024,
+            "units" : "",
+            "decimals" : null,
+            "noDataDisplayMessage" : "",
+            "timewindowStyle" : {
+              "showIcon" : false,
+              "iconSize" : "24px",
+              "icon" : null,
+              "iconPosition" : "left",
+              "font" : {
+                "size" : 12,
+                "sizeUnit" : "px",
+                "family" : "Roboto",
+                "weight" : "400",
+                "style" : "normal",
+                "lineHeight" : "16px"
+              },
+              "color" : "var(--ami-muted, #94a3b8)",
+              "displayTypePrefix" : true
+            },
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "0px",
+            "enableDataExport" : true
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000023-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.time_series_chart",
+          "type" : "timeseries",
+          "sizeX" : 8,
+          "sizeY" : 5,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "Selected_Zone",
+              "entityAliasId" : "d0000001-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "p_total",
+                "type" : "timeseries",
+                "label" : "Công suất (kW)",
+                "color" : "#34d399",
+                "settings" : {
+                  "type" : "bar"
+                }
+              } ]
+            } ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#f1f5f9",
+            "padding" : "8px",
+            "settings" : {
+              "showLegend" : true,
+              "legendConfig" : {
+                "direction" : "row",
+                "position" : "bottom",
+                "sortDataKeys" : false,
+                "showMin" : true,
+                "showMax" : true,
+                "showAvg" : true,
+                "showTotal" : false,
+                "showLatest" : true,
+                "valueFormat" : null
+              },
+              "thresholds" : [ {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_HH",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (HH)",
+                "decimals" : 0,
+                "lineColor" : "#ef4444",
+                "lineType" : "solid",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideEndBottom",
+                "labelColor" : "#ef4444",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(239,68,68,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_H",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (H)",
+                "decimals" : 0,
+                "lineColor" : "#f97316",
+                "lineType" : "dashed",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideStartBottom",
+                "labelColor" : "#f97316",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(249,115,22,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_L",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (L)",
+                "decimals" : 0,
+                "lineColor" : "#06b6d4",
+                "lineType" : "dashed",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideStartTop",
+                "labelColor" : "#06b6d4",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(6,182,212,0.16)"
+              }, {
+                "type" : "entity",
+                "entityAlias" : "PT100 Theo Khu Vực Đang Chọn (Dynamic Contains)",
+                "entityKey" : "alarm_LL",
+                "entityKeyType" : "timeseries",
+                "yAxisId" : "default",
+                "units" : "°C (LL)",
+                "decimals" : 0,
+                "lineColor" : "#3b82f6",
+                "lineType" : "solid",
+                "lineWidth" : 2,
+                "startSymbol" : "none",
+                "startSymbolSize" : 5,
+                "endSymbol" : "arrow",
+                "endSymbolSize" : 5,
+                "showLabel" : true,
+                "labelPosition" : "insideEndTop",
+                "labelColor" : "#3b82f6",
+                "enableLabelBackground" : true,
+                "labelBackground" : "rgba(59,130,246,0.16)"
+              } ],
+              "dataZoom" : false,
+              "stack" : false,
+              "yAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "#64748b",
+                "position" : "left",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "#64748b",
+                "showTicks" : true,
+                "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                "showLine" : true,
+                "lineColor" : "rgba(148, 163, 184, 0.30)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(148, 163, 184, 0.14)"
+              },
+              "xAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "#64748b",
+                "position" : "bottom",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 10,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "#64748b",
+                "ticksFormat" : { },
+                "showTicks" : true,
+                "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                "showLine" : true,
+                "lineColor" : "rgba(148, 163, 184, 0.30)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(148, 163, 184, 0.14)"
+              },
+              "legendLabelFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "legendLabelColor" : "var(--ami-text, #cbd5e1)",
+              "showTooltip" : true,
+              "tooltipTrigger" : "axis",
+              "tooltipValueFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "500",
+                "lineHeight" : "16px"
+              },
+              "tooltipValueColor" : "#38bdf8",
+              "tooltipShowDate" : true,
+              "tooltipDateFormat" : {
+                "format" : null,
+                "lastUpdateAgo" : false,
+                "custom" : false,
+                "auto" : true,
+                "autoDateFormatSettings" : { }
+              },
+              "tooltipDateFont" : {
+                "family" : "Roboto",
+                "size" : 11,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "tooltipDateColor" : "#94a3b8",
+              "tooltipDateInterval" : true,
+              "tooltipBackgroundColor" : "rgba(15, 23, 42, 0.92)",
+              "tooltipBackgroundBlur" : 4,
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "yAxes" : {
+                "default" : {
+                  "units" : {
+                    "from" : "°C",
+                    "METRIC" : "°C",
+                    "IMPERIAL" : "°F",
+                    "HYBRID" : "°C"
+                  },
+                  "decimals" : 0,
+                  "show" : true,
+                  "label" : "",
+                  "labelFont" : {
+                    "family" : "Roboto",
+                    "size" : 12,
+                    "sizeUnit" : "px",
+                    "style" : "normal",
+                    "weight" : "600",
+                    "lineHeight" : "1"
+                  },
+                  "labelColor" : "#64748b",
+                  "position" : "left",
+                  "showTickLabels" : true,
+                  "tickLabelFont" : {
+                    "family" : "Roboto",
+                    "size" : 12,
+                    "sizeUnit" : "px",
+                    "style" : "normal",
+                    "weight" : "400",
+                    "lineHeight" : "1"
+                  },
+                  "tickLabelColor" : "#64748b",
+                  "ticksFormatter" : null,
+                  "showTicks" : true,
+                  "ticksColor" : "rgba(148, 163, 184, 0.30)",
+                  "showLine" : true,
+                  "lineColor" : "rgba(148, 163, 184, 0.30)",
+                  "showSplitLines" : true,
+                  "splitLinesColor" : "rgba(148, 163, 184, 0.14)",
+                  "id" : "default",
+                  "order" : 0,
+                  "min" : {
+                    "type" : "constant",
+                    "value" : null,
+                    "entityAlias" : null
+                  },
+                  "max" : {
+                    "type" : "constant",
+                    "value" : null,
+                    "entityAlias" : null
+                  }
+                }
+              },
+              "noAggregationBarWidthSettings" : {
+                "strategy" : "group",
+                "groupWidth" : {
+                  "relative" : true,
+                  "relativeWidth" : 2,
+                  "absoluteWidth" : 1000
+                },
+                "barWidth" : {
+                  "relative" : true,
+                  "relativeWidth" : 2,
+                  "absoluteWidth" : 1000
+                }
+              },
+              "animation" : {
+                "animation" : true,
+                "animationThreshold" : 2000,
+                "animationDuration" : 500,
+                "animationEasing" : "cubicOut",
+                "animationDelay" : 0,
+                "animationDurationUpdate" : 300,
+                "animationEasingUpdate" : "cubicOut",
+                "animationDelayUpdate" : 0
+              },
+              "padding" : "12px",
+              "comparisonEnabled" : false,
+              "timeForComparison" : "previousInterval",
+              "comparisonCustomIntervalValue" : 7200000,
+              "comparisonXAxis" : {
+                "show" : true,
+                "label" : "",
+                "labelFont" : {
+                  "family" : "Roboto",
+                  "size" : 12,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "600",
+                  "lineHeight" : "1"
+                },
+                "labelColor" : "rgba(0, 0, 0, 0.54)",
+                "position" : "top",
+                "showTickLabels" : true,
+                "tickLabelFont" : {
+                  "family" : "Roboto",
+                  "size" : 10,
+                  "sizeUnit" : "px",
+                  "style" : "normal",
+                  "weight" : "400",
+                  "lineHeight" : "1"
+                },
+                "tickLabelColor" : "rgba(0, 0, 0, 0.54)",
+                "ticksFormat" : { },
+                "showTicks" : true,
+                "ticksColor" : "rgba(0, 0, 0, 0.54)",
+                "showLine" : true,
+                "lineColor" : "rgba(0, 0, 0, 0.54)",
+                "showSplitLines" : true,
+                "splitLinesColor" : "rgba(0, 0, 0, 0.12)"
+              },
+              "grid" : {
+                "show" : false,
+                "backgroundColor" : null,
+                "borderWidth" : 1,
+                "borderColor" : "#ccc"
+              },
+              "legendColumnTitleFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "legendColumnTitleColor" : "var(--ami-muted, #94a3b8)",
+              "legendValueFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "500",
+                "lineHeight" : "16px"
+              },
+              "legendValueColor" : "var(--ami-text, #f8fafc)",
+              "tooltipLabelFont" : {
+                "family" : "Roboto",
+                "size" : 12,
+                "sizeUnit" : "px",
+                "style" : "normal",
+                "weight" : "400",
+                "lineHeight" : "16px"
+              },
+              "tooltipLabelColor" : "#f8fafc",
+              "tooltipHideZeroValues" : null,
+              "tooltipStackedShowTotal" : false,
+              "dataZoomUpdateTimewindow" : true
+            },
+            "title" : "Biểu đồ cột Điện năng tiêu thụ (kW)",
+            "dropShadow" : true,
+            "enableFullscreen" : true,
+            "titleStyle" : null,
+            "configMode" : "basic",
+            "actions" : {
+              "headerButton" : [ {
+                "name" : "toggle_card_timewindow",
+                "displayName" : "Giờ riêng / Theo chung",
+                "icon" : "schedule",
+                "useShowWidgetHeaderActionFunction" : false,
+                "showWidgetHeaderActionFunction" : "return true;",
+                "buttonType" : "icon",
+                "showIcon" : true,
+                "type" : "custom",
+                "customFunction" : "var w = widgetContext.dashboardWidget;\nvar sub = widgetContext.defaultSubscription;\nif (!w || !w.widget || !w.widget.config) return;\nvar cur = w.widget.config.useDashboardTimewindow !== false;\nif (cur) {\n  w.widget.config.useDashboardTimewindow = false;\n  w.widget.config.displayTimewindow = true;\n  if (!w.widget.config.timewindow && widgetContext.dashboardTimewindow) {\n    w.widget.config.timewindow = JSON.parse(JSON.stringify(widgetContext.dashboardTimewindow));\n  }\n  if (sub) { sub.useDashboardTimewindow = false; }\n  w.updateWidgetParams(true);\n} else {\n  w.widget.config.useDashboardTimewindow = true;\n  if (sub) {\n    sub.useDashboardTimewindow = true;\n    if (widgetContext.dashboardTimewindow) {\n      sub.updateTimewindowConfig(JSON.parse(JSON.stringify(widgetContext.dashboardTimewindow)));\n    }\n  }\n  w.updateWidgetParams(true);\n}\n"
+              } ]
+            },
+            "showTitleIcon" : false,
+            "titleIcon" : "thermostat",
+            "iconColor" : "#1F6BDD",
+            "useDashboardTimewindow" : true,
+            "titleFont" : {
+              "size" : 16,
+              "sizeUnit" : "px",
+              "family" : "Roboto",
+              "weight" : "500",
+              "style" : "normal",
+              "lineHeight" : "24px"
+            },
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "titleTooltip" : "",
+            "widgetStyle" : { },
+            "widgetCss" : "",
+            "pageSize" : 1024,
+            "units" : "",
+            "decimals" : null,
+            "noDataDisplayMessage" : "",
+            "timewindowStyle" : {
+              "showIcon" : false,
+              "iconSize" : "24px",
+              "icon" : null,
+              "iconPosition" : "left",
+              "font" : {
+                "size" : 12,
+                "sizeUnit" : "px",
+                "family" : "Roboto",
+                "weight" : "400",
+                "style" : "normal",
+                "lineHeight" : "16px"
+              },
+              "color" : "var(--ami-muted, #94a3b8)",
+              "displayTypePrefix" : true
+            },
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "0px",
+            "enableDataExport" : true
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000024-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000031-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000031-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "type" : "latest",
+          "sizeX" : 23,
+          "sizeY" : 6,
+          "row" : 0,
+          "col" : 1,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "All_Zones",
+              "entityAliasId" : "d0000007-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "zoneCode",
+                "type" : "attribute",
+                "label" : "zoneCode"
+              }, {
+                "name" : "targetTemp",
+                "type" : "attribute",
+                "label" : "targetTemp"
+              }, {
+                "name" : "alarm_LL",
+                "type" : "attribute",
+                "label" : "alarm_LL"
+              }, {
+                "name" : "alarm_L",
+                "type" : "attribute",
+                "label" : "alarm_L"
+              }, {
+                "name" : "alarm_H",
+                "type" : "attribute",
+                "label" : "alarm_H"
+              }, {
+                "name" : "alarm_HH",
+                "type" : "attribute",
+                "label" : "alarm_HH"
+              } ]
+            } ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "var ZONES = [{\"code\": \"Z01\", \"id\": \"86227b60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_28\", \"label\": \"Bể Lạnh 28°C\", \"short\": \"Bể mát 28°C\"}, {\"code\": \"Z02\", \"id\": \"86251370-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_1\", \"label\": \"Bể Lạnh Bé\", \"short\": \"Bể lạnh bé\"}, {\"code\": \"Z03\", \"id\": \"8627ab80-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_COLD_POOL_2\", \"label\": \"Bể Lạnh To\", \"short\": \"Bể lạnh lớn\"}, {\"code\": \"Z04\", \"id\": \"8629ce60-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_JACUZZI_35\", \"label\": \"Bể Jacuzzi 35°C\", \"short\": \"Jacuzzi 35°C\"}, {\"code\": \"Z05\", \"id\": \"862c6670-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_HOT_POOL_40\", \"label\": \"Bể Nóng 40°C\", \"short\": \"Bể nóng 40°C\"}, {\"code\": \"Z06\", \"id\": \"862eb060-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SAUNA_DRY\", \"label\": \"Phòng Xông Khô\", \"short\": \"Xông khô\"}, {\"code\": \"Z07\", \"id\": \"8630d340-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_BIG\", \"label\": \"Phòng Xông Ướt To\", \"short\": \"Xông ướt lớn\"}, {\"code\": \"Z08\", \"id\": \"8632f620-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_STEAM_SMALL\", \"label\": \"Phòng Xông Ướt Bé\", \"short\": \"Xông ướt bé\"}, {\"code\": \"Z09\", \"id\": \"86351900-95fc-11f1-9766-9145df04a0d0\", \"name\": \"AST_SNOW_ROOM\", \"label\": \"Phòng Tuyết Lạnh\", \"short\": \"Phòng tuyết\"}];\nvar rows = Array.isArray(data) ? data : [];\nvar byCode = {};\nrows.forEach(function(r) { if (r && r.zoneCode) byCode[String(r.zoneCode)] = r; });\nvar inpStyle = 'width:40px;background:#0b1324;color:#f8fafc;border:1px solid rgba(56,189,248,0.3);border-radius:5px;padding:2px 4px;font-size:11px;text-align:center;';\nvar trs = ZONES.map(function(z) {\n  var r = byCode[z.code] || {};\n  var isPool = ['Z01','Z02','Z03','Z04','Z05'].indexOf(z.code) >= 0;\n  var ll = r.alarm_LL !== undefined ? r.alarm_LL : '';\n  var l  = r.alarm_L  !== undefined ? r.alarm_L  : '';\n  var h  = r.alarm_H  !== undefined ? r.alarm_H  : '';\n  var hh = r.alarm_HH !== undefined ? r.alarm_HH : '';\n  var sp = r.targetTemp !== undefined ? r.targetTemp : '';\n  var spCell = isPool\n    ? '<span style=\"font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(56,189,248,0.16);color:#7dd3fc;\">BĐK nhiệt (Khóa)</span>'\n    : '<input id=\"th_sp_' + z.code + '\" type=\"number\" step=\"0.5\" value=\"' + sp + '\" style=\"' + inpStyle + 'border-color:rgba(245,158,11,0.45);color:#fcd34d;\" />';\n  return '<tr style=\"border-bottom:1px solid rgba(148,163,184,0.12);\">'\n    + '<td style=\"padding:5px 6px;font-weight:700;color:#f1f5f9;white-space:nowrap;\"><span style=\"color:#38bdf8;margin-right:4px;\">' + z.code + '</span>' + z.short + '</td>'\n    + '<td style=\"padding:4px;text-align:center;\">' + spCell + '</td>'\n    + '<td style=\"padding:4px;text-align:center;\"><input id=\"th_ll_' + z.code + '\" type=\"number\" step=\"0.5\" value=\"' + ll + '\" style=\"' + inpStyle + '\" /></td>'\n    + '<td style=\"padding:4px;text-align:center;\"><input id=\"th_l_'  + z.code + '\" type=\"number\" step=\"0.5\" value=\"' + l  + '\" style=\"' + inpStyle + '\" /></td>'\n    + '<td style=\"padding:4px;text-align:center;\"><input id=\"th_h_'  + z.code + '\" type=\"number\" step=\"0.5\" value=\"' + h  + '\" style=\"' + inpStyle + '\" /></td>'\n    + '<td style=\"padding:4px;text-align:center;\"><input id=\"th_hh_' + z.code + '\" type=\"number\" step=\"0.5\" value=\"' + hh + '\" style=\"' + inpStyle + '\" /></td>'\n    + '<td style=\"padding:4px;text-align:center;\"><button id=\"th_save_' + z.code + '\" style=\"background:#0284c7;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;\">Lưu</button></td>'\n    + '</tr>';\n}).join('');\n\nsetTimeout(function() {\n  ZONES.forEach(function(z) {\n    var btn = document.getElementById('th_save_' + z.code);\n    if (!btn) return;\n    btn.onclick = function() {\n      var payload = {};\n      ['ll','l','h','hh'].forEach(function(k) {\n        var el = document.getElementById('th_' + k + '_' + z.code);\n        if (el && el.value !== '') payload['alarm_' + k.toUpperCase()] = parseFloat(el.value);\n      });\n      var spEl = document.getElementById('th_sp_' + z.code);\n      if (spEl && spEl.value !== '') payload.targetTemp = parseFloat(spEl.value);\n      var jwt = localStorage.getItem('jwt_token');\n      btn.textContent = '...';\n      fetch('/api/plugins/telemetry/ASSET/' + z.id + '/attributes/SERVER_SCOPE', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json', 'X-Authorization': 'Bearer ' + jwt },\n        body: JSON.stringify(payload)\n      }).then(function(res) {\n        btn.textContent = res.ok ? '✓ Đã lưu' : 'Lỗi';\n        btn.style.background = res.ok ? '#059669' : '#dc2626';\n        setTimeout(function() { btn.textContent = 'Lưu'; btn.style.background = '#0284c7'; }, 1800);\n      }).catch(function() { btn.textContent = 'Lỗi'; btn.style.background = '#dc2626'; });\n    };\n  });\n}, 80);\n\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;overflow:auto;\">'\n  + '<div style=\"display:flex;align-items:center;justify-content:space-between;\">'\n  +   '<span style=\"font-size:12px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.5px;\">🎯 Cài đặt 4 Ngưỡng Cảnh báo (LL / L / H / HH) & Setpoint Cơ sở</span>'\n  +   '<span style=\"font-size:10.5px;color:#94a3b8;\">Đơn vị: °C</span>'\n  + '</div>'\n  + '<table style=\"width:100%;border-collapse:collapse;font-size:11.5px;\">'\n  +   '<thead><tr style=\"color:#94a3b8;font-size:10.5px;border-bottom:1px solid rgba(56,189,248,0.2);\">'\n  +     '<th style=\"text-align:left;padding:5px 6px;\">Khu vực</th>'\n  +     '<th style=\"padding:5px;\">Setpoint</th>'\n  +     '<th style=\"padding:5px;color:#c084fc;\">Rất thấp (LL)</th>'\n  +     '<th style=\"padding:5px;color:#38bdf8;\">Thấp (L)</th>'\n  +     '<th style=\"padding:5px;color:#fbbf24;\">Cao (H)</th>'\n  +     '<th style=\"padding:5px;color:#f87171;\">Rất cao (HH)</th>'\n  +     '<th style=\"padding:5px;\">Lưu</th>'\n  +   '</tr></thead>'\n  +   '<tbody>' + trs + '</tbody>'\n  + '</table>'\n+ '</div>';\n",
+              "applyDefaultMarkdownStyle" : false
+            }
+          }
+        },
+        "f4000032-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000032-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.alarm_widgets.alarms_table",
+          "type" : "alarm",
+          "sizeX" : 23,
+          "sizeY" : 6,
+          "row" : 6,
+          "col" : 1,
+          "config" : {
+            "alarmSource" : {
+              "type" : "entity",
+              "name" : "All_Zones",
+              "entityAliasId" : "d0000007-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "createdTime",
+                "type" : "alarm",
+                "label" : "Thời gian"
+              }, {
+                "name" : "originatorLabel",
+                "type" : "alarm",
+                "label" : "Khu vực"
+              }, {
+                "name" : "type",
+                "type" : "alarm",
+                "label" : "Loại cảnh báo"
+              }, {
+                "name" : "severity",
+                "type" : "alarm",
+                "label" : "Mức độ"
+              }, {
+                "name" : "status",
+                "type" : "alarm",
+                "label" : "Trạng thái"
+              } ]
+            },
+            "alarmFilterConfig" : {
+              "statusList" : [ "ACTIVE", "UNACK" ],
+              "severityList" : [ ],
+              "typeList" : [ ],
+              "searchPropagatedAlarms" : true
+            },
+            "title" : "Danh sách Cảnh báo Đang hoạt động",
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#f1f5f9",
+            "padding" : "8px",
+            "margin" : "0px",
+            "settings" : {
+              "enableSearch" : true,
+              "enableFilter" : true,
+              "allowAcknowledgment" : true,
+              "allowClear" : true,
+              "displayPagination" : true,
+              "defaultPageSize" : 10
+            }
+          }
+        },
+        "f4000041-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4000041-95fc-11f1-9766-9145df04a0d0",
+          "typeFullFqn" : "system.cards.markdown_card",
+          "type" : "latest",
+          "sizeX" : 23,
+          "sizeY" : 12,
+          "row" : 0,
+          "col" : 1,
+          "config" : {
+            "datasources" : [ {
+              "type" : "entity",
+              "name" : "All_Meters",
+              "entityAliasId" : "f4a00003-95fc-11f1-9766-9145df04a0d0",
+              "dataKeys" : [ {
+                "name" : "entityName",
+                "type" : "entityField",
+                "label" : "entityName"
+              }, {
+                "name" : "Power_Active_Total",
+                "type" : "attribute",
+                "label" : "Power_Active_Total"
+              }, {
+                "name" : "Energy",
+                "type" : "attribute",
+                "label" : "Energy"
+              }, {
+                "name" : "kwh_today",
+                "type" : "timeseries",
+                "label" : "kwh_today"
+              }, {
+                "name" : "kwh_month",
+                "type" : "timeseries",
+                "label" : "kwh_month"
+              } ]
+            } ],
+            "showTitle" : false,
+            "dropShadow" : false,
+            "enableFullscreen" : false,
+            "backgroundColor" : "transparent",
+            "color" : "#f1f5f9",
+            "padding" : "0px",
+            "margin" : "0px",
+            "settings" : {
+              "useMarkdownTextFunction" : true,
+              "markdownTextFunction" : "\nvar rows = Array.isArray(data) ? data.slice() : [];\nrows.sort(function(a, b) { return String(a.entityName || '').localeCompare(String(b.entityName || '')); });\nvar LABELS = {\n  ONSEN_ADL400_01: 'Z03 • Bể Lạnh Lớn',\n  ONSEN_ADL400_02: 'Z02 • Bể Lạnh Bé',\n  ONSEN_ADL400_03: 'Z01 • Bể Mát 28°C',\n  ONSEN_ADL400_04: 'Z05 • Bể Nóng 40°C',\n  ONSEN_ADL400_05: 'Z04 • Jacuzzi 35°C'\n};\nvar fmt = function(v, d) { var n = parseFloat(v); return isFinite(n) ? n.toFixed(d) : '0.00'; };\nvar trs = rows.map(function(r) {\n  var nm = String(r.entityName || '');\n  return '<tr style=\"border-bottom:1px solid rgba(148,163,184,0.14);\">'\n    + '<td style=\"padding:8px 10px;font-weight:800;color:#f1f5f9;\">' + (LABELS[nm] || nm) + '</td>'\n    + '<td style=\"padding:8px;text-align:right;color:#38bdf8;font-weight:800;\">' + fmt(r.Power_Active_Total, 3) + ' kW</td>'\n    + '<td style=\"padding:8px;text-align:right;color:#34d399;font-weight:800;\">' + fmt(r.kwh_today, 2) + ' kWh</td>'\n    + '<td style=\"padding:8px;text-align:right;color:#fbbf24;font-weight:800;\">' + fmt(r.kwh_month, 2) + ' kWh</td>'\n    + '<td style=\"padding:8px;text-align:right;color:#cbd5e1;\">' + fmt(r.Energy, 2) + ' kWh</td>'\n    + '</tr>';\n}).join('');\n\nsetTimeout(function() {\n  var btn = document.getElementById('db4_export_csv');\n  if (btn) btn.onclick = function() {\n    var lines = ['Khu vuc,Cong suat (kW),Hom nay (kWh),Thang nay (kWh),Tong tich luy (kWh)'];\n    rows.forEach(function(r) {\n      var nm = String(r.entityName || '');\n      lines.push('\"' + (LABELS[nm] || nm) + '\",' + fmt(r.Power_Active_Total,3) + ',' + fmt(r.kwh_today,2) + ',' + fmt(r.kwh_month,2) + ',' + fmt(r.Energy,2));\n    });\n    var blob = new Blob([\"\\uFEFF\" + lines.join('\\n')], { type: 'text/csv;charset=utf-8;' });\n    var a = document.createElement('a');\n    a.href = URL.createObjectURL(blob);\n    a.download = 'ami_onsen_energy_report.csv';\n    a.click();\n  };\n}, 60);\n\nreturn '<div style=\"height:100%;box-sizing:border-box;background:#0f172a;border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;font-family:Inter,Segoe UI,sans-serif;color:#f1f5f9;overflow:auto;\">'\n  + '<div style=\"display:flex;align-items:center;justify-content:space-between;\">'\n  +   '<div><div style=\"font-size:15px;font-weight:900;color:#38bdf8;\">📊 BÁO CÁO & XUẤT DỮ LIỆU VẬN HÀNH (REPORT / OUTPUT)</div><div style=\"font-size:11.5px;color:#94a3b8;margin-top:2px;\">Tổng hợp điện năng tiêu thụ theo từng khu vực có đồng hồ điện</div></div>'\n  +   '<button id=\"db4_export_csv\" style=\"background:#0284c7;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;\">📥 Xuất báo cáo CSV</button>'\n  + '</div>'\n  + '<table style=\"width:100%;border-collapse:collapse;font-size:12.5px;\">'\n  +   '<thead><tr style=\"color:#94a3b8;border-bottom:1px solid rgba(56,189,248,0.25);\">'\n  +     '<th style=\"text-align:left;padding:8px 10px;\">Khu vực</th>'\n  +     '<th style=\"text-align:right;padding:8px;\">Công suất Live</th>'\n  +     '<th style=\"text-align:right;padding:8px;\">Tiêu thụ Hôm nay</th>'\n  +     '<th style=\"text-align:right;padding:8px;\">Tiêu thụ Tháng này</th>'\n  +     '<th style=\"text-align:right;padding:8px;\">Tổng tích lũy</th>'\n  +   '</tr></thead>'\n  +   '<tbody>' + trs + '</tbody>'\n  + '</table>'\n+ '</div>';\n",
+              "applyDefaultMarkdownStyle" : false
+            }
+          }
+        },
+        "f4000101-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z01_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z01 — Bể mát 28°C",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000101-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000102-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z02_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z02 — Bể lạnh bé",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000102-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000103-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z03_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z03 — Bể lạnh lớn",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000103-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000104-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z04_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z04 — Jacuzzi 35°C",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000104-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000105-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z05_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z05 — Bể nóng 40°C",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000105-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000106-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z06_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z06 — Xông khô",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000106-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000107-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z07_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z07 — Xông ướt lớn",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000107-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000108-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z08_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z08 — Xông ướt bé",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000108-95fc-11f1-9766-9145df04a0d0"
+        },
+        "f4000109-95fc-11f1-9766-9145df04a0d0" : {
+          "typeFullFqn" : "system.map",
+          "type" : "latest",
+          "sizeX" : 8.5,
+          "sizeY" : 6,
+          "config" : {
+            "datasources" : [ ],
+            "showTitle" : true,
+            "backgroundColor" : "#0f172a",
+            "color" : "#38bdf8",
+            "padding" : "0px",
+            "settings" : {
+              "mapType" : "image",
+              "layers" : [ {
+                "label" : "{i18n:widgets.maps.layer.roadmap}",
+                "provider" : "openstreet",
+                "layerType" : "OpenStreetMap.HOT",
+                "referenceLayer" : null
+              }, {
+                "label" : "{i18n:widgets.maps.layer.satellite}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery"
+              }, {
+                "label" : "{i18n:widgets.maps.layer.hybrid}",
+                "provider" : "openstreet",
+                "layerType" : "Esri.WorldImagery",
+                "referenceLayer" : "openstreetmap_hybrid"
+              } ],
+              "imageSource" : {
+                "sourceType" : "image",
+                "url" : "tb-image;/api/images/tenant/scada_z09_(1).webp",
+                "entityAliasId" : null,
+                "entityKey" : null
+              },
+              "markers" : [ ],
+              "polygons" : [ ],
+              "circles" : [ ],
+              "polylines" : [ ],
+              "additionalDataSources" : [ ],
+              "controlsPosition" : "topleft",
+              "zoomActions" : [ "scroll", "doubleClick", "controlButtons" ],
+              "scales" : [ ],
+              "dragModeButton" : true,
+              "fitMapBounds" : true,
+              "useDefaultCenterPosition" : false,
+              "defaultCenterPosition" : "0,0",
+              "defaultZoomLevel" : 14,
+              "mapPageSize" : 16384,
+              "mapActionButtons" : [ ],
+              "background" : {
+                "type" : "color",
+                "color" : "rgba(0,0,0,0)",
+                "overlay" : {
+                  "enabled" : false,
+                  "color" : "rgba(255,255,255,0.72)",
+                  "blur" : 3
+                }
+              },
+              "padding" : "4px"
+            },
+            "title" : "Sơ đồ Công nghệ • Z09 — Phòng tuyết",
+            "showTitleIcon" : false,
+            "titleTooltip" : "",
+            "dropShadow" : true,
+            "enableFullscreen" : false,
+            "widgetStyle" : { },
+            "widgetCss" : "\n.tb-table-widget, .mat-mdc-table, .mat-table {\n    background: #0f172a !important;\n    color: #f1f5f9 !important;\n}\n.mat-mdc-header-row, .mat-header-row {\n    background: #1e293b !important;\n    border-bottom: 1px solid #334155 !important;\n}\n.mat-mdc-header-cell, .mat-header-cell, .mat-sort-header-content {\n    color: #94a3b8 !important;\n    font-weight: 700 !important;\n    font-size: 12px !important;\n    text-transform: uppercase;\n    letter-spacing: 0.3px;\n}\n.mat-mdc-row, .mat-row {\n    background: #0f172a !important;\n    border-bottom: 1px solid rgba(51, 65, 85, 0.55) !important;\n    transition: background 0.15s ease;\n}\n.mat-mdc-row:hover, .mat-row:hover {\n    background: rgba(56, 189, 248, 0.14) !important;\n}\n.mat-mdc-cell, .mat-cell {\n    color: #e2e8f0 !important;\n    font-size: 13px !important;\n    padding: 6px 8px !important;\n}\n.mat-mdc-paginator, .mat-paginator, .mat-mdc-paginator-container, .mat-mdc-select-value-text, .mat-mdc-paginator-range-label {\n    background: #0f172a !important;\n    color: #94a3b8 !important;\n    border-top: 1px solid #1e293b !important;\n}\n.mat-mdc-icon-button, .mat-icon {\n    color: #cbd5e1 !important;\n}\n",
+            "titleStyle" : {
+              "fontSize" : "16px",
+              "fontWeight" : 400
+            },
+            "pageSize" : 1024,
+            "noDataDisplayMessage" : "",
+            "configMode" : "basic",
+            "titleFont" : null,
+            "titleColor" : "var(--ami-text, #f8fafc)",
+            "margin" : "0px",
+            "borderRadius" : "12px",
+            "iconSize" : "24px",
+            "titleIcon" : "map",
+            "iconColor" : "#1F6BDD",
+            "actions" : {
+              "headerButton" : [ ]
+            },
+            "enableDataExport" : false
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "f4000109-95fc-11f1-9766-9145df04a0d0"
+        }
+      },
+      "states" : {
+        "default" : {
+          "name" : "Tổng quan",
+          "root" : true,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000001-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000011-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "127190ba-178e-6f7b-4f39-d63c99ab0336" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 17,
+                  "sizeY" : 12
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "alarm_setting" : {
+          "name" : "Cài đặt cảnh báo",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000003-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000031-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 23,
+                  "sizeY" : 6
+                },
+                "f4000032-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 6,
+                  "sizeX" : 23,
+                  "sizeY" : 6
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "report" : {
+          "name" : "Báo cáo / Xuất dữ liệu",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000004-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000041-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 23,
+                  "sizeY" : 12
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z01" : {
+          "name" : "Chi tiết • Bể mát 28°C",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000101-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z02" : {
+          "name" : "Chi tiết • Bể lạnh bé",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000102-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z03" : {
+          "name" : "Chi tiết • Bể lạnh lớn",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000103-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z04" : {
+          "name" : "Chi tiết • Jacuzzi 35°C",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000104-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z05" : {
+          "name" : "Chi tiết • Bể nóng 40°C",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000105-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z06" : {
+          "name" : "Chi tiết • Xông khô",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000106-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z07" : {
+          "name" : "Chi tiết • Xông ướt lớn",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000107-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z08" : {
+          "name" : "Chi tiết • Xông ướt bé",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000108-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        },
+        "detail_z09" : {
+          "name" : "Chi tiết • Phòng tuyết",
+          "root" : false,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "f4000002-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 0,
+                  "row" : 0,
+                  "sizeX" : 1,
+                  "sizeY" : 12
+                },
+                "f4000012-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 1,
+                  "row" : 0,
+                  "sizeX" : 6,
+                  "sizeY" : 12
+                },
+                "f4000109-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 0,
+                  "sizeX" : 9,
+                  "sizeY" : 9
+                },
+                "f4000021-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 7,
+                  "row" : 9,
+                  "sizeX" : 9,
+                  "sizeY" : 3
+                },
+                "f4000022-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 0,
+                  "sizeX" : 8,
+                  "sizeY" : 2
+                },
+                "f4000023-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 2,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                },
+                "f4000024-95fc-11f1-9766-9145df04a0d0" : {
+                  "col" : 16,
+                  "row" : 7,
+                  "sizeX" : 8,
+                  "sizeY" : 5
+                }
+              },
+              "gridSettings" : {
+                "backgroundColor" : "#060b16",
+                "columns" : 24,
+                "margin" : 6,
+                "outerMargin" : false,
+                "backgroundSizeMode" : "100%"
+              }
+            }
+          }
+        }
+      },
+      "entityAliases" : {
+        "68a058e1-fdda-8482-715b-3ae4a488568e" : {
+          "id" : "68a058e1-fdda-8482-715b-3ae4a488568e",
+          "alias" : "Tất Cả 9 Khu Vực Nhiệt Độ PT100 (All_Zone_Assets)",
+          "filter" : {
+            "type" : "assetType",
+            "resolveMultiple" : true,
+            "assetTypes" : [ "Onsen_Pool", "Sauna_Room", "Snow_Room" ],
+            "assetNameFilter" : ""
+          }
+        },
+        "bdc81717-f907-ad81-fb69-9fe3831c9d34" : {
+          "id" : "bdc81717-f907-ad81-fb69-9fe3831c9d34",
+          "alias" : "Toàn Bộ 14 Đồng Hồ Điện Acrel ADL400 (Dynamic Power_Meter)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "Power_Meter" ],
+            "deviceNameFilter" : ""
+          }
+        },
+        "d0000000-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000000-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Toàn Bộ 20 Thiết Bị Trường Onsen (PLC_MAIN, TK4S, ADL400)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "PLC_Coordinator", "TK4S_Controller", "Power_Meter" ],
+            "deviceNameFilter" : ""
+          }
+        },
+        "d0000001-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000001-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Zone Asset Đang Chọn (State Entity)",
+          "filter" : {
+            "type" : "stateEntity",
+            "resolveMultiple" : false,
+            "stateEntityParamName" : null,
+            "defaultStateEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86227b60-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000002-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000002-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ PT100 Khu Vực Đang Chọn (State Entity Asset)",
+          "filter" : {
+            "type" : "stateEntity",
+            "resolveMultiple" : false,
+            "stateEntityParamName" : null,
+            "defaultStateEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86227b60-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000003-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000003-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Tủ PLC Trung Tâm Samkoon (ONSEN_PLC_MAIN - 16 DI / 16 DO)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "DEVICE",
+              "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+            }
+          }
+        },
+        "d0000004-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000004-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Đồng Hồ Điện Theo Khu Vực Đang Chọn (Dynamic Contains)",
+          "filter" : {
+            "type" : "deviceSearchQuery",
+            "resolveMultiple" : true,
+            "rootStateEntity" : true,
+            "stateEntityParamName" : null,
+            "defaultStateEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86227b60-95fc-11f1-9766-9145df04a0d0"
+            },
+            "direction" : "FROM",
+            "maxLevel" : 1,
+            "fetchLastLevelOnly" : false,
+            "relationType" : "Contains",
+            "deviceTypes" : [ "Power_Meter" ]
+          }
+        },
+        "d0000005-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000005-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Bộ Điều Khiển Nhiệt Autonics TK4S Theo Khu Vực (Dynamic Contains)",
+          "filter" : {
+            "type" : "deviceSearchQuery",
+            "resolveMultiple" : false,
+            "rootStateEntity" : true,
+            "stateEntityParamName" : null,
+            "defaultStateEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86227b60-95fc-11f1-9766-9145df04a0d0"
+            },
+            "direction" : "FROM",
+            "maxLevel" : 1,
+            "fetchLastLevelOnly" : false,
+            "relationType" : "Contains",
+            "deviceTypes" : [ "TK4S_Controller" ]
+          }
+        },
+        "d0000006-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000006-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Tủ PLC Trung Tâm (ONSEN_PLC_MAIN - 16 DI / 16 DO)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "DEVICE",
+              "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+            }
+          }
+        },
+        "d0000101-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000101-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z01 (AST_COLD_POOL_28)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86227b60-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000102-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000102-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z02 (AST_COLD_POOL_1)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86251370-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000103-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000103-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z03 (AST_COLD_POOL_2)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "8627ab80-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000104-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000104-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z04 (AST_JACUZZI_35)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "8629ce60-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000105-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000105-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z05 (AST_HOT_POOL_40)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000106-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000106-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z06 (AST_SAUNA_DRY)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "862eb060-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000107-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000107-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z07 (AST_STEAM_BIG)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "8630d340-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000108-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000108-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z08 (AST_STEAM_SMALL)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "8632f620-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000109-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000109-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Nhiệt Độ Khu Vực Z09 (AST_SNOW_ROOM)",
+          "filter" : {
+            "type" : "singleEntity",
+            "resolveMultiple" : false,
+            "singleEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86351900-95fc-11f1-9766-9145df04a0d0"
+            }
+          }
+        },
+        "d0000007-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000007-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "Tất Cả 9 Khu Vực Vận Hành (All_Zone_Assets)",
+          "filter" : {
+            "type" : "assetType",
+            "resolveMultiple" : true,
+            "assetTypes" : [ "Onsen_Pool", "Sauna_Room", "Snow_Room" ],
+            "assetNameFilter" : ""
+          }
+        },
+        "68a058e2-fdda-8482-715b-3ae4a488568e" : {
+          "id" : "68a058e2-fdda-8482-715b-3ae4a488568e",
+          "alias" : "Toàn Bộ Thực Thể SCADA (9 Zone Assets + 20 Thiết Bị Trường)",
+          "filter" : {
+            "type" : "relationsQuery",
+            "resolveMultiple" : true,
+            "rootStateEntity" : false,
+            "stateEntityParamName" : null,
+            "defaultStateEntity" : null,
+            "rootEntity" : {
+              "entityType" : "ASSET",
+              "id" : "86186940-95fc-11f1-9766-9145df04a0d0"
+            },
+            "direction" : "FROM",
+            "maxLevel" : 3,
+            "fetchLastLevelOnly" : false,
+            "filters" : [ ]
+          }
+        },
+        "d0000021-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000021-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "5 Tủ Điện ADL400 (Status Dots)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "Power_Meter" ],
+            "deviceNameFilter" : "ONSEN_ADL400_"
+          }
+        },
+        "d0000022-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "d0000022-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "6 Bộ Nhiệt VX4 (Status Dots)",
+          "filter" : {
+            "type" : "deviceType",
+            "resolveMultiple" : true,
+            "deviceTypes" : [ "VX4_Controller" ],
+            "deviceNameFilter" : "ONSEN_VX4_"
+          }
+        },
+        "f4a00003-95fc-11f1-9766-9145df04a0d0" : {
+          "id" : "f4a00003-95fc-11f1-9766-9145df04a0d0",
+          "alias" : "All Power Meters",
+          "filter" : {
+            "type" : "entityName",
+            "resolveMultiple" : true,
+            "entityType" : "DEVICE",
+            "entityNameFilter" : "ONSEN_ADL400_"
+          }
+        }
+      },
+      "filters" : { },
+      "timewindow" : {
+        "displayValue" : "",
+        "selectedTab" : 0,
+        "realtime" : {
+          "realtimeType" : 1,
+          "interval" : 1000,
+          "timewindowMs" : 86400000,
+          "quickInterval" : "CURRENT_DAY"
+        },
+        "aggregation" : {
+          "type" : "NONE",
+          "limit" : 25000
+        }
+      },
+      "settings" : {
+        "stateControllerId" : "entity",
+        "showTitle" : false,
+        "showDashboardsSelect" : false,
+        "showEntitiesSelect" : false,
+        "showDashboardTimewindow" : true,
+        "showDashboardExport" : false,
+        "toolbarAlwaysOpen" : true,
+        "titleColor" : "#f8fafc"
+      }
+    },
+    "resources" : null,
+    "externalId" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}

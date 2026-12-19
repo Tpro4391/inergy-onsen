@@ -1,0 +1,113 @@
+{
+  "entityType" : "DEVICE",
+  "entity" : {
+    "additionalInfo" : null,
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "deviceData" : {
+      "configuration" : {
+        "type" : "DEFAULT",
+        "type" : "DEFAULT"
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "deviceProfileId" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "bad55590-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE",
+      "id" : "bbbfdca0-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "label" : "Bộ Nhiệt VX4 #13 - Bể Lạnh 2 (Z03)",
+    "name" : "ONSEN_VX4_13",
+    "softwareId" : null,
+    "type" : "VX4_Controller"
+  },
+  "credentials" : {
+    "credentialsId" : "DdAgTZt5idWWtvo1u05t",
+    "credentialsType" : "ACCESS_TOKEN",
+    "credentialsValue" : null
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "8627ab80-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "bbbfdca0-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 5210
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : true,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "active",
+      "lastUpdateTs" : 1797586837145,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "inactivityAlarmTime",
+      "lastUpdateTs" : 1797407707202,
+      "longValue" : 1797407707201,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastActivityTime",
+      "lastUpdateTs" : 1797646658234,
+      "longValue" : 1797646657028,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastConnectTime",
+      "lastUpdateTs" : 1797588747060,
+      "longValue" : 1797588747060,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "lastDisconnectTime",
+      "lastUpdateTs" : 1797588746909,
+      "longValue" : 1797588746909,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.101,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1797318493162,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.6665,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1797318493162,
+      "longValue" : null,
+      "strValue" : null
+    } ],
+    "SHARED_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ ]
+}

@@ -1,0 +1,479 @@
+{
+  "entityType" : "ASSET",
+  "entity" : {
+    "additionalInfo" : null,
+    "assetProfileId" : {
+      "entityType" : "ASSET_PROFILE",
+      "id" : "62ce71f0-95fc-11f1-9766-9145df04a0d0"
+    },
+    "customerId" : {
+      "entityType" : "CUSTOMER",
+      "id" : "fbe40de0-f921-11f1-afd5-5b506bd0c376"
+    },
+    "externalId" : null,
+    "id" : {
+      "entityType" : "ASSET",
+      "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    },
+    "label" : "Bể Nóng 40°C",
+    "name" : "AST_HOT_POOL_40",
+    "type" : "Onsen_Pool"
+  },
+  "relations" : [ {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "861d7250-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "ASSET",
+      "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 1614
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a3b0eba0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3384
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "a40721f0-d673-11f1-a6d9-970576ca9a33"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 3381
+  }, {
+    "additionalInfo" : null,
+    "from" : {
+      "entityType" : "ASSET",
+      "id" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    },
+    "to" : {
+      "entityType" : "DEVICE",
+      "id" : "bbd53960-f6db-11f1-afd5-5b506bd0c376"
+    },
+    "type" : "Contains",
+    "typeGroup" : "COMMON",
+    "version" : 5212
+  } ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ {
+      "booleanValue" : null,
+      "doubleValue" : 42.5,
+      "jsonValue" : null,
+      "key" : "H",
+      "lastUpdateTs" : 1793588718579,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 45.0,
+      "jsonValue" : null,
+      "key" : "HH",
+      "lastUpdateTs" : 1793588718579,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 38.0,
+      "jsonValue" : null,
+      "key" : "L",
+      "lastUpdateTs" : 1793588718579,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 35.0,
+      "jsonValue" : null,
+      "key" : "LL",
+      "lastUpdateTs" : 1793588718579,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 42.5,
+      "jsonValue" : null,
+      "key" : "alarm_H",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 45.0,
+      "jsonValue" : null,
+      "key" : "alarm_HH",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 38.0,
+      "jsonValue" : null,
+      "key" : "alarm_L",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 35.0,
+      "jsonValue" : null,
+      "key" : "alarm_LL",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "comm_status",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : null,
+      "strValue" : "ONLINE"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "diKeysJson",
+      "lastUpdateTs" : 1797404938525,
+      "longValue" : null,
+      "strValue" : "[\"DI_05_X4\"]"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_label",
+      "lastUpdateTs" : 1797404938525,
+      "longValue" : null,
+      "strValue" : "Bơm tuần hoàn"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_primary_status",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : null,
+      "strValue" : "RUNNING"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_running_count",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "di_total_count",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : 2,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "displayName",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "Bể nóng 40°C"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "errorReason",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : null,
+      "strValue" : ""
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.855539373820922,
+      "jsonValue" : null,
+      "key" : "latitude",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.5814529285691437,
+      "jsonValue" : null,
+      "key" : "longitude",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "meterLabel",
+      "lastUpdateTs" : 1793599528898,
+      "longValue" : null,
+      "strValue" : "ONSEN_ADL400_05, ONSEN_ADL400_06"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "navOrder",
+      "lastUpdateTs" : 1793324549177,
+      "longValue" : 5,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "online",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : 1,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "panelName",
+      "lastUpdateTs" : 1797404938525,
+      "longValue" : null,
+      "strValue" : "TỦ ĐIỆN BỂ 40 ĐỘ"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.3596301633045149,0.48943556654795023],[0.42687319884726227,0.48972425346826787],[0.4271133525456292,0.5551373457865911],[0.3597502401536984,0.5548480122787751]]",
+      "key" : "perimeter",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : "[[0.7,0.168],[0.82,0.168],[0.82,0.296],[0.7,0.296]]",
+      "key" : "perimeter_3d",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "primaryMachineLabel",
+      "lastUpdateTs" : 1797404938525,
+      "longValue" : null,
+      "strValue" : "Bơm tuần hoàn"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "PT100_CH01_BoiNong40"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Key2",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "PT100_CH11_CapNhiet_1"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "pt100Name",
+      "lastUpdateTs" : 1793599528898,
+      "longValue" : null,
+      "strValue" : "PT100_CH01_BoiNong40"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "quality",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : null,
+      "strValue" : "GOOD"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "scada_diagram_url",
+      "lastUpdateTs" : 1797584504924,
+      "longValue" : null,
+      "strValue" : "tb-image;/api/images/tenant/scada_z05_(1).webp"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "shortLabel",
+      "lastUpdateTs" : 1793324549177,
+      "longValue" : null,
+      "strValue" : "Bể Nóng 40"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_control_mode",
+      "lastUpdateTs" : 1793345607981,
+      "longValue" : null,
+      "strValue" : "Cụm Heatpump / Gia nhiệt trung tâm (3P) kết hợp Bơm tuần hoàn bể nóng (Pha A) và Bơm lọc khoáng (Pha B) đo qua METER_05 & METER_06. Tự động ngắt cấp nhiệt ngay khi vượt ngưỡng H."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "sop_thermal_criteria",
+      "lastUpdateTs" : 1793345607981,
+      "longValue" : null,
+      "strValue" : "Duy trì nhiệt độ khoáng nóng chuẩn Onsen 39.5°C – 40.5°C (Mục tiêu 40°C). Ngưỡng cảnh báo cao (H) và rất cao (HH) cần kiểm soát nghiêm ngặt để phòng chống bỏng cho khách tắm."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "status",
+      "lastUpdateTs" : 1793595045055,
+      "longValue" : null,
+      "strValue" : "RUNNING"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "summaryQuote",
+      "lastUpdateTs" : 1793345607981,
+      "longValue" : null,
+      "strValue" : "Bể khoáng nóng 40°C — Khu vực trọng điểm an toàn nhiệt, tuyệt đối không để nhiệt độ nước vượt ngưỡng gây bỏng."
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "targetTemp",
+      "lastUpdateTs" : 1793588718579,
+      "longValue" : null,
+      "strValue" : "40°C"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tempSourceMode",
+      "lastUpdateTs" : 1793599528898,
+      "longValue" : null,
+      "strValue" : "AUTO_PT100_FIRST"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 57.8,
+      "jsonValue" : null,
+      "key" : "temp_supply_1",
+      "lastUpdateTs" : 1793596703765,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 57.8,
+      "jsonValue" : null,
+      "key" : "temp_supply_2",
+      "lastUpdateTs" : 1793596642098,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 41.5,
+      "jsonValue" : null,
+      "key" : "temperature",
+      "lastUpdateTs" : 1793596703765,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "tk4sName",
+      "lastUpdateTs" : 1793599528898,
+      "longValue" : null,
+      "strValue" : "ONSEN_TK4S_01"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "watchItemsHtml",
+      "lastUpdateTs" : 1793345607981,
+      "longValue" : null,
+      "strValue" : "<li>Kiểm tra an toàn chống bỏng đầu ca: đối chiếu PT100_HOT_POOL_40 với nhiệt kế chuẩn tại bể.</li><li>Thử nghiệm rơ-le bảo vệ quá nhiệt độc lập (Thermostat cơ dự phòng ở 43°C).</li><li>Theo dõi công suất cụm gia nhiệt trên METER_05 & METER_06 trong khung giờ cao điểm.</li><li>Kiểm tra van cấp bù nước khoáng nóng và mực nước bể cân bằng.</li>"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.71,
+      "jsonValue" : null,
+      "key" : "xPos",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : 0.35,
+      "jsonValue" : null,
+      "key" : "yPos",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : null
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetId",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "862c6670-95fc-11f1-9766-9145df04a0d0"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneAssetName",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "AST_HOT_POOL_40"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneCode",
+      "lastUpdateTs" : 1793594565479,
+      "longValue" : null,
+      "strValue" : "Z05"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneLabel",
+      "lastUpdateTs" : 1793240384736,
+      "longValue" : null,
+      "strValue" : "Bể nóng 40°C (Z05)"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zoneTitle",
+      "lastUpdateTs" : 1793324549177,
+      "longValue" : null,
+      "strValue" : "Bể nóng 40°C"
+    }, {
+      "booleanValue" : null,
+      "doubleValue" : null,
+      "jsonValue" : null,
+      "key" : "zone_io_mapping_json",
+      "lastUpdateTs" : 1797404938525,
+      "longValue" : null,
+      "strValue" : "{\"zoneCode\": \"Z05\", \"assetName\": \"AST_HOT_POOL_40\", \"zoneTitle\": \"Bể nóng 40°C\", \"tempConfig\": {\"mode\": \"AUTO_PT100_FIRST\", \"pt100Primary\": \"PT100_CH01_BoiNong40\", \"pt100Secondary\": \"PT100_CH11_CapNhiet_1\", \"tk4sDevice\": \"NONE\", \"offsetC\": 0, \"maxDiffWarnC\": 2.5, \"vx4Device\": \"ONSEN_VX4_15\"}, \"meterDevice\": \"ONSEN_ADL400_05\", \"extraMeters\": [], \"machines\": [{\"id\": \"Z05_M01\", \"name\": \"Bơm lọc\", \"fullName\": \"Bơm lọc\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ 40 ĐỘ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_05\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z05_M02\", \"name\": \"Bơm tạo thác\", \"fullName\": \"Bơm tạo thác\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ 40 ĐỘ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_05\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z05_M03\", \"name\": \"Bơm tuần hoàn\", \"fullName\": \"Bơm tuần hoàn\", \"group\": \"Bơm\", \"panel\": \"TỦ ĐIỆN BỂ 40 ĐỘ\", \"statusMode\": \"DI\", \"diKey\": \"DI_05_X4\", \"doKey\": \"DO_06_Y5\", \"meterDevice\": \"ONSEN_ADL400_05\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}, {\"id\": \"Z05_M04\", \"name\": \"Đèn chiếu sáng\", \"fullName\": \"Đèn chiếu sáng\", \"group\": \"Chiếu sáng\", \"panel\": \"TỦ ĐIỆN BỂ 40 ĐỘ\", \"statusMode\": \"AI\", \"diKey\": \"NONE\", \"doKey\": \"NONE\", \"meterDevice\": \"ONSEN_ADL400_05\", \"phase\": \"UNKNOWN\", \"ratedKw\": null}], \"panelName\": \"TỦ ĐIỆN BỂ 40 ĐỘ\"}"
+    } ]
+  },
+  "calculatedFields" : [ ]
+}

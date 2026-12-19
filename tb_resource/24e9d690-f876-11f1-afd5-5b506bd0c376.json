@@ -1,0 +1,37 @@
+{
+  "entityType" : "TB_RESOURCE",
+  "entity" : {
+    "data" : "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyOCIgZmlsbD0iIzQ1MGEwYSIgc3Ryb2tlPSIjZWY0NDQ0IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjg3MTcxIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMzIgMTcgTDM3IDI4IEwzMiAzMiBMMjcgMjggWiBNNDcgMzIgTDM2IDM3IEwzMiAzMiBMMzYgMjcgWiBNMzIgNDcgTDI3IDM2IEwzMiAzMiBMMzcgMzYgWiBNMTcgMzIgTDI4IDI3IEwzMiAzMiBMMjggMzcgWiIgZmlsbD0iI2Y4NzE3MSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQiIGZpbGw9IiNmZWYyZjIiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjEyIiByPSI4IiBmaWxsPSIjZWY0NDQ0IiBzdHJva2U9IiM0NTBhMGEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjUyIiB5PSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSJib2xkIj4hPC90ZXh0Pgo8L3N2Zz4=",
+    "descriptor" : {
+      "mediaType" : "image/svg+xml",
+      "width" : 64,
+      "height" : 64,
+      "size" : 668,
+      "etag" : "be3441fb9003a918b4ea453da606dd170080cdd51bac7677ec022b6ef8dc9f8e",
+      "previewDescriptor" : {
+        "mediaType" : "image/svg+xml",
+        "width" : 64,
+        "height" : 64,
+        "size" : 668,
+        "etag" : "be3441fb9003a918b4ea453da606dd170080cdd51bac7677ec022b6ef8dc9f8e"
+      }
+    },
+    "etag" : "be3441fb9003a918b4ea453da606dd170080cdd51bac7677ec022b6ef8dc9f8e",
+    "externalId" : null,
+    "fileName" : "ami_pump_fault.svg",
+    "id" : {
+      "entityType" : "TB_RESOURCE",
+      "id" : "24e9d690-f876-11f1-afd5-5b506bd0c376"
+    },
+    "link" : "/api/images/tenant/ami_pump_fault.svg",
+    "name" : "ami_pump_fault",
+    "preview" : null,
+    "public" : true,
+    "publicLink" : "/api/images/public/A5AKpYQjDeSrlknD6gYsaFKC24FJcQzb",
+    "publicResourceKey" : "A5AKpYQjDeSrlknD6gYsaFKC24FJcQzb",
+    "resourceKey" : "ami_pump_fault.svg",
+    "resourceSubType" : "IMAGE",
+    "resourceType" : "IMAGE",
+    "title" : "ami_pump_fault"
+  }
+}

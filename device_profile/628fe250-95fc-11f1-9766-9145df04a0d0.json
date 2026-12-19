@@ -1,0 +1,187 @@
+{
+  "entityType" : "DEVICE_PROFILE",
+  "entity" : {
+    "default" : false,
+    "defaultDashboardId" : null,
+    "defaultEdgeRuleChainId" : null,
+    "defaultQueueName" : null,
+    "defaultRuleChainId" : null,
+    "description" : "Default device profile",
+    "externalId" : null,
+    "firmwareId" : null,
+    "id" : {
+      "entityType" : "DEVICE_PROFILE",
+      "id" : "628fe250-95fc-11f1-9766-9145df04a0d0"
+    },
+    "image" : null,
+    "name" : "Power_Meter",
+    "profileData" : {
+      "alarms" : null,
+      "configuration" : {
+        "type" : "DEFAULT"
+      },
+      "provisionConfiguration" : {
+        "type" : "DISABLED",
+        "provisionDeviceSecret" : null
+      },
+      "transportConfiguration" : {
+        "type" : "DEFAULT"
+      }
+    },
+    "provisionDeviceKey" : null,
+    "provisionType" : "DISABLED",
+    "softwareId" : null,
+    "transportType" : "DEFAULT",
+    "type" : "DEFAULT"
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ {
+    "additionalInfo" : null,
+    "configuration" : {
+      "type" : "ALARM",
+      "arguments" : {
+        "active" : {
+          "defaultValue" : "true",
+          "refEntityKey" : {
+            "key" : "active",
+            "scope" : "SERVER_SCOPE",
+            "type" : "ATTRIBUTE"
+          }
+        },
+        "comm" : {
+          "defaultValue" : "ONLINE",
+          "refEntityKey" : {
+            "key" : "comm_status",
+            "type" : "TS_LATEST"
+          }
+        }
+      },
+      "clearRule" : {
+        "alarmDetails" : null,
+        "condition" : {
+          "type" : "SIMPLE",
+          "expression" : {
+            "type" : "TBEL",
+            "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"ONLINE\") && !String.valueOf(active).equals(\"false\");"
+          },
+          "schedule" : null
+        },
+        "dashboardId" : null
+      },
+      "createRules" : {
+        "MAJOR" : {
+          "alarmDetails" : "Thiết bị mất kết nối (RS485/Modbus hoặc gateway) liên tục quá 30 giây",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"OFFLINE\") || String.valueOf(active).equals(\"false\");"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 30
+            }
+          },
+          "dashboardId" : null
+        }
+      },
+      "output" : null,
+      "propagate" : false,
+      "propagateRelationTypes" : [ ],
+      "propagateToOwner" : false,
+      "propagateToTenant" : false
+    },
+    "configurationVersion" : 0,
+    "debugSettings" : null,
+    "name" : "Mất kết nối thiết bị",
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "a9597c60-95fb-11f1-9766-9145df04a0d0"
+    },
+    "type" : "ALARM"
+  }, {
+    "additionalInfo" : null,
+    "configuration" : {
+      "type" : "ALARM",
+      "arguments" : {
+        "comm" : {
+          "defaultValue" : "ONLINE",
+          "refEntityKey" : {
+            "key" : "comm_status",
+            "type" : "TS_LATEST"
+          }
+        },
+        "va" : {
+          "defaultValue" : "230",
+          "refEntityKey" : {
+            "key" : "Voltage_A",
+            "type" : "TS_LATEST"
+          }
+        },
+        "vb" : {
+          "defaultValue" : "230",
+          "refEntityKey" : {
+            "key" : "Voltage_B",
+            "type" : "TS_LATEST"
+          }
+        },
+        "vc" : {
+          "defaultValue" : "230",
+          "refEntityKey" : {
+            "key" : "Voltage_C",
+            "type" : "TS_LATEST"
+          }
+        }
+      },
+      "clearRule" : {
+        "alarmDetails" : null,
+        "condition" : {
+          "type" : "SIMPLE",
+          "expression" : {
+            "type" : "TBEL",
+            "expression" : "return va >= 190 && vb >= 190 && vc >= 190;"
+          },
+          "schedule" : null
+        },
+        "dashboardId" : null
+      },
+      "createRules" : {
+        "MAJOR" : {
+          "alarmDetails" : "Có pha điện áp dưới 190V (mất pha / thấp áp). Không xét lệch dòng pha.",
+          "condition" : {
+            "type" : "DURATION",
+            "expression" : {
+              "type" : "TBEL",
+              "expression" : "return String.valueOf(comm).equalsIgnoreCase(\"ONLINE\") && (va < 190 || vb < 190 || vc < 190);"
+            },
+            "schedule" : null,
+            "unit" : "SECONDS",
+            "value" : {
+              "dynamicValueArgument" : null,
+              "staticValue" : 10
+            }
+          },
+          "dashboardId" : null
+        }
+      },
+      "output" : null,
+      "propagate" : false,
+      "propagateRelationTypes" : [ ],
+      "propagateToOwner" : false,
+      "propagateToTenant" : false
+    },
+    "configurationVersion" : 0,
+    "debugSettings" : null,
+    "name" : "Thấp áp / Mất pha",
+    "tenantId" : {
+      "entityType" : "TENANT",
+      "id" : "a9597c60-95fb-11f1-9766-9145df04a0d0"
+    },
+    "type" : "ALARM"
+  } ]
+}

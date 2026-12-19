@@ -1,0 +1,777 @@
+{
+  "entityType" : "WIDGET_TYPE",
+  "entity" : {
+    "id" : {
+      "entityType" : "WIDGET_TYPE",
+      "id" : "b8afd930-f86a-11f1-afd5-5b506bd0c376"
+    },
+    "fqn" : "amitech.sidebar_menu_v2",
+    "name" : "Sidebar menu v2 (Inergy)",
+    "deprecated" : false,
+    "scada" : false,
+    "descriptor" : {
+      "type" : "static",
+      "sizeX" : 1,
+      "sizeY" : 8,
+      "resources" : [ ],
+      "templateHtml" : "<div class=\"tb-sm\"\n     [class.tb-sm--collapsed]=\"view?.collapsed\"\n     [class.tb-sm--open]=\"!view?.collapsed || view?.peek\"\n     [class.tb-sm--overlay]=\"view?.overlay\"\n     [class.tb-sm--dark]=\"view?.dark\"\n     [class.tb-sm--fill]=\"view?.fill\"\n     [class.tb-sm--marker]=\"view?.marker\"\n     [class.tb-sm--bar]=\"view?.barOnly\"\n     [class.tb-sm--toggle-bottom]=\"view?.toggleBottom\"\n     [class.tb-sm--h]=\"view?.horizontal\"\n     [ngClass]=\"view?.alignClass\"\n     [ngStyle]=\"view?.vars\"\n     (mouseenter)=\"enterRoot()\" (mouseleave)=\"leaveRoot()\">\n\n    <nav class=\"tb-sm__panel\" [ngStyle]=\"view?.panelStyle\">\n        <div class=\"tb-sm__head\" *ngIf=\"view?.showToggle\">\n            <button type=\"button\" class=\"tb-sm__toggle\" (click)=\"toggle($event)\"\n                    [attr.title]=\"view?.toggleTitle\" [attr.aria-label]=\"view?.toggleTitle\">\n                <tb-icon class=\"tb-sm__icon\">{{ view?.toggleIcon }}</tb-icon>\n                <span class=\"tb-sm__label tb-sm__title\" [ngStyle]=\"view?.labelStyle\" *ngIf=\"view?.title\">{{ view?.title }}</span>\n            </button>\n        </div>\n\n        <button type=\"button\" class=\"tb-sm__arrow\" *ngIf=\"view?.scrollBack\" (click)=\"nudge(-1, $event)\" [attr.aria-label]=\"view?.txtBack\">\n            <tb-icon class=\"tb-sm__arrow-icon\">chevron_left</tb-icon>\n        </button>\n\n        <div class=\"tb-sm__track\" (scroll)=\"onTrackScroll()\"\n             [class.tb-sm__track--fade-start]=\"view?.scrollBack && !view?.scrollForward\"\n             [class.tb-sm__track--fade-end]=\"view?.scrollForward && !view?.scrollBack\"\n             [class.tb-sm__track--fade-both]=\"view?.scrollBack && view?.scrollForward\">\n            <button type=\"button\" class=\"tb-sm__item\"\n                    *ngFor=\"let item of view?.items\"\n                    [class.tb-sm__item--active]=\"item.active\"\n                    [class.tb-sm__item--restricted]=\"item.restricted\"\n                    [attr.title]=\"view?.nativeTitle ? item.label : null\"\n                    [attr.aria-label]=\"item.ariaLabel\"\n                    [attr.aria-current]=\"item.active ? 'page' : null\"\n                    (mouseenter)=\"showFlyout(item.index, $event)\"\n                    (click)=\"go(item.index, $event)\">\n                <span class=\"tb-sm__ico\" [class.tb-sm__ico--badge]=\"item.badge\">\n                    <tb-icon class=\"tb-sm__icon\" *ngIf=\"item.icon\">{{ item.icon }}</tb-icon>\n                    <span class=\"tb-sm__abbr\" *ngIf=\"!item.icon\">{{ item.abbr }}</span>\n                    <span class=\"tb-sm__badge\" *ngIf=\"item.badge\">{{ item.badge }}</span>\n                </span>\n                <span class=\"tb-sm__label\" [ngStyle]=\"view?.labelStyle\">{{ item.label }}</span>\n            </button>\n            <div class=\"tb-sm__empty\" *ngIf=\"view?.empty\">{{ view?.message }}</div>\n        </div>\n\n        <button type=\"button\" class=\"tb-sm__arrow\" *ngIf=\"view?.scrollForward\" (click)=\"nudge(1, $event)\" [attr.aria-label]=\"view?.txtForward\">\n            <tb-icon class=\"tb-sm__arrow-icon\">chevron_right</tb-icon>\n        </button>\n\n        <div class=\"tb-sm__foot\" *ngIf=\"view?.themeSwitch || view?.lang\">\n            <button type=\"button\" class=\"tb-sm__toggle tb-sm__theme\" role=\"switch\" *ngIf=\"view?.themeSwitch\"\n                    [attr.aria-checked]=\"view?.themeOn\" [attr.title]=\"view?.themeLabel\"\n                    (click)=\"toggleTheme($event)\">\n                <tb-icon class=\"tb-sm__icon\">{{ view?.themeIcon }}</tb-icon>\n                <span class=\"tb-sm__label\" [ngStyle]=\"view?.labelStyle\">{{ view?.themeLabel }}</span>\n                <span class=\"tb-sm__switch\" [class.tb-sm__switch--on]=\"view?.themeOn\"><i></i></span>\n            </button>\n            <button type=\"button\" class=\"tb-sm__item tb-sm__lang\" *ngIf=\"view?.lang\" (click)=\"switchLang($event)\"\n                    [attr.title]=\"view?.lang?.title\" [attr.aria-label]=\"view?.lang?.title\">\n                <span class=\"tb-sm__abbr tb-sm__lang-code\">{{ view?.lang?.code }}</span>\n                <span class=\"tb-sm__label\" [ngStyle]=\"view?.labelStyle\">{{ view?.lang?.label }}</span>\n                <tb-icon class=\"tb-sm__lang-icon\">translate</tb-icon>\n            </button>\n        </div>\n    </nav>\n\n    <button type=\"button\" class=\"tb-sm__flyout\" *ngIf=\"view?.flyout\"\n            [class.tb-sm__flyout--active]=\"view?.flyout?.active\"\n            [ngStyle]=\"view?.flyout?.style\"\n            (click)=\"go(view?.flyout?.index, $event)\"\n            (mouseleave)=\"hideFlyout()\">\n        <span class=\"tb-sm__ico\" [class.tb-sm__ico--badge]=\"view?.flyout?.badge\">\n            <tb-icon class=\"tb-sm__icon\" *ngIf=\"view?.flyout?.icon\">{{ view?.flyout?.icon }}</tb-icon>\n            <span class=\"tb-sm__abbr\" *ngIf=\"!view?.flyout?.icon\">{{ view?.flyout?.abbr }}</span>\n            <span class=\"tb-sm__badge\" *ngIf=\"view?.flyout?.badge\">{{ view?.flyout?.badge }}</span>\n        </span>\n        <span class=\"tb-sm__flyout-label\" [ngStyle]=\"view?.labelStyle\">{{ view?.flyout?.label }}</span>\n    </button>\n</div>\n",
+      "templateCss" : ".tb-sm {\n    position: relative;\n    width: 100%;\n    height: 100%;\n    box-sizing: border-box;\n    font-family: Roboto, \"Helvetica Neue\", sans-serif;\n}\n\n.tb-sm *,\n.tb-sm *::before {\n    box-sizing: border-box;\n}\n\n/* ---------- khung menu ---------- */\n\n.tb-sm__panel {\n    position: absolute;\n    top: 0;\n    left: 0;\n    bottom: 0;\n    width: 100%;\n    z-index: 2;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n    background: var(--sm-bg);\n    color: var(--sm-text);\n    border: 1px solid var(--sm-border);\n    border-radius: var(--sm-radius);\n    box-shadow: var(--sm-shadow);\n    transition: width .22s ease, box-shadow .22s ease, background-color .2s ease;\n}\n\n.tb-sm--overlay .tb-sm__panel {\n    box-shadow: var(--sm-overlay-shadow);\n}\n\n.tb-sm__head {\n    flex: 0 0 auto;\n    padding: var(--sm-inset);\n    border-bottom: 1px solid var(--sm-divider);\n}\n\n.tb-sm--toggle-bottom .tb-sm__head {\n    order: 2;\n    border-bottom: 0;\n    border-top: 1px solid var(--sm-divider);\n}\n\n.tb-sm__track {\n    flex: 1 1 auto;\n    min-height: 0;\n    display: flex;\n    flex-direction: column;\n    gap: var(--sm-gap);\n    padding: var(--sm-inset);\n    overflow-x: hidden;\n    overflow-y: auto;\n    scrollbar-width: thin;\n    scrollbar-color: var(--sm-divider) transparent;\n}\n\n.tb-sm__track::-webkit-scrollbar {\n    width: 4px;\n}\n\n.tb-sm__track::-webkit-scrollbar-thumb {\n    background: var(--sm-divider);\n    border-radius: 4px;\n}\n\n/* ---------- mục menu ---------- */\n\n.tb-sm__item,\n.tb-sm__toggle,\n.tb-sm__flyout {\n    position: relative;\n    flex: 0 0 auto;\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    width: 100%;\n    height: var(--sm-item-h);\n    min-height: var(--sm-item-h);\n    margin: 0;\n    padding: 0 14px 0 var(--sm-pad);\n    overflow: hidden;\n    border: 0;\n    border-radius: var(--sm-item-radius);\n    background: transparent;\n    color: inherit;\n    font: inherit;\n    text-align: left;\n    white-space: nowrap;\n    text-shadow: var(--sm-glow);\n    cursor: pointer;\n    outline: none;\n    -webkit-tap-highlight-color: transparent;\n    transition: background-color .15s ease, color .15s ease;\n}\n\n.tb-sm__item:hover,\n.tb-sm__toggle:hover {\n    background: var(--sm-hover);\n}\n\n.tb-sm__item:focus-visible,\n.tb-sm__toggle:focus-visible,\n.tb-sm__flyout:focus-visible {\n    box-shadow: inset 0 0 0 2px var(--sm-accent);\n}\n\n/* đang mở: tô nền */\n.tb-sm--fill .tb-sm__item--active,\n.tb-sm--fill .tb-sm__item--active:hover {\n    background: var(--sm-active-bg);\n    color: var(--sm-active-text);\n    text-shadow: var(--sm-active-glow);\n}\n\n/* đang mở: chỉ đổi màu chữ + vạch */\n.tb-sm--bar .tb-sm__item--active,\n.tb-sm--bar .tb-sm__item--active:hover {\n    background: var(--sm-hover);\n    color: var(--sm-accent);\n    text-shadow: var(--sm-active-glow);\n}\n\n/* vạch đánh dấu bên trái */\n.tb-sm--marker .tb-sm__item--active::before,\n.tb-sm--marker .tb-sm__flyout--active::before {\n    content: '';\n    position: absolute;\n    left: 0;\n    top: 22%;\n    bottom: 22%;\n    width: 3px;\n    border-radius: 0 3px 3px 0;\n    background: var(--sm-accent);\n    box-shadow: var(--sm-accent-glow);\n}\n\n.tb-sm__icon,\n.tb-sm__abbr {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: var(--sm-icon);\n    height: var(--sm-icon);\n    font-size: var(--sm-icon);\n    line-height: var(--sm-icon);\n}\n\n.tb-sm__ico {\n    position: relative;\n    flex: 0 0 auto;\n    display: inline-flex;\n}\n\n/* số cảnh báo trên đầu icon */\n.tb-sm__badge {\n    position: absolute;\n    top: -7px;\n    left: calc(var(--sm-icon) - 11px);\n    min-width: 17px;\n    height: 17px;\n    padding: 0 4px;\n    border-radius: 9px;\n    background: var(--sm-badge-bg);\n    color: var(--sm-badge-text);\n    box-shadow: 0 0 0 2px var(--sm-bg);\n    font-family: Roboto, \"Helvetica Neue\", sans-serif;\n    font-size: 10.5px;\n    font-weight: 700;\n    font-style: normal;\n    line-height: 17px;\n    letter-spacing: 0;\n    text-align: center;\n    text-shadow: none;\n    white-space: nowrap;\n    pointer-events: none;\n    z-index: 1;\n}\n\n/* đang hiện tên: chừa chỗ để số không đè lên chữ */\n.tb-sm--open .tb-sm__ico--badge,\n.tb-sm__flyout .tb-sm__ico--badge {\n    margin-right: 8px;\n}\n\n.tb-sm__abbr {\n    font-size: calc(var(--sm-icon) * 0.58);\n    font-weight: 700;\n    letter-spacing: .02em;\n}\n\n.tb-sm__label {\n    flex: 1 1 auto;\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    opacity: 1;\n    transition: opacity .16s ease .06s;\n}\n\n.tb-sm__title {\n    font-weight: 700 !important;\n    letter-spacing: .06em;\n    text-transform: uppercase;\n}\n\n/* thu gọn: chỉ còn icon */\n.tb-sm--collapsed:not(.tb-sm--open) .tb-sm__label {\n    opacity: 0;\n    transition: none;\n    pointer-events: none;\n}\n\n.tb-sm__empty {\n    padding: 8px 4px;\n    font-size: 12px;\n    line-height: 1.4;\n    white-space: normal;\n    opacity: .7;\n}\n\n/* ---------- tên hiện ra khi di chuột (chế độ thu gọn) ---------- */\n\n.tb-sm__flyout {\n    position: absolute;\n    z-index: 20;\n    width: max-content;\n    max-width: 440px;\n    padding-right: 20px;\n    border: 1px solid var(--sm-border);\n    color: var(--sm-text);\n    background: linear-gradient(var(--sm-hover), var(--sm-hover)), var(--sm-bg);\n    box-shadow: var(--sm-overlay-shadow);\n}\n\n.tb-sm--fill .tb-sm__flyout--active {\n    color: var(--sm-active-text);\n    background: linear-gradient(var(--sm-active-bg), var(--sm-active-bg)), var(--sm-bg);\n    text-shadow: var(--sm-active-glow);\n}\n\n.tb-sm--bar .tb-sm__flyout--active {\n    color: var(--sm-accent);\n    text-shadow: var(--sm-active-glow);\n}\n\n.tb-sm__flyout-label {\n    white-space: nowrap;\n}\n\n/* mục bị giới hạn theo user: chỉ thấy (mờ, gạch chéo) khi đang sửa dashboard */\n.tb-sm__item--restricted {\n    opacity: .45;\n    background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--sm-divider) 6px 8px);\n}\n\n/* =====================================================\n   MENU NGANG\n   ===================================================== */\n\n.tb-sm--h .tb-sm__panel {\n    flex-direction: row;\n    align-items: stretch;\n}\n\n.tb-sm--h .tb-sm__head {\n    display: flex;\n    align-items: center;\n    border-bottom: 0;\n    border-right: 1px solid var(--sm-divider);\n}\n\n.tb-sm--h.tb-sm--toggle-bottom .tb-sm__head {\n    order: 3;\n    border-top: 0;\n    border-right: 0;\n    border-left: 1px solid var(--sm-divider);\n}\n\n.tb-sm--h .tb-sm__track {\n    flex-direction: row;\n    align-items: center;\n    min-width: 0;\n    overflow-x: auto;\n    overflow-y: hidden;\n    scroll-behavior: smooth;\n    scrollbar-width: none;\n}\n\n.tb-sm--h .tb-sm__track::-webkit-scrollbar {\n    display: none;\n}\n\n.tb-sm--h .tb-sm__item,\n.tb-sm--h .tb-sm__toggle,\n.tb-sm--h .tb-sm__flyout {\n    width: auto;\n    height: min(var(--sm-item-h), 100%);\n    min-height: 0;\n    gap: 8px;\n    padding: 0 18px 0 16px;\n}\n\n.tb-sm--h .tb-sm__item {\n    flex: 0 0 auto;\n    justify-content: center;\n}\n\n.tb-sm--h .tb-sm__label {\n    flex: 0 1 auto;\n}\n\n/* căn hàng các mục (dùng margin auto để vẫn cuộn được khi tràn) */\n.tb-sm--align-center .tb-sm__item:first-of-type { margin-left: auto; }\n.tb-sm--align-center .tb-sm__item:last-of-type { margin-right: auto; }\n.tb-sm--align-end .tb-sm__item:first-of-type { margin-left: auto; }\n.tb-sm--align-stretch .tb-sm__item { flex: 1 0 auto; }\n\n/* chỉ icon: nút vuông, ẩn tên */\n.tb-sm--h.tb-sm--collapsed .tb-sm__item,\n.tb-sm--h.tb-sm--collapsed .tb-sm__toggle {\n    padding: 0 calc((var(--sm-item-h) - var(--sm-icon)) / 2);\n}\n\n.tb-sm--h.tb-sm--collapsed .tb-sm__label {\n    display: none;\n}\n\n.tb-sm--h .tb-sm__flyout {\n    padding-left: calc((var(--sm-item-h) - var(--sm-icon)) / 2);\n}\n\n/* vạch đánh dấu nằm dưới chân mục */\n.tb-sm--h.tb-sm--marker .tb-sm__item--active::before,\n.tb-sm--h.tb-sm--marker .tb-sm__flyout--active::before {\n    left: 16%;\n    right: 16%;\n    top: auto;\n    bottom: 0;\n    width: auto;\n    height: 3px;\n    border-radius: 3px 3px 0 0;\n}\n\n.tb-sm__arrow {\n    flex: 0 0 auto;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 28px;\n    padding: 0;\n    border: 0;\n    background: transparent;\n    color: var(--sm-text);\n    cursor: pointer;\n}\n\n.tb-sm__arrow:hover {\n    background: var(--sm-hover);\n}\n\n.tb-sm__arrow-icon {\n    font-size: 22px;\n    width: 22px;\n    height: 22px;\n    line-height: 22px;\n}\n\n/* mờ dần ở mép khi còn mục bị khuất */\n.tb-sm--h .tb-sm__track--fade-end {\n    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);\n    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);\n}\n\n.tb-sm--h .tb-sm__track--fade-start {\n    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);\n    mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);\n}\n\n.tb-sm--h .tb-sm__track--fade-both {\n    -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);\n    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);\n}\n\n/* =====================================================\n   CÔNG TẮC SÁNG / TỐI (cuối menu)\n   ===================================================== */\n\n.tb-sm__foot {\n    flex: 0 0 auto;\n    order: 5;\n    padding: var(--sm-inset);\n    border-top: 1px solid var(--sm-divider);\n}\n\n.tb-sm--h .tb-sm__foot {\n    display: flex;\n    align-items: center;\n    border-top: 0;\n    border-left: 1px solid var(--sm-divider);\n}\n\n.tb-sm__theme .tb-sm__label {\n    flex: 1 1 auto;\n}\n\n.tb-sm__switch {\n    position: relative;\n    flex: 0 0 auto;\n    width: 34px;\n    height: 18px;\n    border-radius: 9px;\n    background: var(--sm-divider);\n    transition: background-color .2s ease;\n}\n\n.tb-sm__switch i {\n    position: absolute;\n    top: 2px;\n    left: 2px;\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: var(--sm-bg);\n    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);\n    transition: transform .2s ease;\n}\n\n.tb-sm__switch--on {\n    background: var(--sm-accent);\n    box-shadow: var(--sm-accent-glow);\n}\n\n.tb-sm__switch--on i {\n    transform: translateX(16px);\n}\n\n/* thu gọn: chỉ còn icon mặt trời / mặt trăng */\n.tb-sm--collapsed:not(.tb-sm--open) .tb-sm__switch {\n    display: none;\n}\n\n.tb-sm--h.tb-sm--collapsed .tb-sm__theme .tb-sm__label {\n    display: none;\n}\n\n\n/* ---------- nút đổi ngôn ngữ EN / VI ---------- */\n\n.tb-sm__foot {\n    display: flex;\n    flex-direction: column;\n    gap: var(--sm-gap);\n}\n\n.tb-sm--h .tb-sm__foot {\n    flex-direction: row;\n}\n\n.tb-sm__lang-code {\n    border: 1.5px solid currentColor;\n    border-radius: 5px;\n    font-size: calc(var(--sm-icon) * 0.5);\n    height: calc(var(--sm-icon) * 0.82);\n    line-height: 1;\n}\n\n.tb-sm__lang-icon {\n    flex: 0 0 auto;\n    font-size: 18px;\n    width: 18px;\n    height: 18px;\n    line-height: 18px;\n    opacity: .7;\n}\n\n.tb-sm--collapsed:not(.tb-sm--open) .tb-sm__lang-icon {\n    opacity: 0;\n}\n\n.tb-sm--h.tb-sm--collapsed .tb-sm__lang-icon,\n.tb-sm--h.tb-sm--collapsed .tb-sm__lang .tb-sm__label {\n    display: none;\n}\n",
+      "controllerScript" : "/* ==== iNergy i18n v2 (dùng chung cho các widget Inergy — đừng sửa riêng ở từng widget) ====\n * Ngôn ngữ: nếu iNergy có tiếng Việt (translate.getLangs() có vi_*) → theo ngôn ngữ của user\n * (Profile → Language); nếu không → theo lựa chọn nút EN/VI trên menu (localStorage 'inergy.lang',\n * đồng bộ vào user.additionalInfo.inergyLang). Mặc định: tiếng Việt.\n * __t('chuỗi tiếng Việt', {a: 1}) → bản dịch (EN) hoặc chính chuỗi đó (VI); {a} được thay.\n * __n(v, d) → định dạng số theo ngôn ngữ (VI 1.543,25 · EN 1,543.25), d chữ số thập phân.\n * v2: __L.page() — dịch chữ của widget hệ thống trên cùng trang (tiêu đề, nhãn cột, tooltip…) khi chọn English,\n *     tự chạy khi có widget Inergy trên trang; __L.scope(el, dictVi) — dịch EN→VI trong một khung widget gốc tiếng Anh. */\nvar __L = (function () {\n    var KEY = 'inergy.lang';\n    var fixed = null;\n    function ctx() { try { return (typeof self !== 'undefined' && self && self.ctx) || null; } catch (e) { return null; } }\n    function cache(v) { try { if (v) { window.localStorage.setItem(KEY, v); } return window.localStorage.getItem(KEY); } catch (e) { return null; } }\n    function tbVi(tr) { try { var l = (tr && tr.getLangs && tr.getLangs()) || []; for (var i = 0; i < l.length; i++) { if (/^vi/i.test(l[i])) { return l[i]; } } } catch (e) {} return null; }\n    function detect() {\n        if (fixed) { return fixed; }\n        var c = ctx(), tr = c && c.translate;\n        if (c) {\n            var v = null, cur = '';\n            try { cur = (tr && (tr.currentLang || tr.defaultLang)) || ''; } catch (e) {}\n            if (tr && tbVi(tr) && cur) { v = /^vi/i.test(cur) ? 'vi' : 'en'; cache(v); }\n            else { var s = cache(); v = (s === 'en' || s === 'vi') ? s : 'vi'; }\n            fixed = v;\n            if (v === 'en') { setTimeout(function () { api.page(); }, 300); }\n            return v;\n        }\n        var s2 = cache();\n        return (s2 === 'en' || s2 === 'vi') ? s2 : 'vi';\n    }\n    var dict = {};\n    /* nhãn dùng chung (tên cột, nhãn key, tiêu đề widget hệ thống trên các dashboard) */\n    var COMMON = {\n        'Tên': 'Name', 'Nhãn': 'Label', 'Loại': 'Type', 'Bộ phận': 'Department', 'Cấp cha': 'Parent', 'Tủ cấp trên': 'Upstream panel',\n        'Mã buồng': 'Stall code', 'Báo hỏng': 'Broken', 'Tên buồng': 'Stall name', 'Kết nối': 'Connection', 'Nhiệt độ': 'Temperature',\n        'Khoảng cách': 'Distance', 'Khoảng cách thô': 'Raw distance', 'Khoảng cách hiệu chuẩn': 'Calibrated distance', 'Chất lượng tín hiệu': 'Signal quality',\n        'Có người': 'Occupied', 'Trống': 'Vacant', 'Trạng thái': 'Status', 'Thời gian trạng thái': 'Status time', 'Ngưỡng': 'Threshold',\n        'Ngưỡng có người': 'Occupancy threshold', 'Chọn WC': 'Select WC', 'Lọc': 'Filter', 'Bộ lọc': 'Filter', 'Tất cả': 'All', '(Trống)': '(Blank)',\n        'thiết bị': 'devices', 'Chế độ nền tối': 'Dark mode', 'Danh sách buồng vệ sinh': 'Restroom stall list', 'Số lần sử dụng': 'Number of uses',\n        'Tổng thời gian sử dụng': 'Total time in use', 'Tổng thời gian trống': 'Total vacant time', 'Tỷ lệ': 'Rate', 'Giải lao': 'Break', 'Giờ ăn ca': 'Meal break',\n        'Nam': 'Male', 'Nữ': 'Female', 'Nữ (FEMALE)': 'Female', 'Nam (MALE)': 'Male', 'Ngưỡng lưu lượng cao': 'High flow threshold',\n        'Ngưỡng Áp suất thấp': 'Low pressure threshold', 'Ngưỡng áp suất cao': 'High pressure threshold',\n        'Ngưỡng cảnh báo sử dụng tối đa 1 ngày': 'Max daily consumption alarm threshold', 'Ngưỡng cảnh báo khí dùng tôi đa 1 ngày': 'Max daily air consumption alarm threshold',\n        'NHÀ VỆ SINH DMVN': 'DMVN RESTROOMS', 'Lọc data': 'Data filter', 'xem chi tiết': 'view details', 'chọn': 'select',\n        'Chưa phân nhóm': 'Ungrouped', 'Nhánh sau MDB': 'Branches after MDB', 'Cân bằng điện theo cấp': 'Electricity balance by level',\n        'Energy balance điện': 'Electricity energy balance', 'Bảng phân tích sử dụng nước sạch': 'Clean water usage analysis',\n        'Bảng phân tích sử dụng khí nén': 'Compressed air usage analysis', 'Bảng phân tích sử dụng gas': 'Gas usage analysis',\n        'Báo cáo nhà vệ sinh (WC)': 'Restroom (WC) report', 'Dây chuyền sản xuất': 'Production lines', 'SCADA hệ thống điện': 'Power system SCADA',\n        'Tổng quan năng lượng hôm nay': \"Today's energy overview\", 'Phát thải CO₂ hôm nay': 'CO₂ emissions today', 'Mua từ lưới': 'Bought from grid',\n        'Phát lên lưới': 'Exported to grid', 'từ Solar': 'from solar', 'Tải': 'Load', 'Trạm 1': 'Station 1', 'Trạm 2': 'Station 2', 'Trạm 3': 'Station 3',\n        'Trạm 4': 'Station 4', 'Trạm 5': 'Station 5', 'Trạm DC': 'DC station', 'Trạm điện': 'Station', 'Trạm / Gateway': 'Station / Gateway',\n        'Mã buồng:': 'Stall code:', 'Báo hỏng:': 'Broken:', 'Loại:': 'Type:', 'Trạng thái:': 'Status:', 'Nhiệt độ:': 'Temperature:', 'Khoảng cách:': 'Distance:'\n    };\n    for (var ck in COMMON) { if (Object.prototype.hasOwnProperty.call(COMMON, ck)) { dict[ck] = COMMON[ck]; } }\n    var PAGE_RE = [\n        [/^Chi tiết (.+)$/, 'Details $1'],\n        [/^Tỷ lệ sử dụng (.+?)(?: \\(Usage rate\\))?$/, 'Usage rate $1'],\n        [/^Giải lao (.+)$/, 'Break $1'],\n        [/^Ăn ca (.+)$/, 'Meal $1']\n    ];\n    var VIRE = /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵĐ]/i;\n    var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, CODE: 1, PRE: 1 };\n    /* dịch một khung DOM theo từ điển (khớp nguyên văn sau khi bỏ khoảng trắng 2 đầu) + mẫu regex; theo dõi thay đổi */\n    function domTranslator(root, D, RE, test) {\n        function tr(s) {\n            var t = s.trim();\n            if (!t || (test && !test.test(t))) { return null; }\n            var r = Object.prototype.hasOwnProperty.call(D, t) ? D[t] : null;\n            if (r === null && RE) { for (var i = 0; i < RE.length; i++) { if (RE[i][0].test(t)) { r = t.replace(RE[i][0], RE[i][1]); break; } } }\n            return r === null ? null : s.replace(t, r);\n        }\n        function skip(el) {\n            for (var e = el; e && e !== root; e = e.parentElement) {\n                if (SKIP_TAGS[e.tagName] || e.isContentEditable || (e.classList && (e.classList.contains('ace_editor') || e.classList.contains('CodeMirror')))) { return true; }\n            }\n            return false;\n        }\n        function attrs(el) {\n            ['title', 'placeholder', 'aria-label'].forEach(function (a) {\n                var v = el.getAttribute && el.getAttribute(a);\n                if (v) { var r = tr(v); if (r !== null && r !== v) { el.setAttribute(a, r); } }\n            });\n        }\n        function text(n) { if (n.parentElement && !skip(n.parentElement)) { var r = tr(n.nodeValue); if (r !== null && r !== n.nodeValue) { n.nodeValue = r; } } }\n        function walk(node) {\n            if (!node) { return; }\n            if (node.nodeType === 3) { text(node); return; }\n            if (node.nodeType !== 1 || SKIP_TAGS[node.tagName]) { return; }\n            attrs(node);\n            var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;\n            while ((n = w.nextNode())) { if (n.nodeType === 3) { text(n); } else { attrs(n); } }\n        }\n        var queue = [], timer = null;\n        function flush() { timer = null; var q = queue; queue = []; for (var i = 0; i < q.length; i++) { try { walk(q[i]); } catch (e) { /* */ } } }\n        walk(root);\n        try {\n            var mo = new MutationObserver(function (ms) {\n                for (var i = 0; i < ms.length; i++) {\n                    var m = ms[i];\n                    if (m.type === 'childList') { for (var j = 0; j < m.addedNodes.length; j++) { queue.push(m.addedNodes[j]); } }\n                    else if (m.type === 'characterData') { queue.push(m.target); }\n                    else if (m.type === 'attributes') { queue.push(m.target); }\n                }\n                if (queue.length && !timer) { timer = setTimeout(flush, 30); }\n            });\n            mo.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] });\n            return mo;\n        } catch (e) { return null; }\n    }\n    var nfs = {};\n    var api = {\n        KEY: KEY,\n        lang: function () { return detect(); },\n        en: function () { return detect() === 'en'; },\n        locale: function () { return detect() === 'en' ? 'en-US' : 'vi-VN'; },\n        /* ngày giờ: EN dùng dd/mm/yyyy, 24 giờ */\n        dtLocale: function () { return detect() === 'en' ? 'en-GB' : 'vi-VN'; },\n        tbViCode: function () { var c = ctx(); return tbVi(c && c.translate); },\n        add: function (d) { for (var k in d) { if (Object.prototype.hasOwnProperty.call(d, k)) { dict[k] = d[k]; } } },\n        /* dịch chữ widget hệ thống trên cả trang (chỉ khi English; chạy 1 lần cho mỗi trang) */\n        page: function () {\n            if (detect() !== 'en') { return; }\n            try { if (window.__inergyPageI18n) { return; } window.__inergyPageI18n = true; } catch (e) { return; }\n            var PD = {};\n            for (var k in COMMON) { if (Object.prototype.hasOwnProperty.call(COMMON, k)) { PD[k] = COMMON[k]; } }\n            try { var extra = window.__inergyPageDict || {}; for (var k2 in extra) { PD[k2] = extra[k2]; } } catch (e) { /* */ }\n            domTranslator(document.body, PD, PAGE_RE, VIRE);\n        },\n        /* thêm mục cho bộ dịch trang (gọi trước page() hoặc lúc nào cũng được — áp dụng cho lần dịch sau) */\n        pageAdd: function (d) { try { var x = window.__inergyPageDict = window.__inergyPageDict || {}; for (var k in d) { x[k] = d[k]; } } catch (e) { /* */ } },\n        /* widget gốc tiếng Anh: dịch EN→VI trong khung el khi chọn tiếng Việt */\n        scope: function (el, dictVi, reList) {\n            if (detect() !== 'vi' || !el) { return null; }\n            return domTranslator(el, dictVi, reList || null, null);\n        },\n        t: function (s, p) {\n            if (s == null) { return s; }\n            var r = (detect() === 'en' && Object.prototype.hasOwnProperty.call(dict, s)) ? dict[s] : s;\n            if (p) { r = String(r).replace(/\\{(\\w+)\\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(p, k) ? p[k] : m; }); }\n            return r;\n        },\n        n: function (v, d, d2) {\n            v = Number(v);\n            if (!isFinite(v)) { return '–'; }\n            var lo = d == null ? 0 : d, hi = d2 == null ? lo : d2;\n            var k = detect() + lo + '_' + hi;\n            var f = nfs[k] || (nfs[k] = new Intl.NumberFormat(api.locale(), { minimumFractionDigits: lo, maximumFractionDigits: hi }));\n            return f.format(v);\n        },\n        /* chuyển ngôn ngữ: lưu localStorage + user (additionalInfo.inergyLang, và lang nếu iNergy có tiếng Việt) rồi tải lại trang */\n        set: function (v, done) {\n            v = v === 'en' ? 'en' : 'vi';\n            cache(v);\n            var c = ctx(), http = c && c.http, vi = api.tbViCode();\n            function finish() {\n                try { if (vi && c.translate && c.translate.use) { c.translate.use(v === 'vi' ? vi : 'en_US'); } } catch (e) {}\n                if (done) { done(); } else { window.location.reload(); }\n            }\n            if (!http) { finish(); return; }\n            try {\n                http.get('/api/auth/user').subscribe(function (u) {\n                    if (!u || !u.id) { finish(); return; }\n                    u.additionalInfo = u.additionalInfo || {};\n                    u.additionalInfo.inergyLang = v;\n                    if (vi) { u.additionalInfo.lang = v === 'vi' ? vi : 'en_US'; }\n                    http.post('/api/user?sendActivationMail=false', u).subscribe(function () { finish(); }, function () { finish(); });\n                }, function () { finish(); });\n            } catch (e) { finish(); }\n        },\n        /* máy/trình duyệt mới: lấy lựa chọn đã lưu trên user; trả true nếu khác lựa chọn hiện tại */\n        syncFromUser: function (cb) {\n            var c = ctx(), http = c && c.http;\n            if (!http || api.tbViCode()) { return; }\n            try {\n                http.get('/api/auth/user').subscribe(function (u) {\n                    var s = u && u.additionalInfo && u.additionalInfo.inergyLang;\n                    var cur = cache();\n                    if ((s === 'en' || s === 'vi') && s !== cur) { cache(s); if (cb) { cb(s); } }\n                    else if (!s && (cur === 'en' || cur === 'vi') && cur !== 'vi') { /* user chưa lưu: giữ trình duyệt */ }\n                }, function () {});\n            } catch (e) {}\n        }\n    };\n    return api;\n})();\nfunction __t(s, p) { return __L.t(s, p); }\nfunction __n(v, d, d2) { return __L.n(v, d, d2); }\n/* ==== /iNergy i18n v1 ==== */\n__L.add({\"Chưa có mục menu. Thêm trong phần cài đặt widget.\": \"No menu items yet. Add them in the widget settings.\", \"Hiện tên menu\": \"Show labels\", \"Chỉ hiện icon\": \"Icons only\", \"Mở rộng menu\": \"Expand menu\", \"Thu gọn menu\": \"Collapse menu\", \"Cuộn trái\": \"Scroll left\", \"Cuộn phải\": \"Scroll right\", \"Đang chuyển…\": \"Switching…\", \"Chế độ tối\": \"Dark mode\", \"Drak mode\": \"Dark mode\", \"Chế độ nền tối\": \"Dark mode\", \" cảnh báo\": \" alarms\"});\n\n/* =====================================================================\n   Sidebar Menu (Inergy) — hợp nhất navigation_menu + widget_menu\n   - Chuyển trang (state) trong dashboard, chuyển giữa các dashboard,\n     mở URL, hoặc gọi Action của widget theo tên\n   - Tự nhận diện dashboard / state đang mở để làm nổi bật mục menu\n   - Thu gọn (chỉ icon) / mở rộng (icon + tên), di chuột hiện tên\n   - Tự đổi màu theo chế độ sáng / tối của dashboard\n   - Mục bật 'Hiện số cảnh báo': chấm đỏ đếm số alarm trên đầu icon (ẩn khi = 0)\n   ===================================================================== */\n\nvar NO_ITEMS_MESSAGE = 'Chưa có mục menu. Thêm trong phần cài đặt widget.';\n\n/* tên mục menu mặc định EN <-> VI (có thể ghi đè bằng \"Tên tiếng Anh\" / \"Tên tiếng Việt\" của từng mục) */\nvar MENU_EN_VI = {\n    'Energy Overview': 'Tổng quan năng lượng', 'Scada': 'SCADA', 'SCADA': 'SCADA',\n    'Reports and Analytics': 'Báo cáo & phân tích', 'Energy Analysis': 'Phân tích năng lượng',\n    'Production Lines': 'Dây chuyền sản xuất', 'Facility Monitoring': 'Giám sát tiện ích',\n    'Data Export': 'Xuất dữ liệu', 'Reports': 'Báo cáo', 'Alarms': 'Cảnh báo', 'Settings': 'Cài đặt',\n    'Device management': 'Quản lý thiết bị', 'Electrical': 'Điện', 'Electricity': 'Điện', 'Water': 'Nước',\n    'Compressed Air': 'Khí nén', 'Gas': 'Gas', 'Restroom (WC)': 'Nhà vệ sinh (WC)',\n    'WC TOILET': 'NHÀ VỆ SINH', 'SOLAR MONITORING': 'ĐIỆN MẶT TRỜI', 'Solar': 'Điện mặt trời',\n    'Overview': 'Tổng quan', 'Report': 'Báo cáo', 'Analytics': 'Phân tích', 'Home': 'Trang chủ'\n};\nvar MENU_VI_EN = (function () { var o = {}; for (var k in MENU_EN_VI) { if (!o[MENU_EN_VI[k]]) { o[MENU_EN_VI[k]] = k; } } return o; })();\nMENU_VI_EN['Tổng quan'] = 'Overview'; MENU_VI_EN['Báo cáo'] = 'Reports'; MENU_VI_EN['Cảnh báo'] = 'Alarms'; MENU_VI_EN['Điện'] = 'Electrical';\nfunction menuLabel(label, en, vi) {\n    if (__L.en()) { return en || MENU_VI_EN[label] || label; }\n    return vi || MENU_EN_VI[label] || label;\n}\n\nvar POLL_MS = 400;\nvar STORAGE_PREFIX = 'tb-sidebar-menu:';\nvar ACTION_SOURCE = 'elementClick';\nvar UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/ig;\n\nvar LABEL_FONT = { size: 14, sizeUnit: 'px', family: 'Roboto', weight: '500', style: 'normal', lineHeight: '1.2' };\n\nvar LIGHT = {\n    bg: '#FFFFFF',\n    text: 'rgba(0, 0, 0, 0.64)',\n    hover: 'rgba(237, 114, 0, 0.10)',\n    activeBg: '#ED7200',\n    activeText: '#FFFFFF',\n    accent: '#ED7200',\n    border: 'rgba(0, 0, 0, 0.08)'\n};\n\nvar DARK = {\n    bg: '#0D2B4D',\n    text: '#87CEEB',\n    hover: 'rgba(30, 144, 255, 0.18)',\n    activeBg: 'rgba(30, 144, 255, 0.35)',\n    activeText: '#FFFFFF',\n    accent: '#00FFFF',\n    border: '#1E90FF',\n    glow: '#1E90FF'\n};\n\nvar ITEM_TYPES = ['state', 'dashboard', 'url', 'action'];\nvar STATE_ACTIONS = ['update', 'open'];\nvar HOVER_MODES = ['item', 'panel', 'none'];\nvar THEME_MODES = ['auto', 'light', 'dark'];\nvar ACTIVE_STYLES = ['both', 'filled', 'bar'];\nvar URL_MODES = ['auto', 'standard'];\nvar ORIENTATIONS = ['vertical', 'horizontal'];\nvar ALIGNMENTS = ['start', 'center', 'end', 'stretch'];\nvar SCROLL_STEP = 200;\nvar ALARM_STATUSES = ['ACTIVE', 'ACTIVE_UNACK', 'UNACK', 'ANY'];\nvar ALARM_SEVERITIES = ['CRITICAL', 'MAJOR', 'MINOR', 'WARNING', 'INDETERMINATE'];\nvar alarmTimer = null;\nvar alarmVisHandler = null;\n\nvar pollTimer = null;\nvar measureTimer = null;\nvar leaveTimer = null;\nvar syncTimer = null;\nvar stateSubscription = null;\nvar resizeObserver = null;\nvar raisedItem = null;\nvar raisedZ = null;\nvar trackEl = null;\nvar trackWheel = null;\n\nself.typeParameters = function() {\n    return {\n        hideDataSettings: true,\n        overflowVisible: true,\n        previewWidth: '300px',\n        previewHeight: '520px'\n    };\n};\n\nself.actionSources = function() {\n    return {\n        elementClick: {\n            name: 'Menu item (gọi theo tên Action)',\n            multiple: true\n        }\n    };\n};\n\nself.onInit = function() {\n    var scope = self.ctx.$scope;\n    self.destroyed = false;\n\n    try {\n        self.settings = parseSettings(self.ctx.settings);\n    } catch (e) {\n        self.settings = parseSettings({});\n    }\n    self.settings.items.forEach(function(item) { item.allowed = userAllowed(item); });\n\n    self.collapsed = loadCollapsed();\n    self.peek = false;\n    self.dark = detectDark();\n    self.geo = null;\n    self.activeIndex = -1;\n\n    scope.view = { items: [], empty: true, message: __t(NO_ITEMS_MESSAGE), flyout: null };\n    scope.go = go;\n    scope.toggle = toggle;\n    scope.showFlyout = showFlyout;\n    scope.hideFlyout = hideFlyout;\n    scope.enterRoot = enterRoot;\n    scope.leaveRoot = leaveRoot;\n    scope.nudge = nudge;\n    scope.onTrackScroll = onTrackScroll;\n    scope.switchLang = switchLang;\n    if (self.settings.langSwitch) { __L.syncFromUser(function () { window.location.reload(); }); }\n    scope.toggleTheme = toggleTheme;\n    self.scrollBack = false;\n    initTheme();\n    self.scrollForward = false;\n\n    self.signature = signature();\n    self.activeIndex = matchActive();\n    self.alarmCounts = {};\n    render();\n    watchState();\n    scheduleMeasure();\n    startAlarms();\n};\n\nself.onResize = function() {\n    scheduleMeasure();\n};\n\nself.onEditModeChanged = function() {\n    self.peek = false;\n    self.activeIndex = matchActive();\n    if (self.ctx.$scope.view) { self.ctx.$scope.view.flyout = null; }\n    render();\n};\n\nself.onDestroy = function() {\n    self.destroyed = true;\n    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }\n    if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }\n    if (alarmVisHandler) {\n        try { document.removeEventListener('visibilitychange', alarmVisHandler); } catch (e) {}\n        alarmVisHandler = null;\n    }\n    if (measureTimer) { clearTimeout(measureTimer); measureTimer = null; }\n    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }\n    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }\n    if (stateSubscription) {\n        try { stateSubscription.unsubscribe(); } catch (e) {}\n        stateSubscription = null;\n    }\n    if (resizeObserver) {\n        try { resizeObserver.disconnect(); } catch (e) {}\n        resizeObserver = null;\n    }\n    lower();\n    detachTrack();\n};\n\n/* ======================= settings ======================= */\n\nfunction parseSettings(raw) {\n    var s = raw && typeof raw === 'object' ? raw : {};\n    var light = s.lightColors && typeof s.lightColors === 'object' ? s.lightColors : {};\n    var dark = s.darkColors && typeof s.darkColors === 'object' ? s.darkColors : {};\n    return {\n        items: itemsOf(s.items),\n        stateAction: oneOf(s.stateAction, STATE_ACTIONS, 'update'),\n        keepParams: s.keepParams !== false,\n        activeDefault: wholeNumber(s.activeDefault, 0),\n        urlMode: oneOf(s.urlMode, URL_MODES, 'auto'),\n\n        collapsedByDefault: s.collapsedByDefault !== false,\n        iconsOnlyByDefault: s.iconsOnlyByDefault === true,\n        showToggle: s.showToggle !== false,\n        togglePosition: s.togglePosition === 'bottom' ? 'bottom' : 'top',\n        headerTitle: textOf(s.headerTitle, ''),\n        rememberState: s.rememberState !== false,\n        stateKey: textOf(s.stateKey, 'main'),\n        expandedWidth: clampNumber(s.expandedWidth, 240, 120, 600),\n        hoverBehavior: oneOf(s.hoverBehavior, HOVER_MODES, 'item'),\n        orientation: oneOf(s.orientation, ORIENTATIONS, 'vertical'),\n        alignment: oneOf(s.alignment, ALIGNMENTS, 'start'),\n        collapseAfterClick: s.collapseAfterClick === true,\n        langSwitch: s.langSwitch !== false,\n\n        themeMode: oneOf(s.themeMode, THEME_MODES, 'auto'),\n        darkSelector: textOf(s.darkSelector, '.tb-dashboard-page.dark'),\n        themeSwitch: s.themeSwitch === true,\n        themeKey: textOf(s.themeKey, 'drak-mode'),\n        themeTarget: textOf(s.themeTarget, '.tb-dashboard-page'),\n        themeClass: textOf(s.themeClass, 'dark'),\n        themeLabel: textOf(s.themeLabel, 'Chế độ tối'),\n        activeStyle: oneOf(s.activeStyle, ACTIVE_STYLES, 'both'),\n        labelFont: s.labelFont && typeof s.labelFont === 'object' ? s.labelFont : LABEL_FONT,\n        iconSize: clampNumber(s.iconSize, 22, 12, 48),\n        itemHeight: clampNumber(s.itemHeight, 46, 28, 96),\n        itemGap: clampNumber(s.itemGap, 4, 0, 32),\n        itemInset: clampNumber(s.itemInset, 6, 0, 24),\n        itemRadius: clampNumber(s.itemRadius, 8, 0, 48),\n        panelRadius: clampNumber(s.panelRadius, 8, 0, 48),\n\n        alarmRefreshSec: clampNumber(s.alarmRefreshSec, 30, 5, 3600),\n        badgeColor: textOf(s.badgeColor, '#E53935'),\n        badgeTextColor: textOf(s.badgeTextColor, '#FFFFFF'),\n        badgeMax: clampNumber(s.badgeMax, 99, 9, 9999),\n\n        light: {\n            bg: textOf(light.bg, LIGHT.bg),\n            text: textOf(light.text, LIGHT.text),\n            hover: textOf(light.hover, LIGHT.hover),\n            activeBg: textOf(light.activeBg, LIGHT.activeBg),\n            activeText: textOf(light.activeText, LIGHT.activeText),\n            accent: textOf(light.accent, LIGHT.accent),\n            border: textOf(light.border, LIGHT.border)\n        },\n        dark: {\n            bg: textOf(dark.bg, DARK.bg),\n            text: textOf(dark.text, DARK.text),\n            hover: textOf(dark.hover, DARK.hover),\n            activeBg: textOf(dark.activeBg, DARK.activeBg),\n            activeText: textOf(dark.activeText, DARK.activeText),\n            accent: textOf(dark.accent, DARK.accent),\n            border: textOf(dark.border, DARK.border),\n            glowEnabled: dark.glowEnabled !== false,\n            glow: textOf(dark.glow, DARK.glow)\n        }\n    };\n}\n\nfunction itemsOf(raw) {\n    var items = [];\n    if (!raw || typeof raw.length !== 'number') { return items; }\n    for (var i = 0; i < raw.length; i++) {\n        var row = raw[i] || {};\n        var label = textOf(row.label, '');\n        var icon = textOf(row.icon, '');\n        if (!label && !icon) { continue; }\n        label = menuLabel(label, textOf(row.labelEn, ''), textOf(row.labelVi, ''));\n        items.push({\n            icon: icon,\n            label: label,\n            abbr: abbrOf(label),\n            type: oneOf(row.type, ITEM_TYPES, 'state'),\n            stateId: trim(row.stateId),\n            dashboardId: uuidOf(row.dashboardId),\n            passEntity: row.passEntity === true,\n            url: trim(row.url),\n            newTab: row.newTab === true,\n            actionName: trim(row.actionName),\n            matchStates: listOf(row.matchStates),\n            roles: rolesOf(row.roles),\n            userKeywords: listOf(row.userContains).map(function(k) { return k.toLowerCase(); }),\n            alarmBadge: row.alarmBadge === true,\n            alarmStatus: oneOf(row.alarmStatus, ALARM_STATUSES, 'ACTIVE'),\n            alarmSeverities: rolesOf(row.alarmSeverities).filter(function(x) { return ALARM_SEVERITIES.indexOf(x) >= 0; }),\n            alarmTypes: String(row.alarmTypes || '').split(',').map(function(x) { return x.trim(); }).filter(function(x) { return x.length; })\n        });\n    }\n    return items;\n}\n\nfunction rolesOf(raw) {\n    var list = raw && typeof raw.length === 'number' && typeof raw !== 'string' ? raw : (raw ? [raw] : []);\n    return list.filter(function(r) { return typeof r === 'string' && r.length; });\n}\n\n/* ---------- giới hạn theo user ---------- */\n\nfunction currentUser() {\n    try { return self.ctx.currentUser || null; } catch (e) { return null; }\n}\n\nfunction userRole(u) {\n    if (!u) { return ''; }\n    return u.isPublic ? 'PUBLIC' : (u.authority || '');\n}\n\n// mục được phép hiện với user đang đăng nhập không (cả 2 điều kiện, nếu có, đều phải đúng)\nfunction userAllowed(item) {\n    var u = currentUser();\n    if (item.roles.length && item.roles.indexOf(userRole(u)) < 0) { return false; }\n    if (item.userKeywords.length) {\n        if (!u) { return false; }\n        var who = [u.sub, u.firstName, u.lastName].filter(function(x) { return !!x; }).join(' ').toLowerCase();\n        var hit = false;\n        for (var i = 0; i < item.userKeywords.length; i++) {\n            if (who.indexOf(item.userKeywords[i]) >= 0) { hit = true; break; }\n        }\n        if (!hit) { return false; }\n    }\n    return true;\n}\n\n// mục bị ẩn với user này: khi sửa dashboard vẫn hiện mờ để còn cấu hình được\nfunction isShown(item) {\n    return item.allowed || self.ctx.isEdit === true;\n}\n\nfunction abbrOf(label) {\n    var words = String(label || '').split(/\\s+/).filter(function(w) { return w.length; });\n    if (!words.length) { return '?'; }\n    if (words.length === 1) { return words[0].substr(0, 2).toUpperCase(); }\n    return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();\n}\n\nfunction uuidOf(raw) {\n    var text = trim(raw);\n    if (!text) { return ''; }\n    var found = text.match(UUID_RE);\n    // dán cả đường dẫn cũng được: lấy UUID cuối cùng (dashboardGroups/<group>/<dashboard>)\n    return found && found.length ? found[found.length - 1].toLowerCase() : text.toLowerCase();\n}\n\nfunction listOf(raw) {\n    var text = trim(raw);\n    if (!text) { return []; }\n    return text.split(/[\\s,;]+/).filter(function(x) { return x.length; });\n}\n\nfunction trim(raw) {\n    return typeof raw === 'string' ? raw.trim() : '';\n}\n\nfunction textOf(raw, fallback) {\n    return typeof raw === 'string' && raw.trim().length ? raw.trim() : fallback;\n}\n\nfunction oneOf(raw, allowed, fallback) {\n    return allowed.indexOf(raw) >= 0 ? raw : fallback;\n}\n\nfunction wholeNumber(raw, fallback) {\n    if (raw === null || raw === undefined || raw === '') { return fallback; }\n    var v = Math.round(Number(raw));\n    return isFinite(v) && v >= 0 ? v : fallback;\n}\n\nfunction clampNumber(raw, fallback, min, max) {\n    if (raw === null || raw === undefined || raw === '') { return fallback; }\n    var v = Number(raw);\n    if (!isFinite(v)) { return fallback; }\n    return Math.min(max, Math.max(min, v));\n}\n\n/* ======================= collapse state ======================= */\n\nfunction storageKey() {\n    // menu ngang và menu dọc nhớ trạng thái riêng\n    return STORAGE_PREFIX + self.settings.stateKey + (isHorizontal() ? ':h' : '');\n}\n\nfunction isHorizontal() {\n    return self.settings && self.settings.orientation === 'horizontal';\n}\n\nfunction defaultCollapsed() {\n    var cfg = self.settings;\n    return isHorizontal() ? cfg.iconsOnlyByDefault : cfg.collapsedByDefault;\n}\n\nfunction loadCollapsed() {\n    var cfg = self.settings;\n    if (!cfg.showToggle) { return defaultCollapsed(); }\n    if (cfg.rememberState) {\n        try {\n            var saved = window.localStorage.getItem(storageKey());\n            if (saved === '1') { return true; }\n            if (saved === '0') { return false; }\n        } catch (e) {}\n    }\n    return defaultCollapsed();\n}\n\nfunction saveCollapsed() {\n    if (!self.settings.rememberState) { return; }\n    try { window.localStorage.setItem(storageKey(), self.collapsed ? '1' : '0'); } catch (e) {}\n}\n\nfunction toggle(event) {\n    stop(event);\n    self.collapsed = !self.collapsed;\n    self.peek = false;\n    self.ctx.$scope.view.flyout = null;\n    saveCollapsed();\n    render();\n    scheduleMeasure();\n    setTimeout(scrollActiveIntoView, 0);\n}\n\n/* ======================= theme ======================= */\n\nfunction detectDark() {\n    var mode = self.settings.themeMode;\n    if (mode === 'dark') { return true; }\n    if (mode === 'light') { return false; }\n    var selector = self.settings.darkSelector;\n    try {\n        var host = hostEl();\n        if (host && host.closest && host.closest(selector)) { return true; }\n        return !!document.querySelector(selector);\n    } catch (e) {\n        return false;\n    }\n}\n\n/* ======================= công tắc sáng / tối theo user ======================= */\n// Lưu vào attribute SERVER_SCOPE của chính user đang đăng nhập (mặc định key 'drak-mode'),\n// nên đăng nhập ở máy khác vẫn giữ đúng theme. localStorage chỉ để áp ngay khi mở trang, tránh nháy màu.\n\nfunction themeUserId() {\n    var u = currentUser();\n    if (!u || u.isPublic || !u.userId) { return ''; }\n    return u.userId;\n}\n\nfunction themeCacheKey() {\n    return 'tb-theme:' + (themeUserId() || 'public') + ':' + self.settings.themeKey;\n}\n\nfunction asBool(v) {\n    return v === true || v === 'true' || v === 1 || v === '1';\n}\n\nfunction initTheme() {\n    self.themeDark = null;\n    if (!self.settings.themeSwitch) { return; }\n    try {\n        var cached = window.localStorage.getItem(themeCacheKey());\n        if (cached === '1' || cached === '0') { applyTheme(cached === '1'); }\n    } catch (e) {}\n    var uid = themeUserId();\n    if (!uid || !self.ctx.http) { return; }\n    var url = '/api/plugins/telemetry/USER/' + uid + '/values/attributes/SERVER_SCOPE?keys=' +\n        encodeURIComponent(self.settings.themeKey);\n    try {\n        self.ctx.http.get(url).subscribe(function(resp) {\n            if (self.destroyed || self.themeBusy) { return; }\n            var list = resp || [];\n            for (var i = 0; i < list.length; i++) {\n                if (list[i] && list[i].key === self.settings.themeKey) {\n                    applyTheme(asBool(list[i].value));\n                    cacheTheme();\n                    return;\n                }\n            }\n        }, function(err) {\n            console.warn('[sidebar menu] không đọc được attribute theme của user', err);\n        });\n    } catch (e) {}\n}\n\nfunction applyTheme(dark) {\n    self.themeDark = !!dark;\n    enforceTheme();\n    var now = detectDark();\n    if (now !== self.dark) { self.dark = now; }\n    if (self.ctx.$scope.view && self.ctx.$scope.view.items) { render(); }\n}\n\n// giữ class 'dark' trên trang đúng với lựa chọn (trang có thể được vẽ lại khi chuyển dashboard)\nfunction enforceTheme() {\n    if (!self.settings.themeSwitch || self.themeDark === null || self.themeDark === undefined) { return; }\n    try {\n        var nodes = document.querySelectorAll(self.settings.themeTarget);\n        for (var i = 0; i < nodes.length; i++) {\n            if (nodes[i].classList.contains(self.settings.themeClass) !== self.themeDark) {\n                nodes[i].classList.toggle(self.settings.themeClass, self.themeDark);\n            }\n        }\n    } catch (e) {}\n}\n\nfunction cacheTheme() {\n    try { window.localStorage.setItem(themeCacheKey(), self.themeDark ? '1' : '0'); } catch (e) {}\n}\n\nfunction toggleTheme(event) {\n    stop(event);\n    var current = self.themeDark === null || self.themeDark === undefined ? detectDark() : self.themeDark;\n    applyTheme(!current);\n    cacheTheme();\n    var uid = themeUserId();\n    if (!uid || !self.ctx.http) { return; }\n    var body = {};\n    body[self.settings.themeKey] = self.themeDark;\n    self.themeBusy = true;\n    try {\n        self.ctx.http.post('/api/plugins/telemetry/USER/' + uid + '/attributes/SERVER_SCOPE', body).subscribe(function() {\n            self.themeBusy = false;\n        }, function(err) {\n            self.themeBusy = false;\n            console.warn('[sidebar menu] không lưu được theme vào attribute của user (vẫn nhớ trên trình duyệt này)', err);\n        });\n    } catch (e) {\n        self.themeBusy = false;\n    }\n}\n\nfunction alpha(color, a) {\n    var rgb = readRgb(color);\n    if (!rgb) { return color; }\n    return 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + a + ')';\n}\n\nfunction readRgb(color) {\n    if (typeof color !== 'string') { return null; }\n    var text = color.replace(/\\s+/g, '');\n    var hex = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/.exec(text);\n    if (hex) {\n        var b = hex[1];\n        if (b.length === 3) { b = b.charAt(0) + b.charAt(0) + b.charAt(1) + b.charAt(1) + b.charAt(2) + b.charAt(2); }\n        return { r: parseInt(b.substr(0, 2), 16), g: parseInt(b.substr(2, 2), 16), b: parseInt(b.substr(4, 2), 16) };\n    }\n    var rgb = /^rgba?\\((\\d+),(\\d+),(\\d+)/.exec(text);\n    return rgb ? { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) } : null;\n}\n\nfunction themeVars() {\n    var cfg = self.settings;\n    var dark = self.dark;\n    var c = dark ? cfg.dark : cfg.light;\n    var glowOn = dark && cfg.dark.glowEnabled;\n    var g = cfg.dark.glow;\n    var geo = self.geo;\n    var rail = geo ? geo.width : 64;\n    var border = 1;\n    var pad = Math.max(6, (rail - 2 * border - 2 * cfg.itemInset - cfg.iconSize) / 2);\n\n    return {\n        '--sm-bg': c.bg,\n        '--sm-text': c.text,\n        '--sm-hover': c.hover,\n        '--sm-active-bg': c.activeBg,\n        '--sm-active-text': c.activeText,\n        '--sm-accent': c.accent,\n        '--sm-border': c.border,\n        '--sm-divider': dark ? alpha(c.border, 0.35) : 'rgba(0, 0, 0, 0.08)',\n        '--sm-shadow': glowOn\n            ? 'inset 0 0 15px ' + alpha(g, 0.15) + ', 0 0 8px ' + alpha(g, 0.2)\n            : (dark ? 'none' : '0 1px 4px rgba(0, 0, 0, 0.06)'),\n        '--sm-overlay-shadow': glowOn\n            ? 'inset 0 0 15px ' + alpha(g, 0.15) + ', 0 0 14px ' + alpha(g, 0.35) + ', 0 10px 28px rgba(0, 0, 0, 0.55)'\n            : (dark ? '0 10px 28px rgba(0, 0, 0, 0.55)' : '0 10px 28px rgba(0, 0, 0, 0.18)'),\n        '--sm-glow': glowOn ? '0 0 8px ' + alpha(c.text, 0.55) : 'none',\n        '--sm-active-glow': glowOn ? '0 0 10px ' + g : 'none',\n        '--sm-accent-glow': glowOn ? '0 0 8px ' + c.accent : 'none',\n        '--sm-radius': cfg.panelRadius + 'px',\n        '--sm-item-radius': cfg.itemRadius + 'px',\n        '--sm-item-h': cfg.itemHeight + 'px',\n        '--sm-gap': cfg.itemGap + 'px',\n        '--sm-inset': cfg.itemInset + 'px',\n        '--sm-icon': cfg.iconSize + 'px',\n        '--sm-pad': pad + 'px',\n        '--sm-badge-bg': cfg.badgeColor,\n        '--sm-badge-text': cfg.badgeTextColor\n    };\n}\n\n/* ======================= dashboard & state ======================= */\n\nfunction controller() {\n    try { return self.ctx ? self.ctx.stateController : null; } catch (e) { return null; }\n}\n\nfunction currentStateId() {\n    var c = controller();\n    if (!c || typeof c.getStateId !== 'function') { return ''; }\n    try { return c.getStateId() || ''; } catch (e) { return ''; }\n}\n\nfunction currentParams() {\n    var c = controller();\n    if (!c || typeof c.getStateParams !== 'function') { return {}; }\n    try { return c.getStateParams() || {}; } catch (e) { return {}; }\n}\n\nfunction rootStateId() {\n    var c = controller();\n    try {\n        var states = c && c.states;\n        if (states) {\n            for (var id in states) {\n                if (Object.prototype.hasOwnProperty.call(states, id) && states[id] && states[id].root) { return id; }\n            }\n        }\n    } catch (e) {}\n    try {\n        if (c && typeof c.getStateIdAtIndex === 'function') {\n            var first = c.getStateIdAtIndex(0);\n            if (first) { return first; }\n        }\n    } catch (e) {}\n    return 'default';\n}\n\nfunction currentDashboardId() {\n    var c = controller();\n    try {\n        if (c && c.dashboardId) { return String(c.dashboardId).toLowerCase(); }\n    } catch (e) {}\n    var path = currentPath();\n    if (path.indexOf('dashboard') >= 0) {\n        var found = path.match(UUID_RE);\n        if (found && found.length) { return found[found.length - 1].toLowerCase(); }\n    }\n    return '';\n}\n\nfunction currentPath() {\n    var url = '';\n    try { url = self.ctx.router && self.ctx.router.url ? self.ctx.router.url : ''; } catch (e) {}\n    if (!url) { url = window.location.pathname || ''; }\n    return url.split(/[?#]/)[0];\n}\n\nfunction signature() {\n    return currentDashboardId() + '|' + currentStateId();\n}\n\nfunction actionDescriptors() {\n    try {\n        var api = self.ctx.actionsApi;\n        return (api && typeof api.getActionDescriptors === 'function' ? api.getActionDescriptors(ACTION_SOURCE) : []) || [];\n    } catch (e) {\n        return [];\n    }\n}\n\nfunction findAction(name) {\n    if (!name) { return null; }\n    var list = actionDescriptors();\n    for (var i = 0; i < list.length; i++) {\n        if (list[i] && list[i].name === name) { return list[i]; }\n    }\n    return null;\n}\n\n// nơi một mục menu dẫn tới — dùng để biết mục nào đang được mở\nfunction targetOf(item) {\n    if (item.type === 'state') {\n        return { dashboardId: '', stateId: item.stateId, local: true };\n    }\n    if (item.type === 'dashboard') {\n        return { dashboardId: item.dashboardId, stateId: item.stateId, local: false };\n    }\n    if (item.type === 'action') {\n        var d = findAction(item.actionName);\n        if (d) {\n            if (d.type === 'openDashboard' && d.targetDashboardId) {\n                return { dashboardId: uuidOf(d.targetDashboardId), stateId: d.targetDashboardStateId || '', local: false };\n            }\n            if ((d.type === 'openDashboardState' || d.type === 'updateDashboardState') &&\n                !d.openInSeparateDialog && !d.openInPopover) {\n                return { dashboardId: '', stateId: d.targetDashboardStateId || '', local: true };\n            }\n        }\n    }\n    return { dashboardId: '', stateId: '', local: false };\n}\n\nfunction matchActive() {\n    var items = self.settings.items;\n    var dash = currentDashboardId();\n    var state = currentStateId();\n    var root = rootStateId();\n    var best = -1;\n    var bestScore = 0;\n\n    for (var i = 0; i < items.length; i++) {\n        if (!isShown(items[i])) { continue; }\n        var t = targetOf(items[i]);\n        var score = 0;\n        if (t.dashboardId) {\n            if (!dash || t.dashboardId !== dash) { continue; }\n            score = 1; // đúng dashboard\n            if ((t.stateId || root) === state) { score = 4; } // đúng cả dashboard lẫn trang\n        } else if (t.local) {\n            if (state && (t.stateId || root) === state) { score = 3; }\n        }\n        if (score < 2 && state && items[i].matchStates.indexOf(state) >= 0) { score = 2; }\n        if (score > bestScore) { best = i; bestScore = score; }\n    }\n    if (best >= 0) { return best; }\n    var fallback = self.settings.activeDefault;\n    return fallback >= 1 && fallback <= items.length && isShown(items[fallback - 1]) ? fallback - 1 : -1;\n}\n\nfunction watchState() {\n    var c = controller();\n    if (c && typeof c.stateChanged === 'function') {\n        try {\n            var obs = c.stateChanged();\n            if (obs && typeof obs.subscribe === 'function') {\n                stateSubscription = obs.subscribe(function() {\n                    sync();\n                    if (syncTimer) { clearTimeout(syncTimer); }\n                    syncTimer = setTimeout(function() { syncTimer = null; sync(); }, 0);\n                });\n            }\n        } catch (e) { stateSubscription = null; }\n    }\n    // poll: bắt cả lúc chuyển dashboard, đổi tham số, và bật/tắt chế độ tối\n    pollTimer = setInterval(sync, POLL_MS);\n}\n\nfunction sync() {\n    if (self.destroyed) { return; }\n    var changed = false;\n    enforceTheme();\n    var dark = detectDark();\n    if (dark !== self.dark) { self.dark = dark; changed = true; }\n    var sig = signature();\n    if (sig !== self.signature) {\n        self.signature = sig;\n        var index = matchActive();\n        if (index !== self.activeIndex) { self.activeIndex = index; changed = true; }\n    }\n    if (changed) { render(); }\n}\n\n/* ======================= clicks & navigation ======================= */\n\n/* ======================= ngôn ngữ EN / VI ======================= */\n\nfunction switchLang(event) {\n    stop(event);\n    if (self.langBusy) { return; }\n    self.langBusy = true;\n    render();\n    __L.set(__L.en() ? 'vi' : 'en');\n}\n\nfunction stop(event) {\n    if (event) {\n        if (typeof event.preventDefault === 'function') { event.preventDefault(); }\n        if (typeof event.stopPropagation === 'function') { event.stopPropagation(); }\n    }\n}\n\nfunction go(index, event) {\n    stop(event);\n    var items = self.settings.items;\n    if (index < 0 || index >= items.length) { return; }\n    var item = items[index];\n    if (!isShown(item)) { return; }\n\n    self.ctx.$scope.view.flyout = null;\n    self.peek = false;\n    // mục mở tab mới / link ngoài không làm đổi trang hiện tại nên không chuyển highlight\n    if (!item.newTab && item.type !== 'url') { self.activeIndex = index; }\n    if (self.settings.collapseAfterClick && !self.collapsed && self.settings.showToggle) {\n        self.collapsed = true;\n        saveCollapsed();\n    }\n    render();\n    setTimeout(scrollActiveIntoView, 0);\n\n    if (self.ctx.isEdit === true) { return; }\n    try {\n        navigate(item, event);\n    } catch (e) {\n        console.warn('[sidebar menu] navigation failed', e);\n    }\n    self.signature = signature();\n}\n\nfunction navigate(item, event) {\n    if (item.type === 'state') {\n        openStateHere(item.stateId || rootStateId(), self.settings.keepParams ? copyParams() : {});\n    } else if (item.type === 'dashboard') {\n        if (!item.dashboardId) { return; }\n        var here = currentDashboardId();\n        if (here && here === item.dashboardId && !item.newTab) {\n            // đích là chính dashboard này: chỉ đổi state, không tải lại trang\n            var params = self.settings.keepParams ? copyParams() : entityParams(item.passEntity);\n            openStateHere(item.stateId || rootStateId(), params);\n        } else {\n            openDashboard(item.dashboardId, item.stateId, entityParams(item.passEntity), item.newTab);\n        }\n    } else if (item.type === 'url') {\n        openUrl(item.url, item.newTab);\n    } else if (item.type === 'action') {\n        runAction(item.actionName, event);\n    }\n}\n\nfunction openStateHere(stateId, params) {\n    var c = controller();\n    if (!c || !stateId) { return; }\n    if (self.settings.stateAction === 'open' && typeof c.openState === 'function') {\n        c.openState(stateId, params, false);\n    } else if (typeof c.updateState === 'function') {\n        c.updateState(stateId, params, false);\n    }\n}\n\nfunction copyParams() {\n    var source = currentParams();\n    var target = {};\n    for (var k in source) {\n        if (Object.prototype.hasOwnProperty.call(source, k)) { target[k] = source[k]; }\n    }\n    return target;\n}\n\nfunction entityParams(pass) {\n    var result = {};\n    if (!pass) { return result; }\n    var p = currentParams();\n    ['entityId', 'entityName', 'entityLabel'].forEach(function(key) {\n        if (p[key] !== undefined && p[key] !== null && p[key] !== '') { result[key] = p[key]; }\n    });\n    return result;\n}\n\n// giống cách ThingsBoard tự mã hóa ?state= khi mở dashboard\nfunction objToBase64(obj) {\n    var json = JSON.stringify(obj);\n    return btoa(encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, function(m, p1) {\n        return String.fromCharCode(Number('0x' + p1));\n    }));\n}\n\nfunction dashboardPath(targetId) {\n    var path = currentPath();\n    var here = currentDashboardId();\n    if (self.settings.urlMode === 'auto' && here && path.indexOf(here) >= 0) {\n        // giữ nguyên tiền tố URL hiện tại (/dashboards/, /dashboard/, /dashboardGroups/...)\n        return path.replace(here, targetId);\n    }\n    if (path.indexOf('/dashboard/') === 0) { return '/dashboard/' + targetId; }\n    return '/dashboards/' + targetId;\n}\n\nfunction preservedQuery() {\n    try {\n        var q = new URLSearchParams(window.location.search || '');\n        q.delete('state');\n        return q.toString();\n    } catch (e) {\n        return '';\n    }\n}\n\nfunction openDashboard(dashboardId, stateId, params, newTab) {\n    var stateObject = { params: params || {} };\n    if (stateId) { stateObject.id = stateId; }\n    var query = 'state=' + encodeURIComponent(objToBase64([stateObject]));\n    var extra = preservedQuery();\n    var url = dashboardPath(dashboardId) + '?' + query + (extra ? '&' + extra : '');\n    if (newTab) {\n        window.open(url, '_blank');\n    } else if (self.ctx.router && typeof self.ctx.router.navigateByUrl === 'function') {\n        self.ctx.router.navigateByUrl(url);\n    } else {\n        window.location.href = url;\n    }\n}\n\nfunction openUrl(url, newTab) {\n    if (!url) { return; }\n    if (newTab) {\n        window.open(url, '_blank');\n    } else if (url.charAt(0) === '/' && self.ctx.router && typeof self.ctx.router.navigateByUrl === 'function') {\n        self.ctx.router.navigateByUrl(url);\n    } else {\n        window.location.href = url;\n    }\n}\n\nfunction runAction(name, event) {\n    var descriptor = findAction(name);\n    if (!descriptor) {\n        console.warn('[sidebar menu] Không tìm thấy Action tên \"' + name + '\" (tab Actions › ' + ACTION_SOURCE + ')');\n        return;\n    }\n    var api = self.ctx.actionsApi;\n    if (typeof api.onWidgetAction === 'function') {\n        api.onWidgetAction(event || null, descriptor);\n    } else if (typeof api.handleWidgetAction === 'function') {\n        var info = typeof api.getActiveEntityInfo === 'function' ? api.getActiveEntityInfo() : null;\n        api.handleWidgetAction(event || null, descriptor,\n            info ? info.entityId : null, info ? info.entityName : null, null, info ? info.entityLabel : null);\n    }\n}\n\n/* ======================= hover: flyout & peek ======================= */\n\nfunction showFlyout(index, event) {\n    var cfg = self.settings;\n    var hover = isHorizontal() && cfg.hoverBehavior === 'panel' ? 'item' : cfg.hoverBehavior;\n    if (!self.collapsed || self.peek || hover !== 'item') { return; }\n    var el = event && event.currentTarget;\n    var root = rootEl();\n    var item = cfg.items[index];\n    if (!el || !root || !item || !isShown(item) || !el.getBoundingClientRect) { return; }\n\n    var r = el.getBoundingClientRect();\n    var rr = root.getBoundingClientRect();\n    self.ctx.$scope.view.flyout = {\n        index: index,\n        icon: item.icon,\n        abbr: item.abbr,\n        label: item.label,\n        badge: badgeText(index),\n        active: index === self.activeIndex,\n        style: {\n            top: (r.top - rr.top - 1) + 'px',\n            left: (r.left - rr.left - 1) + 'px',\n            height: (r.height + 2) + 'px',\n            minWidth: (isHorizontal() ? r.width + 2 : Math.max(cfg.expandedWidth - 2 * cfg.itemInset, r.width + 2)) + 'px'\n        }\n    };\n    raise();\n    detectChanges();\n}\n\nfunction hideFlyout() {\n    var view = self.ctx.$scope.view;\n    if (view && view.flyout) {\n        view.flyout = null;\n        updateRaise();\n        detectChanges();\n    }\n}\n\nfunction enterRoot() {\n    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }\n    if (self.collapsed && !self.peek && !isHorizontal() && self.settings.hoverBehavior === 'panel' && self.ctx.isEdit !== true) {\n        self.peek = true;\n        render();\n    }\n}\n\nfunction leaveRoot() {\n    hideFlyout();\n    if (!self.peek) { return; }\n    if (leaveTimer) { clearTimeout(leaveTimer); }\n    leaveTimer = setTimeout(function() {\n        leaveTimer = null;\n        if (self.destroyed) { return; }\n        self.peek = false;\n        render();\n    }, 120);\n}\n\n// đưa widget menu nổi lên trên các widget bên cạnh khi đang mở rộng / hiện tên\nfunction overlayVisible() {\n    var view = self.ctx.$scope.view;\n    return !self.collapsed || self.peek || !!(view && view.flyout);\n}\n\nfunction raise() {\n    if (self.ctx.isEdit === true) { return; }\n    var host = hostEl();\n    var item = host && host.closest ? host.closest('gridster-item') : null;\n    if (!item) { return; }\n    if (raisedItem !== item) {\n        lower();\n        raisedItem = item;\n        raisedZ = item.style.zIndex;\n    }\n    item.style.zIndex = '50';\n}\n\nfunction lower() {\n    if (raisedItem) {\n        try { raisedItem.style.zIndex = raisedZ || ''; } catch (e) {}\n    }\n    raisedItem = null;\n    raisedZ = null;\n}\n\nfunction updateRaise() {\n    if (overlayVisible()) { raise(); } else { lower(); }\n}\n\n/* ======================= đếm cảnh báo ======================= */\n\nfunction badgeText(index) {\n    var n = self.alarmCounts ? self.alarmCounts[index] : 0;\n    if (!n || n <= 0) { return ''; }\n    return n > self.settings.badgeMax ? self.settings.badgeMax + '+' : String(n);\n}\n\n// các mục cùng bộ lọc dùng chung 1 truy vấn\nfunction alarmGroups() {\n    var groups = {};\n    var items = self.settings.items;\n    for (var i = 0; i < items.length; i++) {\n        var it = items[i];\n        if (!it.alarmBadge || !it.allowed) { continue; }\n        var key = it.alarmStatus + '|' + it.alarmSeverities.slice().sort().join(',') + '|' + it.alarmTypes.slice().sort().join(',');\n        if (!groups[key]) { groups[key] = { item: it, indexes: [] }; }\n        groups[key].indexes.push(i);\n    }\n    return Object.keys(groups).map(function(k) { return groups[k]; });\n}\n\nfunction startAlarms() {\n    if (!alarmGroups().length || !self.ctx.http) { return; }\n    refreshAlarms();\n    alarmTimer = setInterval(function() {\n        if (!document.hidden) { refreshAlarms(); }\n    }, self.settings.alarmRefreshSec * 1000);\n    // quay lại tab trình duyệt: cập nhật ngay\n    alarmVisHandler = function() { if (!document.hidden) { refreshAlarms(); } };\n    try { document.addEventListener('visibilitychange', alarmVisHandler); } catch (e) {}\n}\n\nfunction refreshAlarms() {\n    if (self.destroyed || self.alarmBusy) { return; }\n    var groups = alarmGroups();\n    var left = groups.length;\n    if (!left) { return; }\n    self.alarmBusy = true;\n    var next = {};\n    var done = function() {\n        left--;\n        if (left > 0) { return; }\n        self.alarmBusy = false;\n        if (self.destroyed) { return; }\n        var changed = false;\n        for (var k in next) {\n            if (next.hasOwnProperty(k) && next[k] !== self.alarmCounts[k]) { changed = true; }\n        }\n        if (changed) {\n            for (var j in next) { if (next.hasOwnProperty(j)) { self.alarmCounts[j] = next[j]; } }\n            render();\n        }\n    };\n    groups.forEach(function(g) {\n        countAlarms(g.item, function(n) {\n            // lỗi mạng / không có quyền: giữ số cũ, không xóa badge\n            if (n !== null) { g.indexes.forEach(function(i) { next[i] = n; }); }\n            done();\n        });\n    });\n}\n\nfunction alarmUrlV2(it) {\n    var status = { ACTIVE: 'ACTIVE', ACTIVE_UNACK: 'ACTIVE,UNACK', UNACK: 'UNACK', ANY: '' }[it.alarmStatus];\n    var q = '/api/v2/alarms?pageSize=1&page=0';\n    if (status) { q += '&statusList=' + status; }\n    if (it.alarmSeverities.length) { q += '&severityList=' + it.alarmSeverities.join(','); }\n    if (it.alarmTypes.length) { q += '&typeList=' + it.alarmTypes.map(encodeURIComponent).join(','); }\n    return q;\n}\n\n// ThingsBoard cũ (chưa có /api/v2/alarms): chỉ lọc được theo trạng thái\nfunction alarmUrlV1(it) {\n    var q = '/api/alarms?pageSize=1&page=0';\n    if (it.alarmStatus === 'ACTIVE_UNACK') { return q + '&status=ACTIVE_UNACK'; }\n    return q + '&searchStatus=' + it.alarmStatus;\n}\n\nfunction totalOf(res) {\n    if (!res || typeof res !== 'object') { return null; }\n    var n = Number(res.totalElements);\n    if (isFinite(n)) { return n; }\n    return res.data && typeof res.data.length === 'number' ? res.data.length : null;\n}\n\nfunction countAlarms(it, cb) {\n    var get = function(url, ok, fail) {\n        try {\n            var obs = self.ctx.http.get(url);\n            obs.subscribe(function(res) { ok(res); }, function(err) { fail(err); });\n        } catch (e) { fail(e); }\n    };\n    if (self.alarmApi !== 'v1') {\n        get(alarmUrlV2(it), function(res) { self.alarmApi = 'v2'; cb(totalOf(res)); }, function(err) {\n            var st = err && err.status;\n            if (self.alarmApi !== 'v2' && (st === 404 || st === 400 || st === 405)) {\n                self.alarmApi = 'v1';\n                get(alarmUrlV1(it), function(res) { cb(totalOf(res)); }, function() { cb(null); });\n            } else {\n                cb(null);\n            }\n        });\n    } else {\n        get(alarmUrlV1(it), function(res) { cb(totalOf(res)); }, function() { cb(null); });\n    }\n}\n\n/* ======================= render ======================= */\n\nfunction render() {\n    var scope = self.ctx.$scope;\n    var cfg = self.settings;\n    var prev = scope.view || {};\n    var items = [];\n\n    for (var i = 0; i < cfg.items.length; i++) {\n        var it = cfg.items[i];\n        if (!isShown(it)) { continue; }\n        var badge = badgeText(i);\n        items.push({ index: i, icon: it.icon, abbr: it.abbr, label: it.label, active: i === self.activeIndex,\n                     restricted: !it.allowed, badge: badge,\n                     ariaLabel: badge ? it.label + ' (' + self.alarmCounts[i] + __t(' cảnh báo') + ')' : it.label });\n    }\n\n    var collapsed = self.collapsed;\n    var horizontal = isHorizontal();\n    var open = !collapsed || self.peek;\n    var geo = self.geo;\n    var panelStyle = {};\n    if (horizontal) {\n        // menu ngang: phủ đúng khung widget, không nổi đè ra ngoài\n        if (geo) {\n            panelStyle.top = (-geo.top) + 'px';\n            panelStyle.left = (-geo.left) + 'px';\n            panelStyle.bottom = (-geo.bottom) + 'px';\n            panelStyle.width = geo.width + 'px';\n        } else {\n            panelStyle.width = '100%';\n        }\n    } else if (geo) {\n        panelStyle.top = (-geo.top) + 'px';\n        panelStyle.left = (-geo.left) + 'px';\n        panelStyle.bottom = (-geo.bottom) + 'px';\n        panelStyle.width = (open ? Math.max(cfg.expandedWidth, geo.width) : geo.width) + 'px';\n    } else {\n        panelStyle.width = open ? Math.max(cfg.expandedWidth, 64) + 'px' : '100%';\n    }\n\n    scope.view = {\n        items: items,\n        empty: cfg.items.length === 0,\n        message: __t(NO_ITEMS_MESSAGE),\n        collapsed: collapsed,\n        peek: self.peek,\n        overlay: !horizontal && open && (!geo || cfg.expandedWidth > geo.width),\n        horizontal: horizontal,\n        alignClass: horizontal ? 'tb-sm--align-' + cfg.alignment : '',\n        scrollBack: horizontal && self.scrollBack,\n        scrollForward: horizontal && self.scrollForward,\n        themeSwitch: cfg.themeSwitch,\n        themeOn: cfg.themeSwitch && (self.themeDark === null || self.themeDark === undefined ? self.dark : self.themeDark),\n        themeIcon: (self.themeDark === null || self.themeDark === undefined ? self.dark : self.themeDark) ? 'dark_mode' : 'light_mode',\n        themeLabel: __t(cfg.themeLabel),\n        dark: self.dark,\n        fill: cfg.activeStyle !== 'bar',\n        marker: cfg.activeStyle !== 'filled',\n        barOnly: cfg.activeStyle === 'bar',\n        showToggle: cfg.showToggle,\n        toggleBottom: cfg.togglePosition === 'bottom',\n        toggleIcon: collapsed ? 'menu' : 'menu_open',\n        toggleTitle: __t(horizontal ? (collapsed ? 'Hiện tên menu' : 'Chỉ hiện icon')\n                                    : (collapsed ? 'Mở rộng menu' : 'Thu gọn menu')),\n        txtBack: __t('Cuộn trái'),\n        txtForward: __t('Cuộn phải'),\n        lang: cfg.langSwitch ? {\n            code: __L.en() ? 'EN' : 'VI',\n            label: self.langBusy ? __t('Đang chuyển…') : (__L.en() ? 'English' : 'Tiếng Việt'),\n            title: __L.en() ? 'Chuyển sang tiếng Việt' : 'Switch to English'\n        } : null,\n        title: cfg.headerTitle,\n        nativeTitle: cfg.hoverBehavior === 'none',\n        vars: themeVars(),\n        panelStyle: panelStyle,\n        labelStyle: fontStyle(cfg.labelFont),\n        flyout: open ? null : (prev.flyout || null)\n    };\n    if (scope.view.flyout) {\n        scope.view.flyout.active = scope.view.flyout.index === self.activeIndex;\n        scope.view.flyout.badge = badgeText(scope.view.flyout.index);\n    }\n\n    updateRaise();\n    detectChanges();\n}\n\nfunction fontStyle(font) {\n    var f = font || {};\n    var size = Number(f.size);\n    if (!isFinite(size) || size <= 0) { size = LABEL_FONT.size; }\n    return {\n        fontFamily: f.family || LABEL_FONT.family,\n        fontSize: size + (f.sizeUnit || LABEL_FONT.sizeUnit),\n        fontWeight: f.weight || LABEL_FONT.weight,\n        fontStyle: f.style || LABEL_FONT.style,\n        lineHeight: f.lineHeight || LABEL_FONT.lineHeight\n    };\n}\n\nfunction detectChanges() {\n    try { self.ctx.detectChanges(); } catch (e) {}\n}\n\n/* ======================= sizing ======================= */\n\nfunction hostEl() {\n    var c = self.ctx && self.ctx.$container;\n    if (!c) { return null; }\n    var el = c[0] || c;\n    return el && el.querySelector ? el : null;\n}\n\nfunction rootEl() {\n    var host = hostEl();\n    return host ? host.querySelector('.tb-sm') : null;\n}\n\nfunction scheduleMeasure() {\n    if (measureTimer) { clearTimeout(measureTimer); }\n    measureTimer = setTimeout(function() {\n        measureTimer = null;\n        measure();\n    }, 50);\n}\n\n// bản ThingsBoard cũ chưa hỗ trợ overflowVisible: tự mở overflow từ widget tới gridster-item\n// để phần mở rộng / tên hiện ra không bị cắt\nfunction unclip(root) {\n    if (self.unclipped) { return; }\n    self.unclipped = true;\n    try {\n        var el = root.parentElement;\n        while (el && el.tagName && el.tagName.toLowerCase() !== 'gridster-item') {\n            var cs = window.getComputedStyle(el);\n            if (cs && (cs.overflow !== 'visible' || cs.overflowX !== 'visible')) {\n                el.style.overflow = 'visible';\n            }\n            el = el.parentElement;\n        }\n    } catch (e) {}\n}\n\n// ThingsBoard lồng 2 phần tử .tb-widget: khung ngoài (có viền, nền, padding) và component bên trong.\n// Phải lấy khung NGOÀI CÙNG để panel phủ kín viền, tránh 2 viền chồng nhau.\nfunction outerWidgetBox(root) {\n    var box = null;\n    var el = root ? root.parentElement : null;\n    while (el && el.tagName && el.tagName.toLowerCase() !== 'gridster-item') {\n        if (el.classList && el.classList.contains('tb-widget')) { box = el; }\n        el = el.parentElement;\n    }\n    return box;\n}\n\n// panel phủ đúng khung widget (kể cả viền) để không bị viền đôi ở chế độ tối\nfunction measure() {\n    if (self.destroyed) { return; }\n    var root = rootEl();\n    if (!root) { return; }\n    var box = outerWidgetBox(root);\n    var rr = root.getBoundingClientRect();\n    var geo;\n    if (box) {\n        var br = box.getBoundingClientRect();\n        geo = {\n            top: Math.round(rr.top - br.top),\n            left: Math.round(rr.left - br.left),\n            bottom: Math.round(br.bottom - rr.bottom),\n            width: Math.round(br.width)\n        };\n    } else {\n        geo = { top: 0, left: 0, bottom: 0, width: Math.round(rr.width) };\n    }\n    if (geo.width <= 0) { return; }\n\n    unclip(root);\n\n    if (!resizeObserver && typeof ResizeObserver !== 'undefined') {\n        resizeObserver = new ResizeObserver(function() { scheduleMeasure(); });\n        resizeObserver.observe(box || root);\n    }\n\n    attachTrack(root);\n\n    var old = self.geo;\n    if (!old || old.top !== geo.top || old.left !== geo.left || old.bottom !== geo.bottom || old.width !== geo.width) {\n        self.geo = geo;\n        render();\n    }\n    setTimeout(function() {\n        updateArrows();\n        if (!self.scrolledToActive && self.activeIndex >= 0) {\n            self.scrolledToActive = true;\n            scrollActiveIntoView();\n        }\n    }, 0);\n}\n\n/* ======================= cuộn (menu ngang) ======================= */\n\nfunction currentTrack() {\n    var root = rootEl();\n    return root ? root.querySelector('.tb-sm__track') : null;\n}\n\nfunction attachTrack(root) {\n    var track = root.querySelector('.tb-sm__track');\n    if (!track || track === trackEl) { return; }\n    detachTrack();\n    trackEl = track;\n    // lăn chuột dọc = cuộn ngang khi menu ngang bị tràn\n    trackWheel = function(e) {\n        if (!isHorizontal()) { return; }\n        if (track.scrollWidth <= track.clientWidth + 1) { return; }\n        var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;\n        if (!d) { return; }\n        track.scrollLeft += d;\n        if (e.preventDefault) { e.preventDefault(); }\n        onTrackScroll();\n    };\n    track.addEventListener('wheel', trackWheel, { passive: false });\n}\n\nfunction detachTrack() {\n    if (trackEl && trackWheel) {\n        try { trackEl.removeEventListener('wheel', trackWheel); } catch (e) {}\n    }\n    trackEl = null;\n    trackWheel = null;\n}\n\nfunction onTrackScroll() {\n    hideFlyout();\n    updateArrows();\n}\n\nfunction updateArrows() {\n    if (self.destroyed) { return; }\n    var back = false, forward = false;\n    var track = currentTrack();\n    if (track && isHorizontal()) {\n        var overflow = track.scrollWidth - track.clientWidth;\n        if (overflow > 1) {\n            back = track.scrollLeft > 1;\n            forward = track.scrollLeft < overflow - 1;\n        }\n    }\n    if (back === self.scrollBack && forward === self.scrollForward) { return; }\n    self.scrollBack = back;\n    self.scrollForward = forward;\n    var view = self.ctx.$scope.view;\n    if (view) {\n        view.scrollBack = back;\n        view.scrollForward = forward;\n        detectChanges();\n    }\n}\n\nfunction nudge(direction, event) {\n    stop(event);\n    var track = currentTrack();\n    if (!track) { return; }\n    track.scrollLeft = track.scrollLeft + direction * SCROLL_STEP;\n    setTimeout(updateArrows, 250);\n}\n\nfunction scrollActiveIntoView() {\n    var track = currentTrack();\n    if (!track || self.activeIndex < 0) { return; }\n    var buttons = track.querySelectorAll('.tb-sm__item');\n    var target = null;\n    for (var i = 0; i < buttons.length; i++) {\n        if (buttons[i].classList.contains('tb-sm__item--active')) { target = buttons[i]; break; }\n    }\n    if (!target) { return; }\n    var pad = 8;\n    if (isHorizontal()) {\n        var start = target.offsetLeft, end = start + target.offsetWidth;\n        if (start < track.scrollLeft) { track.scrollLeft = start - pad; }\n        else if (end > track.scrollLeft + track.clientWidth) { track.scrollLeft = end - track.clientWidth + pad; }\n    } else {\n        var top = target.offsetTop, bottom = top + target.offsetHeight;\n        if (top < track.scrollTop) { track.scrollTop = top - pad; }\n        else if (bottom > track.scrollTop + track.clientHeight) { track.scrollTop = bottom - track.clientHeight + pad; }\n    }\n    updateArrows();\n}\n",
+      "settingsForm" : [ {
+        "id" : "items",
+        "name" : "Các mục menu",
+        "group" : "Menu",
+        "type" : "array",
+        "arrayItemType" : "fieldset",
+        "arrayItemName" : "Mục menu",
+        "default" : [ {
+          "icon" : "home",
+          "label" : "Tổng quan",
+          "type" : "state",
+          "dashboardId" : "",
+          "stateId" : "default",
+          "passEntity" : false,
+          "url" : "",
+          "newTab" : false,
+          "actionName" : "",
+          "matchStates" : "",
+          "roles" : [ ],
+          "userContains" : "",
+          "alarmBadge" : false,
+          "alarmStatus" : "ACTIVE",
+          "alarmSeverities" : [ ],
+          "alarmTypes" : ""
+        }, {
+          "icon" : "dashboard",
+          "label" : "Scada",
+          "type" : "dashboard",
+          "dashboardId" : "",
+          "stateId" : "",
+          "passEntity" : true,
+          "url" : "",
+          "newTab" : false,
+          "actionName" : "",
+          "matchStates" : "",
+          "roles" : [ ],
+          "userContains" : "",
+          "alarmBadge" : false,
+          "alarmStatus" : "ACTIVE",
+          "alarmSeverities" : [ ],
+          "alarmTypes" : ""
+        }, {
+          "icon" : "description",
+          "label" : "Báo cáo",
+          "type" : "state",
+          "dashboardId" : "",
+          "stateId" : "report",
+          "passEntity" : false,
+          "url" : "",
+          "newTab" : false,
+          "actionName" : "",
+          "matchStates" : "",
+          "roles" : [ ],
+          "userContains" : "",
+          "alarmBadge" : false,
+          "alarmStatus" : "ACTIVE",
+          "alarmSeverities" : [ ],
+          "alarmTypes" : ""
+        }, {
+          "icon" : "notifications_active",
+          "label" : "Cảnh báo",
+          "type" : "state",
+          "dashboardId" : "",
+          "stateId" : "alarm",
+          "passEntity" : false,
+          "url" : "",
+          "newTab" : false,
+          "actionName" : "",
+          "matchStates" : "",
+          "roles" : [ ],
+          "userContains" : "",
+          "alarmBadge" : true,
+          "alarmStatus" : "ACTIVE",
+          "alarmSeverities" : [ ],
+          "alarmTypes" : ""
+        }, {
+          "icon" : "analytics",
+          "label" : "Analytics",
+          "type" : "url",
+          "dashboardId" : "",
+          "stateId" : "",
+          "passEntity" : false,
+          "url" : "https://analytics.inergy.vn/",
+          "newTab" : true,
+          "actionName" : "",
+          "matchStates" : "",
+          "roles" : [ ],
+          "userContains" : "",
+          "alarmBadge" : false,
+          "alarmStatus" : "ACTIVE",
+          "alarmSeverities" : [ ],
+          "alarmTypes" : ""
+        } ],
+        "hint" : "Mỗi dòng là một mục, xếp từ trên xuống. Mục nào đang mở (đúng dashboard + state) sẽ tự được làm nổi bật.",
+        "properties" : [ {
+          "id" : "icon",
+          "name" : "Icon",
+          "type" : "icon",
+          "default" : "",
+          "required" : false,
+          "hint" : "Biểu tượng của mục. Để trống sẽ hiện 2 chữ cái đầu của tên."
+        }, {
+          "id" : "label",
+          "name" : "Tên menu",
+          "type" : "text",
+          "default" : "",
+          "required" : true
+        }, {
+          "id" : "labelEn",
+          "name" : "Tên tiếng Anh (tùy chọn)",
+          "type" : "text",
+          "default" : "",
+          "required" : false,
+          "hint" : "Hiện khi chọn English. Để trống: tự dịch các tên thông dụng, còn lại giữ nguyên Tên menu."
+        }, {
+          "id" : "labelVi",
+          "name" : "Tên tiếng Việt (tùy chọn)",
+          "type" : "text",
+          "default" : "",
+          "required" : false,
+          "hint" : "Hiện khi chọn Tiếng Việt. Để trống: tự dịch các tên thông dụng, còn lại giữ nguyên Tên menu."
+        }, {
+          "id" : "type",
+          "name" : "Khi click",
+          "type" : "select",
+          "default" : "state",
+          "allowEmptyOption" : false,
+          "items" : [ {
+            "value" : "state",
+            "label" : "Chuyển trang (state) trong dashboard này"
+          }, {
+            "value" : "dashboard",
+            "label" : "Mở dashboard khác"
+          }, {
+            "value" : "url",
+            "label" : "Mở đường dẫn URL"
+          }, {
+            "value" : "action",
+            "label" : "Chạy Action của widget (tab Actions)"
+          } ]
+        }, {
+          "id" : "dashboardId",
+          "name" : "Dashboard ID",
+          "type" : "text",
+          "default" : "",
+          "condition" : "return model.type === 'dashboard';",
+          "hint" : "ID của dashboard đích. Có thể dán cả đường dẫn dashboard, widget tự lấy ID."
+        }, {
+          "id" : "stateId",
+          "name" : "State ID",
+          "type" : "text",
+          "default" : "",
+          "condition" : "return model.type === 'state' || model.type === 'dashboard';",
+          "hint" : "ID trang (state) cần mở, ví dụ default, xemchitiet. Để trống = trang gốc của dashboard."
+        }, {
+          "id" : "passEntity",
+          "name" : "Truyền entity hiện tại sang dashboard đích",
+          "type" : "switch",
+          "default" : false,
+          "condition" : "return model.type === 'dashboard';"
+        }, {
+          "id" : "url",
+          "name" : "URL",
+          "type" : "text",
+          "default" : "",
+          "condition" : "return model.type === 'url';",
+          "hint" : "Link ngoài (https://...) hoặc đường dẫn nội bộ (/dashboards/...)."
+        }, {
+          "id" : "newTab",
+          "name" : "Mở trong tab mới",
+          "type" : "switch",
+          "default" : false,
+          "condition" : "return model.type === 'dashboard' || model.type === 'url';"
+        }, {
+          "id" : "actionName",
+          "name" : "Tên Action",
+          "type" : "text",
+          "default" : "",
+          "condition" : "return model.type === 'action';",
+          "hint" : "Tên một Action trong tab Actions › 'Menu item (gọi theo tên Action)'. Nếu Action là Mở dashboard / Mở state, menu tự nhận biết để làm nổi bật."
+        }, {
+          "id" : "roles",
+          "name" : "Chỉ hiện cho loại user",
+          "type" : "select",
+          "multiple" : true,
+          "default" : [ ],
+          "allowEmptyOption" : true,
+          "items" : [ {
+            "value" : "TENANT_ADMIN",
+            "label" : "Tenant admin"
+          }, {
+            "value" : "CUSTOMER_USER",
+            "label" : "Customer user"
+          }, {
+            "value" : "SYS_ADMIN",
+            "label" : "System admin"
+          }, {
+            "value" : "PUBLIC",
+            "label" : "Người xem qua link công khai"
+          } ],
+          "hint" : "Để trống = mọi user đều thấy. Chọn nhiều loại thì user thuộc một trong các loại đó sẽ thấy."
+        }, {
+          "id" : "userContains",
+          "name" : "Chỉ hiện khi email / tên user chứa",
+          "type" : "text",
+          "default" : "",
+          "hint" : "Ví dụ: admin. Nhiều từ cách nhau dấu phẩy, khớp một từ là đủ, không phân biệt hoa thường. Nếu đặt cả loại user thì phải thỏa cả hai."
+        }, {
+          "id" : "matchStates",
+          "name" : "Cũng làm nổi bật khi ở state",
+          "type" : "text",
+          "default" : "",
+          "hint" : "Tùy chọn. Danh sách state ID cách nhau bởi dấu phẩy, ví dụ trang chi tiết mở ra từ mục này."
+        }, {
+          "id" : "alarmBadge",
+          "name" : "Hiện số cảnh báo (chấm đỏ trên icon)",
+          "type" : "switch",
+          "default" : false,
+          "hint" : "Đếm alarm mà user đang đăng nhập được xem (tenant: toàn bộ, customer: của customer đó). Số = 0 thì ẩn."
+        }, {
+          "id" : "alarmStatus",
+          "name" : "Đếm cảnh báo có trạng thái",
+          "type" : "select",
+          "default" : "ACTIVE",
+          "allowEmptyOption" : false,
+          "condition" : "return model.alarmBadge === true;",
+          "items" : [ {
+            "value" : "ACTIVE",
+            "label" : "Đang hoạt động (chưa xóa)"
+          }, {
+            "value" : "ACTIVE_UNACK",
+            "label" : "Đang hoạt động và chưa xác nhận"
+          }, {
+            "value" : "UNACK",
+            "label" : "Chưa xác nhận (cả đã xóa)"
+          }, {
+            "value" : "ANY",
+            "label" : "Tất cả"
+          } ]
+        }, {
+          "id" : "alarmSeverities",
+          "name" : "Chỉ đếm mức độ",
+          "type" : "select",
+          "multiple" : true,
+          "default" : [ ],
+          "allowEmptyOption" : true,
+          "condition" : "return model.alarmBadge === true;",
+          "items" : [ {
+            "value" : "CRITICAL",
+            "label" : "Critical"
+          }, {
+            "value" : "MAJOR",
+            "label" : "Major"
+          }, {
+            "value" : "MINOR",
+            "label" : "Minor"
+          }, {
+            "value" : "WARNING",
+            "label" : "Warning"
+          }, {
+            "value" : "INDETERMINATE",
+            "label" : "Indeterminate"
+          } ],
+          "hint" : "Để trống = mọi mức độ."
+        }, {
+          "id" : "alarmTypes",
+          "name" : "Chỉ đếm loại alarm (type)",
+          "type" : "text",
+          "default" : "",
+          "condition" : "return model.alarmBadge === true;",
+          "hint" : "Tùy chọn. Nhiều loại cách nhau dấu phẩy, ví dụ: Mất kết nối, Quá tải."
+        } ]
+      }, {
+        "id" : "stateAction",
+        "name" : "Cách chuyển trang trong dashboard",
+        "group" : "Menu",
+        "type" : "select",
+        "default" : "update",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "update",
+          "label" : "Thay trang hiện tại (không thêm breadcrumb)"
+        }, {
+          "value" : "open",
+          "label" : "Mở trang mới (thêm vào breadcrumb)"
+        } ]
+      }, {
+        "id" : "keepParams",
+        "name" : "Giữ entity / tham số khi chuyển trang trong dashboard",
+        "group" : "Menu",
+        "type" : "switch",
+        "default" : true
+      }, {
+        "id" : "activeDefault",
+        "name" : "Mục sáng mặc định",
+        "group" : "Menu",
+        "type" : "number",
+        "default" : 0,
+        "min" : 0,
+        "max" : 50,
+        "step" : 1,
+        "hint" : "Mục được làm nổi bật khi không mục nào khớp với trang đang mở. 0 = không mục nào."
+      }, {
+        "id" : "urlMode",
+        "name" : "Đường dẫn khi mở dashboard khác",
+        "group" : "Menu",
+        "type" : "select",
+        "default" : "auto",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "auto",
+          "label" : "Tự động (giữ dạng URL hiện tại)"
+        }, {
+          "value" : "standard",
+          "label" : "Chuẩn: /dashboards/{id}"
+        } ]
+      }, {
+        "id" : "orientation",
+        "name" : "Kiểu menu",
+        "group" : "Giao diện",
+        "type" : "select",
+        "default" : "vertical",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "vertical",
+          "label" : "Dọc (thanh bên trái)"
+        }, {
+          "value" : "horizontal",
+          "label" : "Ngang (thanh tab trên cùng)"
+        } ],
+        "hint" : "Menu ngang: đặt widget cao 1 hàng, rộng cả dashboard. 'Thu gọn' ở menu ngang nghĩa là chỉ hiện icon, di chuột hiện tên."
+      }, {
+        "id" : "alignment",
+        "name" : "Căn các mục (menu ngang)",
+        "group" : "Giao diện",
+        "type" : "select",
+        "default" : "start",
+        "allowEmptyOption" : false,
+        "condition" : "return model.orientation === 'horizontal';",
+        "items" : [ {
+          "value" : "start",
+          "label" : "Trái"
+        }, {
+          "value" : "center",
+          "label" : "Giữa"
+        }, {
+          "value" : "end",
+          "label" : "Phải"
+        }, {
+          "value" : "stretch",
+          "label" : "Giãn đều cả thanh"
+        } ]
+      }, {
+        "id" : "collapsedByDefault",
+        "name" : "Thu gọn khi mới mở",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : true,
+        "condition" : "return model.orientation !== 'horizontal';"
+      }, {
+        "id" : "iconsOnlyByDefault",
+        "name" : "Menu ngang: chỉ hiện icon khi mới mở",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : false,
+        "condition" : "return model.orientation === 'horizontal';",
+        "hint" : "Nút thu gọn chuyển giữa 'icon + tên' và 'chỉ icon'. Ở chế độ chỉ icon, di chuột vào icon sẽ hiện tên."
+      }, {
+        "id" : "showToggle",
+        "name" : "Hiện nút thu gọn / mở rộng",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : true
+      }, {
+        "id" : "togglePosition",
+        "name" : "Vị trí nút",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "select",
+        "default" : "top",
+        "allowEmptyOption" : false,
+        "condition" : "return model.showToggle !== false;",
+        "items" : [ {
+          "value" : "top",
+          "label" : "Trên cùng"
+        }, {
+          "value" : "bottom",
+          "label" : "Dưới cùng"
+        } ]
+      }, {
+        "id" : "headerTitle",
+        "name" : "Tiêu đề cạnh nút (khi mở rộng)",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "text",
+        "default" : "MENU",
+        "condition" : "return model.showToggle !== false;"
+      }, {
+        "id" : "rememberState",
+        "name" : "Nhớ trạng thái thu gọn / mở rộng",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : true,
+        "hint" : "Lưu trên trình duyệt, dùng chung cho các dashboard có cùng 'Khóa ghi nhớ' — chuyển dashboard menu vẫn giữ nguyên trạng thái."
+      }, {
+        "id" : "stateKey",
+        "name" : "Khóa ghi nhớ",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "text",
+        "default" : "main",
+        "condition" : "return model.rememberState !== false;"
+      }, {
+        "id" : "expandedWidth",
+        "condition" : "return model.orientation !== 'horizontal';",
+        "name" : "Độ rộng khi mở rộng (px)",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "number",
+        "default" : 240,
+        "min" : 120,
+        "max" : 600,
+        "step" : 10,
+        "hint" : "Khi mở rộng, menu nổi đè lên nội dung bên cạnh, widget giữ nguyên kích thước trên lưới."
+      }, {
+        "id" : "hoverBehavior",
+        "name" : "Di chuột khi đang thu gọn",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "select",
+        "default" : "item",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "item",
+          "label" : "Hiện icon + tên của mục đang trỏ"
+        }, {
+          "value" : "panel",
+          "label" : "Mở tạm cả menu"
+        }, {
+          "value" : "none",
+          "label" : "Chỉ hiện tooltip"
+        } ]
+      }, {
+        "id" : "collapseAfterClick",
+        "name" : "Tự thu gọn sau khi chọn mục",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : false
+      }, {
+        "id" : "langSwitch",
+        "name" : "Hiện nút đổi ngôn ngữ EN / VI",
+        "group" : "Thu gọn / mở rộng",
+        "type" : "switch",
+        "default" : true,
+        "hint" : "Nút ở cuối menu. Bấm để chuyển English ↔ Tiếng Việt cho mọi widget Inergy; lựa chọn được lưu vào tài khoản."
+      }, {
+        "id" : "themeMode",
+        "name" : "Chế độ màu",
+        "group" : "Giao diện",
+        "type" : "select",
+        "default" : "auto",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "auto",
+          "label" : "Tự động theo dashboard"
+        }, {
+          "value" : "light",
+          "label" : "Luôn sáng"
+        }, {
+          "value" : "dark",
+          "label" : "Luôn tối"
+        } ]
+      }, {
+        "id" : "darkSelector",
+        "name" : "Dấu hiệu chế độ tối (CSS selector)",
+        "group" : "Giao diện",
+        "type" : "text",
+        "default" : ".tb-dashboard-page.dark",
+        "condition" : "return model.themeMode === 'auto' || !model.themeMode;",
+        "hint" : "Khi phần tử này tồn tại trên trang, menu dùng màu tối. Mặc định khớp với class 'dark' mà header của dashboard thêm vào."
+      }, {
+        "id" : "themeSwitch",
+        "name" : "Hiện công tắc sáng / tối ở cuối menu",
+        "group" : "Công tắc sáng / tối",
+        "type" : "switch",
+        "default" : false,
+        "hint" : "Lựa chọn được lưu vào attribute (Server) của chính user đang đăng nhập, nên đăng nhập lại hoặc dùng máy khác vẫn giữ đúng theme. Menu tự thêm / bỏ class 'dark' trên trang."
+      }, {
+        "id" : "themeLabel",
+        "name" : "Nhãn công tắc",
+        "group" : "Công tắc sáng / tối",
+        "type" : "text",
+        "default" : "Chế độ tối",
+        "condition" : "return model.themeSwitch === true;"
+      }, {
+        "id" : "themeKey",
+        "name" : "Key attribute của user",
+        "group" : "Công tắc sáng / tối",
+        "type" : "text",
+        "default" : "drak-mode",
+        "condition" : "return model.themeSwitch === true;",
+        "hint" : "Giữ 'drak-mode' để dùng chung với widget header và widget 'Chế độ nền tối' đang có."
+      }, {
+        "id" : "themeTarget",
+        "name" : "Phần tử nhận class (CSS selector)",
+        "group" : "Công tắc sáng / tối",
+        "type" : "text",
+        "default" : ".tb-dashboard-page",
+        "condition" : "return model.themeSwitch === true;"
+      }, {
+        "id" : "themeClass",
+        "name" : "Tên class chế độ tối",
+        "group" : "Công tắc sáng / tối",
+        "type" : "text",
+        "default" : "dark",
+        "condition" : "return model.themeSwitch === true;"
+      }, {
+        "id" : "activeStyle",
+        "name" : "Đánh dấu mục đang mở",
+        "group" : "Giao diện",
+        "type" : "select",
+        "default" : "both",
+        "allowEmptyOption" : false,
+        "items" : [ {
+          "value" : "both",
+          "label" : "Tô nền + vạch bên trái"
+        }, {
+          "value" : "filled",
+          "label" : "Chỉ tô nền"
+        }, {
+          "value" : "bar",
+          "label" : "Vạch bên trái + đổi màu chữ"
+        } ]
+      }, {
+        "id" : "labelFont",
+        "name" : "Font chữ",
+        "group" : "Giao diện",
+        "type" : "font",
+        "default" : {
+          "size" : 14,
+          "sizeUnit" : "px",
+          "family" : "Roboto",
+          "weight" : "500",
+          "style" : "normal",
+          "lineHeight" : "1.2"
+        }
+      }, {
+        "id" : "iconSize",
+        "name" : "Cỡ icon (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 22,
+        "min" : 12,
+        "max" : 48,
+        "step" : 1
+      }, {
+        "id" : "itemHeight",
+        "name" : "Chiều cao mỗi mục (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 46,
+        "min" : 28,
+        "max" : 96,
+        "step" : 1
+      }, {
+        "id" : "itemGap",
+        "name" : "Khoảng cách giữa các mục (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 4,
+        "min" : 0,
+        "max" : 32,
+        "step" : 1
+      }, {
+        "id" : "itemInset",
+        "name" : "Lề trong của menu (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 6,
+        "min" : 0,
+        "max" : 24,
+        "step" : 1
+      }, {
+        "id" : "itemRadius",
+        "name" : "Bo góc mục (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 8,
+        "min" : 0,
+        "max" : 48,
+        "step" : 1
+      }, {
+        "id" : "panelRadius",
+        "name" : "Bo góc khung menu (px)",
+        "group" : "Giao diện",
+        "type" : "number",
+        "default" : 8,
+        "min" : 0,
+        "max" : 48,
+        "step" : 1
+      }, {
+        "id" : "alarmRefreshSec",
+        "name" : "Cập nhật số cảnh báo mỗi (giây)",
+        "group" : "Số cảnh báo",
+        "type" : "number",
+        "default" : 30,
+        "min" : 5,
+        "max" : 3600,
+        "step" : 5,
+        "hint" : "Áp dụng cho các mục bật 'Hiện số cảnh báo'. Tab trình duyệt bị ẩn thì tạm dừng, quay lại sẽ cập nhật ngay."
+      }, {
+        "id" : "badgeColor",
+        "name" : "Màu nền số cảnh báo",
+        "group" : "Số cảnh báo",
+        "type" : "color",
+        "default" : "#E53935"
+      }, {
+        "id" : "badgeTextColor",
+        "name" : "Màu chữ số cảnh báo",
+        "group" : "Số cảnh báo",
+        "type" : "color",
+        "default" : "#FFFFFF"
+      }, {
+        "id" : "badgeMax",
+        "name" : "Số tối đa hiển thị (lớn hơn hiện dạng 99+)",
+        "group" : "Số cảnh báo",
+        "type" : "number",
+        "default" : 99,
+        "min" : 9,
+        "max" : 9999,
+        "step" : 1
+      }, {
+        "id" : "lightColors",
+        "name" : "Chế độ sáng",
+        "group" : "Màu theo chế độ sáng / tối",
+        "type" : "fieldset",
+        "default" : {
+          "bg" : "#FFFFFF",
+          "text" : "rgba(0, 0, 0, 0.64)",
+          "hover" : "rgba(237, 114, 0, 0.10)",
+          "activeBg" : "#ED7200",
+          "activeText" : "#FFFFFF",
+          "accent" : "#ED7200",
+          "border" : "rgba(0, 0, 0, 0.08)"
+        },
+        "properties" : [ {
+          "id" : "bg",
+          "name" : "Nền menu",
+          "type" : "color",
+          "default" : "#FFFFFF"
+        }, {
+          "id" : "text",
+          "name" : "Icon & chữ",
+          "type" : "color",
+          "default" : "rgba(0, 0, 0, 0.64)"
+        }, {
+          "id" : "hover",
+          "name" : "Nền khi di chuột",
+          "type" : "color",
+          "default" : "rgba(237, 114, 0, 0.10)"
+        }, {
+          "id" : "activeBg",
+          "name" : "Nền mục đang mở",
+          "type" : "color",
+          "default" : "#ED7200"
+        }, {
+          "id" : "activeText",
+          "name" : "Chữ mục đang mở",
+          "type" : "color",
+          "default" : "#FFFFFF"
+        }, {
+          "id" : "accent",
+          "name" : "Màu nhấn (vạch đánh dấu)",
+          "type" : "color",
+          "default" : "#ED7200"
+        }, {
+          "id" : "border",
+          "name" : "Viền",
+          "type" : "color",
+          "default" : "rgba(0, 0, 0, 0.08)"
+        } ]
+      }, {
+        "id" : "darkColors",
+        "name" : "Chế độ tối",
+        "group" : "Màu theo chế độ sáng / tối",
+        "type" : "fieldset",
+        "default" : {
+          "bg" : "#0D2B4D",
+          "text" : "#87CEEB",
+          "hover" : "rgba(30, 144, 255, 0.18)",
+          "activeBg" : "rgba(30, 144, 255, 0.35)",
+          "activeText" : "#FFFFFF",
+          "accent" : "#00FFFF",
+          "border" : "#1E90FF",
+          "glowEnabled" : true,
+          "glow" : "#1E90FF"
+        },
+        "properties" : [ {
+          "id" : "bg",
+          "name" : "Nền menu",
+          "type" : "color",
+          "default" : "#0D2B4D"
+        }, {
+          "id" : "text",
+          "name" : "Icon & chữ",
+          "type" : "color",
+          "default" : "#87CEEB"
+        }, {
+          "id" : "hover",
+          "name" : "Nền khi di chuột",
+          "type" : "color",
+          "default" : "rgba(30, 144, 255, 0.18)"
+        }, {
+          "id" : "activeBg",
+          "name" : "Nền mục đang mở",
+          "type" : "color",
+          "default" : "rgba(30, 144, 255, 0.35)"
+        }, {
+          "id" : "activeText",
+          "name" : "Chữ mục đang mở",
+          "type" : "color",
+          "default" : "#FFFFFF"
+        }, {
+          "id" : "accent",
+          "name" : "Màu nhấn (vạch đánh dấu)",
+          "type" : "color",
+          "default" : "#00FFFF"
+        }, {
+          "id" : "border",
+          "name" : "Viền",
+          "type" : "color",
+          "default" : "#1E90FF"
+        }, {
+          "id" : "glowEnabled",
+          "name" : "Hiệu ứng phát sáng",
+          "type" : "switch",
+          "default" : true
+        }, {
+          "id" : "glow",
+          "name" : "Màu phát sáng",
+          "type" : "color",
+          "default" : "#1E90FF",
+          "condition" : "return model.glowEnabled !== false;"
+        } ]
+      } ],
+      "settingsDirective" : "",
+      "dataKeySettingsDirective" : "",
+      "latestDataKeySettingsDirective" : "",
+      "hasBasicMode" : false,
+      "basicModeDirective" : "",
+      "defaultConfig" : "{\"datasources\":[],\"showTitle\":false,\"title\":\"Sidebar menu\",\"showTitleIcon\":false,\"dropShadow\":false,\"enableFullscreen\":false,\"enableDataExport\":false,\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgba(0, 0, 0, 0.87)\",\"padding\":\"0px\",\"margin\":\"0px\",\"borderRadius\":\"0px\",\"widgetStyle\":{},\"widgetCss\":\"\",\"pageSize\":1024,\"noDataDisplayMessage\":\"\",\"actions\":{},\"settings\":{\"items\":[{\"icon\":\"home\",\"label\":\"Tổng quan\",\"type\":\"state\",\"dashboardId\":\"\",\"stateId\":\"default\",\"passEntity\":false,\"url\":\"\",\"newTab\":false,\"actionName\":\"\",\"matchStates\":\"\",\"roles\":[],\"userContains\":\"\",\"alarmBadge\":false,\"alarmStatus\":\"ACTIVE\",\"alarmSeverities\":[],\"alarmTypes\":\"\"},{\"icon\":\"dashboard\",\"label\":\"Scada\",\"type\":\"dashboard\",\"dashboardId\":\"\",\"stateId\":\"\",\"passEntity\":true,\"url\":\"\",\"newTab\":false,\"actionName\":\"\",\"matchStates\":\"\",\"roles\":[],\"userContains\":\"\",\"alarmBadge\":false,\"alarmStatus\":\"ACTIVE\",\"alarmSeverities\":[],\"alarmTypes\":\"\"},{\"icon\":\"description\",\"label\":\"Báo cáo\",\"type\":\"state\",\"dashboardId\":\"\",\"stateId\":\"report\",\"passEntity\":false,\"url\":\"\",\"newTab\":false,\"actionName\":\"\",\"matchStates\":\"\",\"roles\":[],\"userContains\":\"\",\"alarmBadge\":false,\"alarmStatus\":\"ACTIVE\",\"alarmSeverities\":[],\"alarmTypes\":\"\"},{\"icon\":\"notifications_active\",\"label\":\"Cảnh báo\",\"type\":\"state\",\"dashboardId\":\"\",\"stateId\":\"alarm\",\"passEntity\":false,\"url\":\"\",\"newTab\":false,\"actionName\":\"\",\"matchStates\":\"\",\"roles\":[],\"userContains\":\"\",\"alarmBadge\":true,\"alarmStatus\":\"ACTIVE\",\"alarmSeverities\":[],\"alarmTypes\":\"\"},{\"icon\":\"analytics\",\"label\":\"Analytics\",\"type\":\"url\",\"dashboardId\":\"\",\"stateId\":\"\",\"passEntity\":false,\"url\":\"https://analytics.inergy.vn/\",\"newTab\":true,\"actionName\":\"\",\"matchStates\":\"\",\"roles\":[],\"userContains\":\"\",\"alarmBadge\":false,\"alarmStatus\":\"ACTIVE\",\"alarmSeverities\":[],\"alarmTypes\":\"\"}],\"stateAction\":\"update\",\"keepParams\":true,\"activeDefault\":0,\"urlMode\":\"auto\",\"orientation\":\"vertical\",\"alignment\":\"start\",\"collapsedByDefault\":true,\"iconsOnlyByDefault\":false,\"showToggle\":true,\"togglePosition\":\"top\",\"headerTitle\":\"MENU\",\"rememberState\":true,\"stateKey\":\"main\",\"expandedWidth\":240,\"hoverBehavior\":\"item\",\"collapseAfterClick\":false,\"themeMode\":\"auto\",\"darkSelector\":\".tb-dashboard-page.dark\",\"themeSwitch\":false,\"themeLabel\":\"Chế độ tối\",\"themeKey\":\"drak-mode\",\"themeTarget\":\".tb-dashboard-page\",\"themeClass\":\"dark\",\"activeStyle\":\"both\",\"labelFont\":{\"size\":14,\"sizeUnit\":\"px\",\"family\":\"Roboto\",\"weight\":\"500\",\"style\":\"normal\",\"lineHeight\":\"1.2\"},\"iconSize\":22,\"itemHeight\":46,\"itemGap\":4,\"itemInset\":6,\"itemRadius\":8,\"panelRadius\":8,\"alarmRefreshSec\":30,\"badgeColor\":\"#E53935\",\"badgeTextColor\":\"#FFFFFF\",\"badgeMax\":99,\"lightColors\":{\"bg\":\"#FFFFFF\",\"text\":\"rgba(0, 0, 0, 0.64)\",\"hover\":\"rgba(237, 114, 0, 0.10)\",\"activeBg\":\"#ED7200\",\"activeText\":\"#FFFFFF\",\"accent\":\"#ED7200\",\"border\":\"rgba(0, 0, 0, 0.08)\"},\"darkColors\":{\"bg\":\"#0D2B4D\",\"text\":\"#87CEEB\",\"hover\":\"rgba(30, 144, 255, 0.18)\",\"activeBg\":\"rgba(30, 144, 255, 0.35)\",\"activeText\":\"#FFFFFF\",\"accent\":\"#00FFFF\",\"border\":\"#1E90FF\",\"glowEnabled\":true,\"glow\":\"#1E90FF\"}}}"
+    },
+    "image" : "tb-image;/api/images/tenant/sidebar_menu_inergy_system_widget_image.png",
+    "description" : "Menu dọc bên cạnh dashboard: chuyển giữa các trang (state) trong một dashboard và giữa các dashboard, mở URL hoặc chạy Action. Tự làm nổi bật mục đang mở, thu gọn chỉ còn icon (di chuột hiện tên) hoặc mở rộng, tự đổi màu theo chế độ sáng / tối của dashboard, và hiện số cảnh báo màu đỏ trên icon của mục được bật.",
+    "tags" : [ "alarm", "badge", "menu", "sidebar", "navigation", "navigation menu", "state", "dashboard", "collapse", "dark mode" ],
+    "externalId" : null,
+    "resources" : null
+  },
+  "relations" : [ ],
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  }
+}
