@@ -9,7 +9,7 @@
     "externalId" : null,
     "firstRuleNodeId" : {
       "entityType" : "RULE_NODE",
-      "id" : "4f579310-fd01-11f1-afd5-5b506bd0c376"
+      "id" : "cda8ea70-fd01-11f1-afd5-5b506bd0c376"
     },
     "id" : {
       "entityType" : "RULE_CHAIN",
@@ -175,7 +175,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f576c00-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda8c360-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_00 Tick 15s",
       "queueName" : null,
@@ -203,7 +203,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f579310-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda8ea70-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_01 Nạp cấu hình + trạng thái",
       "queueName" : null,
@@ -227,7 +227,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f579311-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda91180-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_02 Token bot còn hạn?",
       "queueName" : null,
@@ -251,7 +251,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f57ba20-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda91181-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_03 Body đăng nhập bot",
       "queueName" : null,
@@ -293,7 +293,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f582f50-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda91182-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_04 POST /api/auth/login",
       "queueName" : null,
@@ -317,7 +317,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f582f51-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda93890-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_05 Lấy token",
       "queueName" : null,
@@ -345,7 +345,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f585660-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda93891-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_06 Lưu token",
       "queueName" : null,
@@ -388,7 +388,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f587d70-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda93892-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_07 GET alarm ACTIVE",
       "queueName" : null,
@@ -412,7 +412,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f587d71-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda93893-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_08 Huỷ token (lỗi đọc alarm)",
       "queueName" : null,
@@ -440,7 +440,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f587d72-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda95fa0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_09 Lưu huỷ token",
       "queueName" : null,
@@ -464,7 +464,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f587d73-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda95fa1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_10 ENGINE ca-kíp / chống spam / leo thang",
       "queueName" : null,
@@ -488,7 +488,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f58cb90-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda986b0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_11 Trạng thái đổi?",
       "queueName" : null,
@@ -512,7 +512,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f58f2a0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda986b1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_12 sms_state_json",
       "queueName" : null,
@@ -540,7 +540,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f58f2a1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda986b2-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_13 Lưu trạng thái",
       "queueName" : null,
@@ -564,7 +564,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5919b0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda986b3-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_14 Có log?",
       "queueName" : null,
@@ -588,7 +588,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5919b1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9adc0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_15 sms_log",
       "queueName" : null,
@@ -614,7 +614,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5919b2-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9adc1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_16 Lưu sms_log (180 ngày)",
       "queueName" : null,
@@ -638,7 +638,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5940c0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9adc2-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_17 Gửi thật? (enabled, !dry_run, có key)",
       "queueName" : null,
@@ -662,7 +662,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5940c1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9adc3-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_18 Lấy outbox",
       "queueName" : null,
@@ -684,7 +684,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5940c2-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9d4d0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_19 Tách từng tin",
       "queueName" : null,
@@ -708,7 +708,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5940c3-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9d4d1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_20 Dựng request SMS/gọi",
       "queueName" : null,
@@ -751,7 +751,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5967d0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9d4d2-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_21 POST SMS Gateway /api/{sendsms|call}",
       "queueName" : null,
@@ -775,7 +775,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f5967d1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9d4d3-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_22 Kết quả gửi",
       "queueName" : null,
@@ -799,7 +799,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f598ee0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9fbe0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_23 Lỗi gửi",
       "queueName" : null,
@@ -825,7 +825,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f598ee1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9fbe1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_24 Lưu kết quả gửi",
       "queueName" : null,
@@ -853,7 +853,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f598ee2-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cda9fbe2-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_30 Tick trạng thái SMS Gateway 60s",
       "queueName" : null,
@@ -881,7 +881,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59b5f0-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa22f0-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_31 Nạp địa chỉ SMS Gateway",
       "queueName" : null,
@@ -905,7 +905,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59b5f1-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa22f1-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_32 Đã cấu hình địa chỉ?",
       "queueName" : null,
@@ -948,7 +948,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59b5f2-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa22f2-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_33 GET /api/status",
       "queueName" : null,
@@ -972,7 +972,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59dd00-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa22f3-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_34 sms_gw_* online",
       "queueName" : null,
@@ -996,7 +996,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59dd01-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa4a00-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_35 sms_gw_online = 0",
       "queueName" : null,
@@ -1022,7 +1022,7 @@
       "externalId" : null,
       "id" : {
         "entityType" : "RULE_NODE",
-        "id" : "4f59dd02-fd01-11f1-afd5-5b506bd0c376"
+        "id" : "cdaa4a01-fd01-11f1-afd5-5b506bd0c376"
       },
       "name" : "SMS_36 Lưu trạng thái SMS Gateway (ts_kv lọc trùng 600s)",
       "queueName" : null,
