@@ -7,7 +7,10 @@
     "configuration" : null,
     "debugMode" : false,
     "externalId" : null,
-    "firstRuleNodeId" : null,
+    "firstRuleNodeId" : {
+      "entityType" : "RULE_NODE",
+      "id" : "4f579310-fd01-11f1-afd5-5b506bd0c376"
+    },
     "id" : {
       "entityType" : "RULE_CHAIN",
       "id" : "4f50b540-fd01-11f1-afd5-5b506bd0c376"
@@ -17,9 +20,1016 @@
     "type" : "CORE"
   },
   "metaData" : {
-    "connections" : null,
-    "firstNodeIndex" : null,
-    "nodes" : [ ],
+    "connections" : [ {
+      "fromIndex" : 0,
+      "toIndex" : 1,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 2,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 3,
+      "type" : "login"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 7,
+      "type" : "ready"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 4,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 4,
+      "toIndex" : 5,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 6,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 6,
+      "toIndex" : 7,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 8,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 10,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 8,
+      "toIndex" : 9,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 11,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 14,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 17,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 11,
+      "toIndex" : 12,
+      "type" : "True"
+    }, {
+      "fromIndex" : 12,
+      "toIndex" : 13,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 14,
+      "toIndex" : 15,
+      "type" : "True"
+    }, {
+      "fromIndex" : 15,
+      "toIndex" : 16,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 17,
+      "toIndex" : 18,
+      "type" : "True"
+    }, {
+      "fromIndex" : 18,
+      "toIndex" : 19,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 19,
+      "toIndex" : 20,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 20,
+      "toIndex" : 21,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 21,
+      "toIndex" : 22,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 21,
+      "toIndex" : 23,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 22,
+      "toIndex" : 24,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 23,
+      "toIndex" : 24,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 25,
+      "toIndex" : 26,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 26,
+      "toIndex" : 27,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 27,
+      "toIndex" : 28,
+      "type" : "True"
+    }, {
+      "fromIndex" : 28,
+      "toIndex" : 29,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 28,
+      "toIndex" : 30,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 29,
+      "toIndex" : 31,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 30,
+      "toIndex" : 31,
+      "type" : "Success"
+    } ],
+    "firstNodeIndex" : 1,
+    "nodes" : [ {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 50,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "msgCount" : 0,
+        "periodInSeconds" : 15,
+        "originatorId" : "4f129ad0-fd01-11f1-afd5-5b506bd0c376",
+        "originatorType" : "DEVICE",
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {}, metadata: {}, msgType: \"SMS_TICK\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 2,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f576c00-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_00 Tick 15s",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.debug.TbMsgGeneratorNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 300,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "fetchTo" : "METADATA",
+        "clientAttributeNames" : [ ],
+        "sharedAttributeNames" : [ ],
+        "serverAttributeNames" : [ "sms_policy_json", "sms_roster_json", "sms_labels_json", "sms_maintenance_json", "sms_state_json", "sms_enabled", "sms_dry_run", "sms_gw_url", "sms_api_key", "tb_url", "tb_user", "tb_pass", "tb_token", "tb_token_ts" ],
+        "latestTsKeyNames" : [ ],
+        "tellFailureIfAbsent" : false,
+        "getLatestValueWithTs" : false
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f579310-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_01 Nạp cấu hình + trạng thái",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 550,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var tok = metadata.ss_tb_token;\nvar tts = metadata.ss_tb_token_ts;\nvar nowD = new Date().getTime();\nif (tok == null || tok.toString().trim().isEmpty() || tts == null || tts.toString().trim().isEmpty()) { return ['login']; }\nif (nowD - Double.parseDouble(tts.toString()) > 7200000) { return ['login']; }\nreturn ['ready'];",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f579311-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_02 Token bot còn hạn?",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsSwitchNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 550,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"username\": metadata.ss_tb_user, \"password\": metadata.ss_tb_pass}, metadata: metadata, msgType: msgType};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f57ba20-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_03 Body đăng nhập bot",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 800,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "restEndpointUrlPattern" : "${ss_tb_url}/api/auth/login",
+        "requestMethod" : "POST",
+        "headers" : {
+          "Content-Type" : "application/json"
+        },
+        "useSimpleClientHttpFactory" : false,
+        "readTimeoutMs" : 10000,
+        "maxParallelRequestsCount" : 0,
+        "parseToPlainText" : false,
+        "enableProxy" : false,
+        "useSystemProxyProperties" : false,
+        "proxyHost" : null,
+        "proxyPort" : 0,
+        "proxyUser" : null,
+        "proxyPassword" : null,
+        "proxyScheme" : null,
+        "credentials" : {
+          "type" : "anonymous"
+        },
+        "ignoreRequestBody" : false,
+        "maxInMemoryBufferSizeInKb" : 256
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f582f50-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_04 POST /api/auth/login",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1050,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var tok = msg.token;\nmetadata.ss_tb_token = tok;\nvar nowD = new Date().getTime();\nreturn {msg: {\"tb_token\": tok, \"tb_token_ts\": nowD}, metadata: metadata, msgType: \"POST_ATTRIBUTES_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f582f51-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_05 Lấy token",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1300,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        },
+        "scope" : "SERVER_SCOPE",
+        "notifyDevice" : false,
+        "sendAttributesUpdatedNotification" : false,
+        "updateAttributesOnlyOnValueChange" : false
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f585660-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_06 Lưu token",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1050,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "restEndpointUrlPattern" : "${ss_tb_url}/api/v2/alarms?statusList=ACTIVE&pageSize=500&page=0&sortProperty=createdTime&sortOrder=ASC",
+        "requestMethod" : "GET",
+        "headers" : {
+          "Content-Type" : "application/json",
+          "X-Authorization" : "Bearer ${ss_tb_token}"
+        },
+        "useSimpleClientHttpFactory" : false,
+        "readTimeoutMs" : 10000,
+        "maxParallelRequestsCount" : 0,
+        "parseToPlainText" : false,
+        "enableProxy" : false,
+        "useSystemProxyProperties" : false,
+        "proxyHost" : null,
+        "proxyPort" : 0,
+        "proxyUser" : null,
+        "proxyPassword" : null,
+        "proxyScheme" : null,
+        "credentials" : {
+          "type" : "anonymous"
+        },
+        "ignoreRequestBody" : true,
+        "maxInMemoryBufferSizeInKb" : 256
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f587d70-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_07 GET alarm ACTIVE",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1050,
+        "layoutY" : 0
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"tb_token_ts\": 0}, metadata: metadata, msgType: \"POST_ATTRIBUTES_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f587d71-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_08 Huỷ token (lỗi đọc alarm)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1300,
+        "layoutY" : 0
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        },
+        "scope" : "SERVER_SCOPE",
+        "notifyDevice" : false,
+        "sendAttributesUpdatedNotification" : false,
+        "updateAttributesOnlyOnValueChange" : false
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f587d72-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_09 Lưu huỷ token",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1300,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "// AMI SMS Notifier — engine (TBEL), chạy mỗi tick của Generator trong rule chain \"AMI SMS Notifier\".\n// Vào:  msg = trang alarm ACTIVE từ GET /api/v2/alarms (msg.data = [...])\n//       metadata.ss_sms_policy_json / ss_sms_roster_json / ss_sms_labels_json / ss_sms_maintenance_json\n//       metadata.ss_sms_state_json, ss_sms_enabled, ss_sms_dry_run, (test) test_now\n// Ra:   msg = {changed, state, outbox:[{k:sms,sdt:[],text}|{k:call,sdt,retry}], log:[...], dry, enabled}\n// Quy tắc TBEL của dự án: không try/catch, không ternary trong map literal, không continue/break.\n// Không đặt tên trường JSON trùng tên hàm của Map (clear, remove, replace, size, values, get, put...):\n// TBEL hiểu `obj.clear` là gọi Map.clear() và xoá sạch map.\n\nfunction n(x, d) { if (x == null) { return d; } var t = x.toString().trim(); if (t.isEmpty()) { return d; } return Double.parseDouble(t); }\nfunction L(x) { return (long) n(x, 0); }\nfunction s(x, d) { if (x == null) { return d; } return x.toString(); }\nfunction pad(v) { var i = (long) v; if (i < 10) { return \"0\" + i; } return \"\" + i; }\nfunction hm(str) { var p = str.split(\":\"); return Integer.parseInt(p[0].trim()) * 60 + Integer.parseInt(p[1].trim()); }\nfunction dfc(y, m, d) {\n    var yy = y; if (m <= 2) { yy = y - 1; }\n    var era = Math.floor(yy / 400.0);\n    var yoe = yy - era * 400;\n    var mp = (m + 9) % 12;\n    var doy = Math.floor((153 * mp + 2) / 5.0) + d - 1;\n    var doe = yoe * 365 + Math.floor(yoe / 4.0) - Math.floor(yoe / 100.0) + doy;\n    return (long) (era * 146097 + doe - 719468);\n}\nfunction dayOf(str) { var p = str.trim().split(\"-\"); return dfc(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2])); }\nfunction jp(raw, dflt) { var t = s(raw, \"\").trim(); if (t.isEmpty()) { return dflt; } return JSON.parse(t); }\nfunction rank(lv) { return Integer.parseInt(lv.substring(1)); }\nfunction lst(x) { if (x == null) { return []; } return x; }\n\nvar nowD = new Date().getTime();\nvar now = (long) nowD;\nif (metadata.test_now != null) { now = L(metadata.test_now); }\nvar nowL = now + 25200000;\nvar dayN = (long) Math.floor(nowL / 86400000.0);\nvar mod = (long) Math.floor((nowL % 86400000) / 60000.0);\nfunction hhmm(ts) { var m = (long) Math.floor(((ts + 25200000) % 86400000) / 60000.0); return pad(Math.floor(m / 60.0)) + \":\" + pad(m % 60); }\n\nvar P = jp(metadata.ss_sms_policy_json, {});\nvar R = jp(metadata.ss_sms_roster_json, {});\nvar LB = jp(metadata.ss_sms_labels_json, {});\nvar MT = jp(metadata.ss_sms_maintenance_json, []);\nvar stRaw = s(metadata.ss_sms_state_json, \"\").trim();\nvar ST = jp(stRaw, {});\nvar enabled = s(metadata.ss_sms_enabled, \"false\").trim().equals(\"true\");\nvar dry = !s(metadata.ss_sms_dry_run, \"true\").trim().equals(\"false\");\nif (ST.a == null) { ST.a = {}; }\nif (ST.fl == null) { ST.fl = {}; }\nif (ST.mu == null) { ST.mu = {}; }\nvar initDone = enabled && n(ST.init, 0) == 1;\n\nvar SITE = s(P.site, \"ONSEN\");\nvar LV = P.levels; if (LV == null) { LV = {}; }\nvar BUD = P.budget; if (BUD == null) { BUD = {}; }\nvar FLAP = P.flap; if (FLAP == null) { FLAP = {}; }\nvar callRetry = (long) n(P.call_retry, 2);\n\n// ---------- Quiet hours ----------\nvar quiet = false;\nif (P.quiet != null && !s(P.quiet, \"\").isEmpty()) {\n    var qp = P.quiet.split(\"-\");\n    var q1 = hm(qp[0]); var q2 = hm(qp[1]);\n    if (q1 <= q2) { quiet = (mod >= q1 && mod < q2); } else { quiet = (mod >= q1 || mod < q2); }\n}\n\n// ---------- Ca / kíp đang trực ----------\nvar SH = lst(R.shifts);\nvar D = {\"key\": \"-\", \"shift\": \"-\", \"name\": \"-\", \"crew\": \"-\", \"from\": \"\", \"operator\": [], \"leader\": [], \"oncall\": []};\nvar sDay = dayN;\nvar shIdx = -1;\nfor (var i = 0; i < SH.size(); i++) {\n    var sh = SH[i];\n    var f = hm(sh.from); var t = hm(sh.to);\n    if (f < t) {\n        if (mod >= f && mod < t) { shIdx = i; sDay = dayN; }\n    } else {\n        if (mod >= f) { shIdx = i; sDay = dayN; }\n        else if (mod < t) { shIdx = i; sDay = dayN - 1; }\n    }\n}\nif (shIdx >= 0) {\n    var shc = SH[shIdx];\n    D.shift = s(shc.id, \"?\"); D.name = s(shc.name, D.shift); D.from = s(shc.from, \"\");\n    D.key = \"\" + sDay + \":\" + D.shift;\n    var crew = \"-\";\n    var rot = R.rotation;\n    if (rot != null && rot.pattern != null && rot.pattern.size() > 0 && rot.start != null) {\n        var len = rot.pattern.size();\n        var di = ((sDay - dayOf(rot.start)) % len + len) % len;\n        var row = rot.pattern[(int) di];\n        if (row != null && shIdx < row.size()) { crew = s(row[shIdx], \"-\"); }\n    }\n    var OV = lst(R.overrides);\n    for (var i = 0; i < OV.size(); i++) {\n        var o = OV[i];\n        if (o.date != null && dayOf(o.date) == sDay && s(o.shift, \"\").equals(D.shift) && o.crew != null) { crew = s(o.crew, crew); }\n    }\n    D.crew = crew;\n    var CR = R.crews; if (CR == null) { CR = {}; }\n    var cc = CR.get(crew);\n    if (cc != null) {\n        foreach (p : lst(cc.operator)) { D.operator.add(p); }\n        foreach (p : lst(cc.leader)) { D.leader.add(p); }\n    }\n    for (var i = 0; i < OV.size(); i++) {\n        var o = OV[i];\n        if (o.date != null && dayOf(o.date) == sDay && s(o.shift, \"\").equals(D.shift) && o.role != null && o.person != null) {\n            var rl = s(o.role, \"\");\n            var lstR = D.operator; if (rl.equals(\"leader\")) { lstR = D.leader; }\n            if (o.instead_of != null) { lstR.remove(s(o.instead_of, \"\")); }\n            if (!lstR.contains(s(o.person, \"\"))) { lstR.add(s(o.person, \"\")); }\n        }\n    }\n}\nvar OC = R.oncall;\nif (OC != null && OC.order != null && OC.order.size() > 0 && OC.start != null) {\n    var per = (long) n(OC.days_per_turn, 7);\n    var olen = OC.order.size();\n    var oi = (((long) Math.floor((dayN - dayOf(OC.start)) / (per * 1.0))) % olen + olen) % olen;\n    D.oncall.add(s(OC.order[(int) oi], \"\"));\n}\nforeach (o : lst(R.overrides)) {\n    if (o.date != null && dayOf(o.date) == dayN && o.oncall != null) { D.oncall.clear(); D.oncall.add(s(o.oncall, \"\")); }\n}\n\nvar PEOPLE = R.people; if (PEOPLE == null) { PEOPLE = {}; }\nfunction subLeave(pid) {\n    var res = pid;\n    foreach (lv : lst(R.leaves)) {\n        if (s(lv.person, \"\").equals(pid) && lv.from != null && lv.to != null && dayN >= dayOf(lv.from) && dayN <= dayOf(lv.to)) {\n            res = s(lv.sub, \"\");\n        }\n    }\n    return res;\n}\nfunction groupPids(g) {\n    var out = [];\n    foreach (e : PEOPLE.entrySet()) {\n        var pp = e.getValue();\n        if (pp.groups != null && pp.groups.contains(g)) { out.add(e.getKey()); }\n    }\n    return out;\n}\nfunction rolePids(role) {\n    if (role.equals(\"duty.operator\")) { return D.operator; }\n    if (role.equals(\"duty.leader\")) { return D.leader; }\n    if (role.equals(\"oncall.tech\")) { return D.oncall; }\n    if (role.equals(\"manager\")) { return groupPids(\"QUAN_LY\"); }\n    if (role.equals(\"amitech\")) { return groupPids(\"AMITECH\"); }\n    if (role.equals(\"fallback\")) { return lst(R.fallback); }\n    if (role.startsWith(\"group:\")) { return groupPids(role.substring(6)); }\n    if (role.startsWith(\"person:\")) { return [role.substring(7)]; }\n    return [];\n}\nfunction addPhones(out, pids) {\n    foreach (pid0 : pids) {\n        var pid = subLeave(s(pid0, \"\"));\n        var pp = PEOPLE.get(pid);\n        if (pp != null && !(pp.active != null && pp.active == false)) {\n            var ph = s(pp.phone, \"\").trim();\n            if (!ph.isEmpty() && !out.contains(ph) && out.size() < 20) { out.add(ph); }\n        }\n    }\n}\nfunction phonesFor(roles) {\n    var out = [];\n    foreach (r : roles) { addPhones(out, rolePids(s(r, \"\"))); }\n    if (out.size() == 0) { addPhones(out, lst(R.fallback)); }\n    return out;\n}\nfunction names(pids) {\n    var out = [];\n    foreach (pid0 : pids) {\n        var pid = subLeave(s(pid0, \"\"));\n        var pp = PEOPLE.get(pid);\n        if (pp != null) { out.add(s(pp.name, pid)); }\n    }\n    return out;\n}\n\n// ---------- Ngân sách tin ----------\nif (n(ST.bd, -1) != dayN) { ST.bd = dayN; ST.bc = 0; ST.ph = {}; }\nif (ST.ph == null) { ST.ph = {}; }\nvar soft = (long) n(BUD.soft_day, 200);\nvar hard = (long) n(BUD.hard_day, 290);\nvar perHour = (long) n(BUD.per_phone_hour, 15);\nforeach (e : ST.ph.entrySet()) {\n    var keep = [];\n    foreach (x : e.getValue()) { if (L(x) > now - 3600000) { keep.add(L(x)); } }\n    e.setValue(keep);\n}\nfunction allow(lv, phones) {\n    var ok = [];\n    foreach (ph : phones) {\n        var hl = ST.ph.get(ph);\n        if (hl == null) { hl = []; ST.ph.put(ph, hl); }\n        var cnt = (long) n(ST.bc, 0);\n        var pass = cnt < hard;\n        if (pass && !lv.equals(\"P1\") && cnt >= soft) { pass = false; }\n        if (pass && !lv.equals(\"P1\") && hl.size() >= perHour) { pass = false; }\n        if (pass) { ok.add(ph); ST.bc = cnt + 1; hl.add(now); }\n    }\n    return ok;\n}\n\nvar OUT = [];\nvar LOG = [];\nfunction sms(lv, roles, text, why, ref) {\n    var ph = phonesFor(roles);\n    var ok = allow(lv, ph);\n    var tx = text;\n    if (tx.length() > 160) { tx = tx.substring(0, 157) + \"...\"; }\n    LOG.add({\"t\": now, \"k\": \"sms\", \"lv\": lv, \"why\": why, \"ref\": ref, \"to\": ok, \"drop\": ph.size() - ok.size(), \"text\": tx, \"dry\": dry});\n    if (ok.size() > 0) { OUT.add({\"k\": \"sms\", \"sdt\": ok, \"text\": tx}); }\n}\nfunction call(lv, role, ref) {\n    if (role != null && !s(role, \"\").isEmpty()) {\n        var ph = phonesFor([s(role, \"\")]);\n        if (ph.size() > 0) {\n            OUT.add({\"k\": \"call\", \"sdt\": ph[0], \"retry\": callRetry});\n            LOG.add({\"t\": now, \"k\": \"call\", \"lv\": lv, \"why\": \"call\", \"ref\": ref, \"to\": [ph[0]], \"drop\": 0, \"text\": \"\", \"dry\": dry});\n        }\n    }\n}\nfunction tag(lv) {\n    if (lv.equals(\"P1\")) { return \"KHAN\"; }\n    if (lv.equals(\"P2\")) { return \"CANH BAO\"; }\n    if (lv.equals(\"P3\")) { return \"THEO DOI\"; }\n    return \"TT\";\n}\n\n// ---------- Quy tắc ----------\nfunction lab(oname, olabel) {\n    var l = LB.get(oname);\n    if (l != null) { return s(l, oname); }\n    if (olabel != null && !s(olabel, \"\").isEmpty()) { return s(olabel, oname); }\n    return oname;\n}\nfunction matchO(m, oname, label) {\n    if (m.equals(\"ALL\") || m.equals(oname)) { return true; }\n    if (label.startsWith(m + \" \") || label.equals(m) || label.contains(\"(\" + m + \")\")) { return true; }\n    return false;\n}\nfunction rule(ty, sev, oname, label) {\n    var res = null;\n    foreach (r : lst(P.rules)) {\n        if (res == null) {\n            var okT = r.type == null || s(r.type, \"\").equals(\"*\") || s(r.type, \"\").equals(ty);\n            var okS = r.sev == null || s(r.sev, \"\").equals(sev);\n            var okO = r.match == null || matchO(s(r.match, \"\"), oname, label);\n            if (okT && okS && okO) { res = r; }\n        }\n    }\n    if (res == null) { res = {\"level\": \"P2\"}; }\n    return res;\n}\nfunction lvCfg(lv) { var c = LV.get(lv); if (c == null) { c = {}; } return c; }\nfunction steps(lv) { return lst(lvCfg(lv).steps); }\nfunction shortOf(r, ty) { if (r.short != null) { return s(r.short, ty); } return ty; }\n\n// ---------- Alarm đang active ----------\nvar ACT = {};\nvar actTypes = [];\nvar oTypes = {};\nforeach (a : lst(msg.data)) {\n    var id = s(a.id.id, \"\");\n    var on = s(a.originatorName, \"?\");\n    var ty = s(a.type, \"?\");\n    var item = {\"id\": id, \"ty\": ty, \"sev\": s(a.severity, \"MAJOR\"), \"o\": on,\n                \"lab\": lab(on, a.originatorLabel), \"ack\": a.acknowledged == true, \"ts\": L(a.startTs)};\n    ACT.put(id, item);\n    if (!actTypes.contains(ty)) { actTypes.add(ty); }\n    var ol = oTypes.get(on); if (ol == null) { ol = []; oTypes.put(on, ol); }\n    if (!ol.contains(ty)) { ol.add(ty); }\n}\nfunction supp(it) {\n    var hit = false;\n    foreach (r : lst(P.suppress)) {\n        var w = s(r.when, \"\");\n        if (!hit && !w.equals(it.ty)) {\n            var hide = lst(r.hide);\n            if (hide.contains(\"*\") || hide.contains(it.ty)) {\n                if (r.same_originator != null && r.same_originator == true) {\n                    var ol = oTypes.get(it.o);\n                    if (ol != null && ol.contains(w)) { hit = true; }\n                } else if (r.source != null) {\n                    var os = oTypes.get(s(r.source, \"\"));\n                    if (os != null && os.contains(w)) { hit = true; }\n                } else if (actTypes.contains(w)) { hit = true; }\n            }\n        }\n    }\n    return hit;\n}\nfunction inMaint(it) {\n    var hit = false;\n    foreach (m : MT) {\n        if (L(m.until) > now && matchO(s(m.match, \"\"), it.o, it.lab)) { hit = true; }\n    }\n    return hit;\n}\n\n// ---------- 1. Alarm mới / cập nhật ----------\nvar seq = (long) n(ST.seq, 0);\nforeach (en : ACT.entrySet()) {\n    var it = en.getValue();\n    var r = rule(it.ty, it.sev, it.o, it.lab);\n    var lv = s(r.level, \"P2\");\n    var e = ST.a.get(it.id);\n    if (e == null) {\n        seq = seq + 1;\n        e = {\"c\": \"A\" + seq, \"ty\": it.ty, \"sev\": it.sev, \"o\": it.o, \"lab\": it.lab, \"lv\": lv, \"f\": now, \"f0\": now,\n             \"sent\": 0, \"sl\": 0, \"s0\": 0, \"ls\": 0, \"rp\": 0, \"es\": -1, \"ack\": 0, \"su\": 0};\n        if (!initDone) { e.sent = 1; e.sl = 1; }\n        else {\n            var fk = it.o + \"|\" + it.ty;\n            var fl = ST.fl.get(fk); var keepF = [];\n            if (fl != null) { foreach (x : fl) { if (L(x) > now - n(FLAP.win_min, 30) * 60000) { keepF.add(L(x)); } } }\n            keepF.add(now);\n            ST.fl.put(fk, keepF);\n            if (keepF.size() > n(FLAP.max, 3) && L(ST.mu.get(fk)) < now) {\n                ST.mu.put(fk, now + (long) (n(FLAP.mute_min, 30) * 60000));\n                var st0 = steps(lv);\n                if (st0.size() > 0 && !lvCfg(lv).containsKey(\"digest_only\")) {\n                    sms(lv, lst(st0[0].to), \"[\" + SITE + \"] CHAP CHON \" + it.lab + \": \" + shortOf(r, it.ty) + \" \" + keepF.size()\n                        + \" lan/\" + (long) n(FLAP.win_min, 30) + \"ph. Tam ngung bao \" + (long) n(FLAP.mute_min, 30) + \"ph.\", \"flap\", e.c);\n                }\n            }\n        }\n        ST.a.put(it.id, e);\n    } else {\n        if (initDone && rank(lv) < rank(s(e.lv, \"P4\"))) {\n            e.lv = lv; e.sent = 0; e.sl = 0; e.f = now; e.es = -1; e.rp = 0;\n        } else if (!lv.equals(s(e.lv, \"\"))) { e.lv = lv; }\n        e.lab = it.lab; e.sev = it.sev;\n    }\n    if (it.ack && n(e.ack, 0) == 0) { e.ack = 1; }\n}\nST.seq = seq;\n\n// ---------- 2. Gửi tin cho alarm đang chờ ----------\nvar BUCKET = {};\nforeach (en : ACT.entrySet()) {\n    var it = en.getValue();\n    var e = ST.a.get(it.id);\n    if (n(e.sent, 0) == 0) {\n        var lv = s(e.lv, \"P2\");\n        var lc = lvCfg(lv);\n        var r = rule(it.ty, it.sev, it.o, it.lab);\n        var muted = L(ST.mu.get(it.o + \"|\" + it.ty)) > now;\n        var blocked = supp(it) || inMaint(it) || muted;\n        if (it.ack) { e.sent = 1; e.sl = 1; }\n        else if (blocked) { e.su = 1; }\n        else if (n(e.su, 0) == 1) { e.su = 0; e.f = now; }\n        else if (lc.containsKey(\"digest_only\")) { e.sent = 1; e.sl = 1; e.dg = 1; }\n        else if (now - L(e.f) >= n(lc.hold_s, 0) * 1000) {\n            if (quiet && s(lc.quiet, \"send\").equals(\"digest\")) { e.sent = 1; e.sl = 1; e.dg = 1; }\n            else {\n                var gk = lv + \"|\" + it.ty;\n                if (r.group == null || r.group != true) { gk = gk + \"|\" + it.id; }\n                var bl = BUCKET.get(gk); if (bl == null) { bl = []; BUCKET.put(gk, bl); }\n                bl.add(it.id);\n            }\n        }\n    }\n}\nforeach (bk : BUCKET.entrySet()) {\n    var ids = bk.getValue();\n    var e1 = ST.a.get(ids[0]);\n    var it1 = ACT.get(ids[0]);\n    var lv = s(e1.lv, \"P2\");\n    var r = rule(it1.ty, it1.sev, it1.o, it1.lab);\n    var st = steps(lv);\n    var roles = [];\n    if (st.size() > 0) { foreach (x : lst(st[0].to)) { roles.add(x); } }\n    foreach (x : lst(r.extra_to)) { roles.add(x); }\n    if (r.override_to != null) { roles = r.override_to; }\n    var text = \"\";\n    if (ids.size() == 1) {\n        text = \"[\" + SITE + \"] \" + tag(lv) + \" \" + it1.lab + \": \" + shortOf(r, it1.ty) + \" luc \" + hhmm(it1.ts) + \". #\" + e1.c;\n    } else {\n        var labs = \"\";\n        var nIn = 0;\n        foreach (x : ids) {\n            var ix = ACT.get(x);\n            if (labs.length() + ix.lab.length() < 80) { if (nIn > 0) { labs = labs + \", \"; } labs = labs + ix.lab; nIn = nIn + 1; }\n        }\n        if (nIn < ids.size()) { labs = labs + \" +\" + (ids.size() - nIn); }\n        text = \"[\" + SITE + \"] \" + tag(lv) + \" \" + ids.size() + \" TB \" + shortOf(r, it1.ty) + \" tu \" + hhmm(it1.ts) + \": \" + labs + \". #\" + e1.c + \"+\" + (ids.size() - 1);\n    }\n    sms(lv, roles, text, \"new\", e1.c);\n    if (st.size() > 0 && st[0].call != null) { call(lv, st[0].call, e1.c); }\n    foreach (x : ids) {\n        var ex = ST.a.get(x);\n        ex.sent = 1; ex.s0 = now; ex.ls = now; ex.es = 0; ex.rp = 0;\n    }\n}\n\n// ---------- 3. Nhắc lại & leo thang ----------\nforeach (en : ACT.entrySet()) {\n    var it = en.getValue();\n    var e = ST.a.get(it.id);\n    if (n(e.sent, 0) == 1 && n(e.sl, 0) == 0 && n(e.ack, 0) == 0 && L(e.s0) > 0 && !supp(it) && !inMaint(it)) {\n        var lv = s(e.lv, \"P2\");\n        var lc = lvCfg(lv);\n        var st = steps(lv);\n        var r = rule(it.ty, it.sev, it.o, it.lab);\n        var nx = (long) n(e.es, 0) + 1;\n        var mins = (long) Math.floor((now - L(e.s0)) / 60000.0);\n        if (nx < st.size() && now - L(e.s0) >= n(st[(int) nx].after_min, 0) * 60000) {\n            sms(lv, lst(st[(int) nx].to), \"[\" + SITE + \"] LEO THANG \" + tag(lv) + \" \" + it.lab + \": \" + shortOf(r, it.ty) + \", \" + mins\n                + \"ph chua xu ly. Ca \" + D.shift + \" kip \" + D.crew + \". #\" + e.c, \"escalate\", e.c);\n            if (st[(int) nx].call != null) { call(lv, st[(int) nx].call, e.c); }\n            e.es = nx; e.ls = now;\n        } else if (n(e.rp, 0) < n(lc.repeat_max, 0) && now - L(e.ls) >= n(lc.repeat_min, 60) * 60000) {\n            var rp = (long) n(e.rp, 0) + 1;\n            var cur = (long) n(e.es, 0);\n            var roles = [];\n            if (cur < st.size()) { roles = lst(st[(int) cur].to); }\n            sms(lv, roles, \"[\" + SITE + \"] NHAC \" + rp + \"/\" + (long) n(lc.repeat_max, 0) + \" \" + tag(lv) + \" \" + it.lab + \": \" + shortOf(r, it.ty)\n                + \", chua xac nhan \" + mins + \"ph. #\" + e.c, \"repeat\", e.c);\n            e.rp = rp; e.ls = now;\n        }\n    }\n}\n\n// ---------- 4. Alarm đã hết ----------\nvar gone = [];\nforeach (en : ST.a.entrySet()) { if (!ACT.containsKey(en.getKey())) { gone.add(en.getKey()); } }\nforeach (id : gone) {\n    var e = ST.a.get(id);\n    var lv = s(e.lv, \"P2\");\n    var lc = lvCfg(lv);\n    var mode = s(lc.on_clear, \"if_sent\");\n    var dur = now - L(e.f0);\n    if (initDone && n(e.sent, 0) == 1 && n(e.sl, 0) == 0 && !mode.equals(\"never\") && (dur >= n(P.clear_min_s, 120) * 1000 || lv.equals(\"P1\"))) {\n        var st = steps(lv);\n        var roles = [];\n        var upto = (long) n(e.es, 0);\n        for (var k = 0; k < st.size(); k++) { if (k <= upto) { foreach (x : lst(st[k].to)) { if (!roles.contains(x)) { roles.add(x); } } } }\n        var r = rule(s(e.ty, \"\"), s(e.sev, \"\"), s(e.o, \"\"), s(e.lab, \"\"));\n        if (r.override_to != null) { roles = r.override_to; }\n        sms(lv, roles, \"[\" + SITE + \"] DA HET \" + e.lab + \": \" + shortOf(r, s(e.ty, \"\")) + \" luc \" + hhmm(now) + \" (keo dai \"\n            + (long) Math.floor(dur / 60000.0) + \"ph). #\" + e.c, \"clear\", e.c);\n    }\n    ST.a.remove(id);\n}\nvar muGone = [];\nforeach (en : ST.mu.entrySet()) { if (L(en.getValue()) < now - 86400000) { muGone.add(en.getKey()); } }\nforeach (k : muGone) { ST.mu.remove(k); ST.fl.remove(k); }\n\n// ---------- 5. Bàn giao ca ----------\nfunction openList() {\n    var out = [];\n    foreach (en : ACT.entrySet()) {\n        var it = en.getValue();\n        var e = ST.a.get(it.id);\n        if (e != null && rank(s(e.lv, \"P4\")) <= (long) n(P.shift_brief_max_level, 2) && !supp(it) && !inMaint(it)) {\n            var r = rule(it.ty, it.sev, it.o, it.lab);\n            out.add(it.lab + \" \" + shortOf(r, it.ty));\n        }\n    }\n    return out;\n}\nvar dMin = hm(s(P.digest_at, \"08:00\"));\nif (!enabled) { ST.init = 0; }\nelse if (!initDone) {\n    ST.init = 1; ST.sh = D.key;\n    if (mod >= dMin) { ST.dg = dayN; } else { ST.dg = dayN - 1; }\n}\nelse {\n    if (!s(ST.sh, \"\").equals(D.key)) {\n        ST.sh = D.key;\n        if (P.shift_brief == null || P.shift_brief == true) {\n            var ol = openList();\n            if (ol.size() > 0) {\n                var body = \"\";\n                var nIn = 0;\n                foreach (x : ol) { if (body.length() + x.length() < 95) { if (nIn > 0) { body = body + \"; \"; } body = body + x; nIn = nIn + 1; } }\n                if (nIn < ol.size()) { body = body + \"; +\" + (ol.size() - nIn); }\n                sms(\"P2\", [\"duty.operator\", \"duty.leader\"], \"[\" + SITE + \"] \" + D.name + \" \" + D.from + \" kip \" + D.crew + \": \" + ol.size()\n                    + \" canh bao dang mo: \" + body, \"shift\", D.key);\n            }\n        }\n    }\n    // ---------- 6. Tổng hợp hằng ngày ----------\n    if (n(ST.dg, -1) != dayN && mod >= dMin) {\n        ST.dg = dayN;\n        if (ACT.size() > 0) {\n            var cnt = {}; var byLv = {\"P1\": 0, \"P2\": 0, \"P3\": 0, \"P4\": 0};\n            foreach (en : ACT.entrySet()) {\n                var it = en.getValue();\n                var e = ST.a.get(it.id);\n                var r = rule(it.ty, it.sev, it.o, it.lab);\n                var k = shortOf(r, it.ty);\n                cnt.put(k, (long) n(cnt.get(k), 0) + 1);\n                var lv = s(e.lv, \"P4\");\n                byLv.put(lv, (long) n(byLv.get(lv), 0) + 1);\n            }\n            var body = \"\";\n            foreach (en : cnt.entrySet()) { body = body + \"; \" + en.getKey() + \" \" + en.getValue(); }\n            sms(\"P2\", lst(P.digest_to), \"[\" + SITE + \"] Tong hop \" + s(P.digest_at, \"08:00\") + \": \" + ACT.size() + \" canh bao mo (KHAN \" + byLv.P1\n                + \", CB \" + byLv.P2 + \", TD \" + byLv.P3 + \", TT \" + byLv.P4 + \")\" + body, \"digest\", \"D\" + dayN);\n        }\n    }\n}\n\nST.duty = {\"key\": D.key, \"shift\": D.shift, \"name\": D.name, \"crew\": D.crew,\n           \"operator\": names(D.operator), \"leader\": names(D.leader), \"oncall\": names(D.oncall)};\nvar outStr = JSON.stringify(ST);\nreturn {msg: {\"changed\": !outStr.equals(stRaw), \"state\": outStr, \"outbox\": OUT, \"log\": LOG, \"dry\": dry, \"enabled\": enabled, \"quiet\": quiet},\n        metadata: metadata, msgType: msgType};\n",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f587d73-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_10 ENGINE ca-kíp / chống spam / leo thang",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1550,
+        "layoutY" : 0
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return msg.changed == true;",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f58cb90-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_11 Trạng thái đổi?",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1800,
+        "layoutY" : 0
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"sms_state_json\": msg.state}, metadata: metadata, msgType: \"POST_ATTRIBUTES_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f58f2a0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_12 sms_state_json",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2050,
+        "layoutY" : 0
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        },
+        "scope" : "SERVER_SCOPE",
+        "notifyDevice" : false,
+        "sendAttributesUpdatedNotification" : false,
+        "updateAttributesOnlyOnValueChange" : true
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f58f2a1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_13 Lưu trạng thái",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1550,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return msg.log != null && msg.log.size() > 0;",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5919b0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_14 Có log?",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1800,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"sms_log\": JSON.stringify(msg.log)}, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5919b1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_15 sms_log",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2050,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "defaultTTL" : 15552000,
+        "useServerTs" : false,
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5919b2-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_16 Lưu sms_log (180 ngày)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1550,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var key = metadata.ss_sms_api_key;\nvar url = metadata.ss_sms_gw_url;\nif (key == null || key.toString().trim().isEmpty() || url == null || url.toString().trim().isEmpty()) { return false; }\nreturn msg.dry == false && msg.enabled == true && msg.outbox != null && msg.outbox.size() > 0;",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5940c0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_17 Gửi thật? (enabled, !dry_run, có key)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1800,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: msg.outbox, metadata: metadata, msgType: msgType};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5940c1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_18 Lấy outbox",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2050,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "version" : 0
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5940c2-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_19 Tách từng tin",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbSplitArrayMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2300,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var body = {};\nif (msg.k == \"call\") {\n    metadata.sms_path = \"call\";\n    body = {\"sdt\": msg.sdt, \"retry\": msg.retry};\n} else {\n    metadata.sms_path = \"sendsms\";\n    body = {\"sdt\": msg.sdt, \"text\": msg.text};\n}\nmetadata.sms_req = JSON.stringify(body);\nreturn {msg: body, metadata: metadata, msgType: msgType};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5940c3-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_20 Dựng request SMS/gọi",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2550,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "restEndpointUrlPattern" : "${ss_sms_gw_url}/api/${sms_path}",
+        "requestMethod" : "POST",
+        "headers" : {
+          "Content-Type" : "application/json",
+          "X-API-Key" : "${ss_sms_api_key}"
+        },
+        "useSimpleClientHttpFactory" : false,
+        "readTimeoutMs" : 8000,
+        "maxParallelRequestsCount" : 1,
+        "parseToPlainText" : false,
+        "enableProxy" : false,
+        "useSystemProxyProperties" : false,
+        "proxyHost" : null,
+        "proxyPort" : 0,
+        "proxyUser" : null,
+        "proxyPassword" : null,
+        "proxyScheme" : null,
+        "credentials" : {
+          "type" : "anonymous"
+        },
+        "ignoreRequestBody" : false,
+        "maxInMemoryBufferSizeInKb" : 256
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5967d0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_21 POST SMS Gateway /api/{sendsms|call}",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2800,
+        "layoutY" : 250
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"sms_api_last\": metadata.sms_path + \" \" + JSON.stringify(msg)}, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f5967d1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_22 Kết quả gửi",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 2800,
+        "layoutY" : 400
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var err = metadata.error;\nif (err == null) { err = \"\"; }\nvar code = metadata.statusCode;\nif (code == null) { code = metadata.status; }\nif (code == null) { code = \"\"; }\nreturn {msg: {\"sms_api_error\": code + \" \" + err + \" | \" + metadata.sms_path + \" \" + metadata.sms_req}, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f598ee0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_23 Lỗi gửi",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 3050,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "defaultTTL" : 15552000,
+        "useServerTs" : false,
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f598ee1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_24 Lưu kết quả gửi",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 50,
+        "layoutY" : 600
+      },
+      "configuration" : {
+        "msgCount" : 0,
+        "periodInSeconds" : 60,
+        "originatorId" : "4f129ad0-fd01-11f1-afd5-5b506bd0c376",
+        "originatorType" : "DEVICE",
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {}, metadata: {}, msgType: \"SMS_STATUS_TICK\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 2,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f598ee2-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_30 Tick trạng thái SMS Gateway 60s",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.debug.TbMsgGeneratorNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 300,
+        "layoutY" : 600
+      },
+      "configuration" : {
+        "fetchTo" : "METADATA",
+        "clientAttributeNames" : [ ],
+        "sharedAttributeNames" : [ ],
+        "serverAttributeNames" : [ "sms_gw_url", "sms_api_key" ],
+        "latestTsKeyNames" : [ ],
+        "tellFailureIfAbsent" : false,
+        "getLatestValueWithTs" : false
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59b5f0-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_31 Nạp địa chỉ SMS Gateway",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 550,
+        "layoutY" : 600
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var url = metadata.ss_sms_gw_url;\nreturn url != null && !url.toString().trim().isEmpty();",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59b5f1-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_32 Đã cấu hình địa chỉ?",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 800,
+        "layoutY" : 600
+      },
+      "configuration" : {
+        "restEndpointUrlPattern" : "${ss_sms_gw_url}/api/status",
+        "requestMethod" : "GET",
+        "headers" : {
+          "Content-Type" : "application/json",
+          "X-API-Key" : "${ss_sms_api_key}"
+        },
+        "useSimpleClientHttpFactory" : false,
+        "readTimeoutMs" : 5000,
+        "maxParallelRequestsCount" : 0,
+        "parseToPlainText" : false,
+        "enableProxy" : false,
+        "useSystemProxyProperties" : false,
+        "proxyHost" : null,
+        "proxyPort" : 0,
+        "proxyUser" : null,
+        "proxyPassword" : null,
+        "proxyScheme" : null,
+        "credentials" : {
+          "type" : "anonymous"
+        },
+        "ignoreRequestBody" : true,
+        "maxInMemoryBufferSizeInKb" : 256
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59b5f2-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_33 GET /api/status",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.rest.TbRestApiCallNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1050,
+        "layoutY" : 550
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "var o = {\"sms_gw_online\": 1, \"sms_gw_status_json\": JSON.stringify(msg)};\nvar sim = msg.sim;\nif (sim != null) {\n    if (sim.csq != null) { o.sms_gw_csq = sim.csq; }\n    if (sim.ready != null) { if (sim.ready == true) { o.sms_gw_sim_ready = 1; } else { o.sms_gw_sim_ready = 0; } }\n    if (sim.registered != null) { if (sim.registered == true) { o.sms_gw_registered = 1; } else { o.sms_gw_registered = 0; } }\n}\nreturn {msg: o, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59dd00-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_34 sms_gw_* online",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1050,
+        "layoutY" : 700
+      },
+      "configuration" : {
+        "scriptLang" : "TBEL",
+        "tbelScript" : "return {msg: {\"sms_gw_online\": 0}, metadata: metadata, msgType: \"POST_TELEMETRY_REQUEST\"};",
+        "jsScript" : ""
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59dd01-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_35 sms_gw_online = 0",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1300,
+        "layoutY" : 600
+      },
+      "configuration" : {
+        "defaultTTL" : 15552000,
+        "useServerTs" : false,
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : null,
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "4f59dd02-fd01-11f1-afd5-5b506bd0c376"
+      },
+      "name" : "SMS_36 Lưu trạng thái SMS Gateway (ts_kv lọc trùng 600s)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    } ],
     "ruleChainConnections" : null
   },
   "relations" : [ ],
